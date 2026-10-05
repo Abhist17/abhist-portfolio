@@ -6,7 +6,8 @@ import { SHOTS } from "./gallery";
 import { ToolIcon, findTool } from "./tech";
 import { LANG_COLOR, mergePosts, timeAgo, useMedium, useRepos, type Repo } from "./live";
 import { CONFIG } from "./config";
-import { hasApp, type AppId } from "./system";
+import { CountUp, nth, Seg, zoomFrom } from "./motion";
+import { hasApp, rectOf, type AppId, type Rect } from "./system";
 
 /* Every app opens with its own title, the way a real app does. */
 function AppHead({ title, sub }: { title: string; sub: string }) {
@@ -23,19 +24,19 @@ function AppHead({ title, sub }: { title: string; sub: string }) {
 ═════════════════════════════════════════════ */
 function AboutApp() {
   return (
-    <div className="doc">
-      <div className="doc-head">
+    <div className="doc stagger">
+      <div className="doc-head" style={nth(0)}>
         <img className="doc-avatar" src={ME.avatar} alt="" />
         <div>
           <h2>{ME.name}</h2>
           <p className="muted">{ME.role} · {ME.location}</p>
         </div>
       </div>
-      {ABOUT.map((p, i) => <p className="doc-p" key={i}>{p}</p>)}
-      <div className="doc-stats">
-        {STATS.map(([v, l]) => (
+      {ABOUT.map((p, i) => <p className="doc-p" key={i} style={nth(i + 1)}>{p}</p>)}
+      <div className="doc-stats" style={nth(ABOUT.length + 1)}>
+        {STATS.map(([v, l], i) => (
           <div key={l}>
-            <strong>{v}</strong>
+            <strong><CountUp value={v} delay={420 + i * 90} /></strong>
             <span className="muted">{l}</span>
           </div>
         ))}
@@ -48,6 +49,7 @@ function AboutApp() {
    PROJECTS — live from GitHub
 ═════════════════════════════════════════════ */
 type Sort = "recent" | "stars" | "name";
+const SORTS = ["recent", "stars", "name"] as const satisfies readonly Sort[];
 
 /** A row is either a live repo, one of the hand-written entries, or both. */
 type Entry = {
@@ -63,11 +65,16 @@ type Entry = {
   archived: boolean;
   stack: string | null;
   done: boolean | null;
+  live: string | null;
 };
 
 const repoSlug = (url: string) => url.replace(/\/+$/, "").split("/").pop()!.toLowerCase();
 
-/** Curated notes win over GitHub's one-liners; everything else comes live. */
+/** Curated notes win over GitHub's one-liners; everything else comes live.
+
+    The star gate is for the long tail only. A hand-picked project is already
+    published by being in PROJECTS — gating it on stars as well is what kept
+    Sentra and Verityne, two of the headline projects, off the list. */
 function buildEntries(repos: Repo[] | null): Entry[] {
   const curated = new Map(PROJECTS.map(p => [repoSlug(p.link), p]));
   const out: Entry[] = [];
@@ -78,8 +85,8 @@ function buildEntries(repos: Repo[] | null): Entry[] {
     const c = curated.get(slug);
     /* forks are noise unless they were hand-picked */
     if (r.isFork && !c) continue;
-    /* starring your own repo on GitHub is what publishes it here */
-    if (r.stars < CONFIG.minStars) continue;
+    /* starring your own repo on GitHub is what publishes the rest */
+    if (!c && r.stars < CONFIG.minStars) continue;
     seen.add(slug);
     out.push({
       key: slug,
@@ -94,19 +101,20 @@ function buildEntries(repos: Repo[] | null): Entry[] {
       archived: r.archived,
       stack: c?.stack ?? null,
       done: c?.done ?? null,
+      live: c?.live ?? r.homepage,
     });
   }
 
-  /* if GitHub is unreachable, fall back to the curated set so the
-     window is never empty */
-  if (repos && repos.length) return out;
+  /* Whatever the live list didn't cover still goes in: all of it when GitHub
+     is unreachable, and otherwise the curated repos that live under someone
+     else's account — stealthX is in the Turbin3 org. */
   for (const p of PROJECTS) {
     const slug = repoSlug(p.link);
     if (seen.has(slug)) continue;
     out.push({
       key: slug, title: p.title, desc: p.desc, link: p.link,
       language: null, stars: 0, pushedAt: null, featured: true,
-      isFork: false, archived: false, stack: p.stack, done: p.done,
+      isFork: false, archived: false, stack: p.stack, done: p.done, live: p.live ?? null,
     });
   }
   return out;
@@ -134,8 +142,14 @@ function ProjectsApp() {
     if (sort === "stars") sorted.sort((a, b) => b.stars - a.stars || a.title.localeCompare(b.title));
     else if (sort === "name") sorted.sort((a, b) => a.title.localeCompare(b.title));
     else sorted.sort((a, b) => (b.pushedAt ?? "").localeCompare(a.pushedAt ?? ""));
-    /* featured float to the top so the good work leads */
-    return sorted.sort((a, b) => Number(b.featured) - Number(a.featured));
+    /* featured float to the top so the good work leads — in the order they are
+       written down, on the default sort, since that order is the pitch */
+    const rank = new Map(PROJECTS.map((p, i) => [repoSlug(p.link), i]));
+    return sorted.sort((a, b) => {
+      if (a.featured !== b.featured) return Number(b.featured) - Number(a.featured);
+      if (sort === "recent" && a.featured) return rank.get(a.key)! - rank.get(b.key)!;
+      return 0;
+    });
   }, [all, q, sort]);
 
   const p = list[Math.min(sel, list.length - 1)];
@@ -146,7 +160,7 @@ function ProjectsApp() {
         title="Projects"
         sub={loading && !all.length
           ? "loading from github…"
-          : `${list.length} starred ${list.length === 1 ? "repository" : "repositories"}${failed ? " · offline copy" : " · live from github"}`}
+          : `${list.length} ${list.length === 1 ? "repository" : "repositories"}${failed ? " · offline copy" : " · live from github"}`}
       />
 
       <div className="proj-tools">
@@ -162,20 +176,17 @@ function ProjectsApp() {
             aria-label="Search projects"
           />
         </label>
-        <div className="seg seg-sm">
-          {(["recent", "stars", "name"] as Sort[]).map(sv => (
-            <button key={sv} className={sort === sv ? "on" : ""} onClick={() => setSort(sv)}>{sv}</button>
-          ))}
-        </div>
+        <Seg<Sort> className="seg-sm" label="Sort projects" options={SORTS} value={sort} onChange={setSort} />
       </div>
 
       <div className="finder">
-        <div className="finder-list" role="listbox" aria-label="Projects">
+        <div className="finder-list stagger" role="listbox" aria-label="Projects">
           {list.map((it, i) => (
             <button
               key={it.key}
               role="option"
               aria-selected={i === sel}
+              style={nth(i)}
               className={`repo-row ${i === sel ? "is-sel" : ""}`}
               onClick={() => setSel(i)}
               onDoubleClick={() => window.open(it.link, "_blank", "noreferrer")}>
@@ -183,7 +194,9 @@ function ProjectsApp() {
                 <span className="repo-name">
                   {it.title}
                   {it.featured && <span className="repo-star" title="Featured">★</span>}
-                  {it.isFork && <span className="repo-tag">fork</span>}
+                  {/* a hand-picked project is claimed as the work — a team repo
+                      forked to this account is still that work */}
+                  {it.isFork && !it.featured && <span className="repo-tag">fork</span>}
                   {it.archived && <span className="repo-tag">archived</span>}
                 </span>
                 <span className="repo-desc">{it.desc}</span>
@@ -206,23 +219,30 @@ function ProjectsApp() {
         </div>
 
         {p && (
-          <aside className="finder-detail">
+          /* keyed on the project so a new selection plays in rather than
+             swapping its text under a still frame */
+          <aside className="finder-detail swap-in" key={p.key}>
             <p className="kicker">{p.featured ? "Featured project" : "Repository"}</p>
             <h3>{p.title}</h3>
             <p className="doc-p">{p.desc}</p>
             <dl className="meta">
               {p.stack     && <div><dt>Stack</dt><dd>{p.stack}</dd></div>}
               {p.language  && <div><dt>Lang</dt><dd>{p.language}</dd></div>}
-              <div><dt>Stars</dt><dd>{p.stars}</dd></div>
+              {p.stars > 0 && <div><dt>Stars</dt><dd>{p.stars}</dd></div>}
               {p.pushedAt  && <div><dt>Updated</dt><dd>{timeAgo(p.pushedAt)}</dd></div>}
               {p.done !== null && <div><dt>Status</dt><dd>{p.done ? "Shipped" : "In progress"}</dd></div>}
             </dl>
-            <a className="btn" href={p.link} target="_blank" rel="noreferrer">
-              Open on GitHub
-              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
-                <path d="M2 10L10 2M10 2H3.5M10 2V8.5" stroke="currentColor" strokeWidth="1.3" />
-              </svg>
-            </a>
+            <div className="detail-acts">
+              <a className="btn" href={p.link} target="_blank" rel="noreferrer">
+                Open on GitHub
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
+                  <path d="M2 10L10 2M10 2H3.5M10 2V8.5" stroke="currentColor" strokeWidth="1.3" />
+                </svg>
+              </a>
+              {p.live && (
+                <a className="btn btn-ghost" href={p.live} target="_blank" rel="noreferrer">Live demo</a>
+              )}
+            </div>
             <p className="hint">Double-click a row to open it directly.</p>
           </aside>
         )}
@@ -234,24 +254,39 @@ function ProjectsApp() {
 /* ═════════════════════════════════════════════
    BACKGROUND — a record of roles
 ═════════════════════════════════════════════ */
+/* The rail draws itself down the page and each stop lands as the line reaches
+   it — the delays in .tl are tuned so the node and its card arrive together. */
 function BackgroundApp() {
+  const now = EXP.filter(e => e.current).length;
   return (
     <div className="app">
-      <AppHead title="Background" sub={`${EXP.length} roles & education`} />
-      <div className="doc" style={{ overflow: "auto" }}>
-      {EXP.map(e => (
-        <a className="exp" key={e.org} href={e.link} target="_blank" rel="noreferrer">
-          <span className="exp-period muted">{e.period}</span>
-          <span className="exp-main">
-            <strong>{e.org}</strong>
-            <span className="muted">{e.role}</span>
-            <span className="exp-desc">{e.desc}</span>
-          </span>
-          <svg className="exp-go" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
-            <path d="M2 10L10 2M10 2H3.5M10 2V8.5" stroke="currentColor" strokeWidth="1.3" />
-          </svg>
-        </a>
-      ))}
+      <AppHead title="Background" sub={`${EXP.length} roles & education · ${now} current`} />
+      <div className="doc tl-wrap">
+        <ol className="tl">
+          {EXP.map((e, i) => {
+            const body = (
+              <>
+                <span className="tl-period">{e.period}</span>
+                <span className="tl-org">{e.org}</span>
+                <span className="tl-role">{e.role}</span>
+                <span className="tl-desc">{e.desc}</span>
+                {e.link && (
+                  <svg className="tl-go" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
+                    <path d="M2 10L10 2M10 2H3.5M10 2V8.5" stroke="currentColor" strokeWidth="1.3" />
+                  </svg>
+                )}
+              </>
+            );
+            return (
+              <li className={`tl-item ${e.current ? "is-now" : ""}`} key={`${e.org}-${e.role}`} style={nth(i)}>
+                <span className="tl-node" aria-hidden />
+                {e.link
+                  ? <a className="tl-card" href={e.link} target="_blank" rel="noreferrer">{body}</a>
+                  : <div className="tl-card">{body}</div>}
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </div>
   );
@@ -262,6 +297,9 @@ function BackgroundApp() {
 ═════════════════════════════════════════════ */
 function StackApp() {
   const total = Object.values(SKILLS).flat().length;
+  /* one running count across the groups, so the cascade reads as a single
+     sweep down the folder rather than restarting at every heading */
+  let k = 0;
   return (
     <div className="app">
       <AppHead title="Tech Stack" sub={`${total} tools across ${Object.keys(SKILLS).length} areas`} />
@@ -269,11 +307,11 @@ function StackApp() {
         {Object.entries(SKILLS).map(([cat, items]) => (
           <section className="stack-group" key={cat}>
             <p className="kicker">{cat}</p>
-            <div className="tool-grid">
+            <div className="tool-grid stagger stagger-pop">
               {items.map(name => {
                 const tool = findTool(name);
                 return (
-                  <div className="tool" key={name}>
+                  <div className="tool" key={name} style={nth(k++)}>
                     <span className="tool-art">
                       {tool
                         ? <ToolIcon tool={tool} size={46} />
@@ -315,14 +353,14 @@ function ContactApp() {
     <div className="app">
       <AppHead title="Contact" sub={`${live.length} ways to reach me`} />
 
-      <div className="contact">
-        <p className="contact-lede">
+      <div className="contact stagger">
+        <p className="contact-lede" style={nth(0)}>
           Building something in Web3 — or want a second pair of eyes on a contract?
           Say hello. I read everything.
         </p>
 
         {email && (
-          <div className="mail-card" style={{ ["--tint" as string]: tintOf(email.id) }}>
+          <div className="mail-card" style={{ ["--tint" as string]: tintOf(email.id), ...nth(1) }}>
             <span className="mail-art"><SocialMark id={email.id} size={52} /></span>
             <span className="mail-body">
               <span className="kicker">{email.note}</span>
@@ -337,11 +375,11 @@ function ContactApp() {
           </div>
         )}
 
-        <div className="social-grid">
-          {rest.map(s => (
+        <div className="social-grid stagger" style={nth(2)}>
+          {rest.map((s, i) => (
             <a className="social-card" key={s.id} href={s.href}
               target="_blank" rel="noreferrer"
-              style={{ ["--tint" as string]: tintOf(s.id) }}>
+              style={{ ["--tint" as string]: tintOf(s.id), ...nth(i + 2) }}>
               <span className="social-art"><SocialMark id={s.id} size={46} /></span>
               <span className="social-text">
                 <strong>{s.label}</strong>
@@ -355,7 +393,7 @@ function ContactApp() {
           ))}
         </div>
 
-        <p className="hint contact-foot">
+        <p className="hint contact-foot" style={nth(rest.length + 2)}>
           <i className="dot-live" /> {ME.status} · based in {ME.location} · replies within a day
         </p>
       </div>
@@ -368,10 +406,32 @@ function ContactApp() {
 ═════════════════════════════════════════════ */
 type Zoom = "s" | "m" | "l";
 
+const ZOOMS = ["s", "m", "l"] as const satisfies readonly Zoom[];
+
 function PhotoApp() {
   const [zoom, setZoom] = useState<Zoom>("m");
   /* null = the grid; a number = that picture, full size */
   const [open, setOpen] = useState<number | null>(null);
+  /* the thumbnail that was clicked, so the picture can grow out of it */
+  const from = useRef<Rect | undefined>();
+  const big = useRef<HTMLImageElement>(null);
+
+  const show = (i: number, el: HTMLElement) => {
+    from.current = rectOf(el.querySelector("img"));
+    setOpen(i);
+  };
+
+  /* Only the first picture zooms out of its thumbnail; paging with the arrows
+     just swaps, since the thumbnail it would grow from is behind the viewer. */
+  useEffect(() => {
+    if (open === null || !from.current) return;
+    const img = big.current;
+    const r = from.current;
+    from.current = undefined;
+    if (!img) return;
+    if (img.complete) zoomFrom(img, r);
+    else img.addEventListener("load", () => zoomFrom(img, r), { once: true });
+  }, [open]);
 
   const count = SHOTS.length;
   const step = (d: number) => setOpen(i => (i === null ? i : (i + d + count) % count));
@@ -397,20 +457,14 @@ function PhotoApp() {
           <h2>Photos</h2>
           <p>{count} {count === 1 ? "picture" : "pictures"} · {ME.location}</p>
         </div>
-        <div className="seg seg-sm photos-zoom" role="group" aria-label="Thumbnail size">
-          {(["s", "m", "l"] as Zoom[]).map(z => (
-            <button key={z} className={zoom === z ? "on" : ""} onClick={() => setZoom(z)}
-              aria-label={`${z === "s" ? "Small" : z === "m" ? "Medium" : "Large"} thumbnails`}>
-              {z.toUpperCase()}
-            </button>
-          ))}
-        </div>
+        <Seg<Zoom> className="seg-sm photos-zoom" label="Thumbnail size" options={ZOOMS} value={zoom}
+          onChange={setZoom} render={z => z.toUpperCase()} />
       </header>
 
-      <div className={`shot-grid zoom-${zoom}`}>
+      <div className={`shot-grid stagger stagger-pop zoom-${zoom}`}>
         {SHOTS.map((s, i) => (
-          <button className="shot" key={s.key} onClick={() => setOpen(i)}
-            aria-label={`Open ${s.caption}`}>
+          <button className="shot" key={s.key} onClick={e => show(i, e.currentTarget)}
+            style={nth(i)} aria-label={`Open ${s.caption}`}>
             <img src={s.src} alt={s.caption} loading="lazy" />
             <span className="shot-cap">{s.caption}</span>
           </button>
@@ -419,7 +473,7 @@ function PhotoApp() {
 
       {shot && (
         <div className="viewer" onClick={() => setOpen(null)}>
-          <img className="viewer-img" src={shot.src} alt={shot.caption}
+          <img className="viewer-img" ref={big} key={shot.key} src={shot.src} alt={shot.caption}
             onClick={e => e.stopPropagation()} />
 
           {count > 1 && (
@@ -490,9 +544,9 @@ function WritingApp() {
         </div>
       )}
 
-      <div className="write-list">
-        {list.map(p => (
-          <a className="write-row" key={p.link} href={p.link} target="_blank" rel="noreferrer">
+      <div className="write-list stagger">
+        {list.map((p, i) => (
+          <a className="write-row" key={p.link} href={p.link} target="_blank" rel="noreferrer" style={nth(i)}>
             <span className="write-meta">
               <span className="write-date">{longDate(p.date)}</span>
               <span className="write-read">{p.read} min read</span>
@@ -583,6 +637,11 @@ function ResumeApp() {
    TERMINAL — a real little shell
 ═════════════════════════════════════════════ */
 type Line = { kind: "in" | "out" | "err"; text: string };
+
+/* Spelled out rather than built as `term-${kind}`: Tailwind keeps a rule in
+   index.css only if it can find the class written in the source, so the built
+   name lost its colour and errors printed in the same grey as everything else. */
+const LINE_CLASS: Record<Line["kind"], string> = { in: "term-in", out: "term-out", err: "term-err" };
 
 const BANNER: Line[] = [
   { kind: "out", text: `${ME.name} — abhist.dev shell` },
@@ -751,7 +810,7 @@ function TerminalApp({ open }: { open: (id: AppId) => void }) {
     <div className="term" onClick={() => inputRef.current?.focus()}>
       <div className="term-body" ref={bodyRef}>
         {lines.map((l, i) => (
-          <p key={i} className={`term-line term-${l.kind}`}>
+          <p key={i} className={`term-line ${LINE_CLASS[l.kind]}`}>
             {l.kind === "in" && <span className="term-prompt">$&nbsp;</span>}
             {l.text}
           </p>

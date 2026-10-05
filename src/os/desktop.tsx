@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { motion, useDragControls, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useDragControls, useMotionValue, useSpring, useTransform, type Transition } from "framer-motion";
 import { ME, SOCIALS, STATS, THEMES, PROJECTS, SKILLS } from "./data";
 import { AppIcon, SocialIcon } from "./icons";
 import { COVER } from "./gallery";
@@ -8,8 +8,9 @@ import { CONFIG } from "./config";
 
 import { useCodeforces, useGitHub, useGitHubActivity, useWeather, weatherText } from "./live";
 import { NowPlaying } from "./music";
+import { CountUp, nth } from "./motion";
 import {
-  APPS, appMeta, fmtDate, fmtTime, hasApp, MIN_H, MIN_W, useClock, useSystem,
+  APPS, appMeta, fmtDate, fmtTime, hasApp, MIN_H, MIN_W, rectOf, useClock, useSystem,
   type AppId, type WinState,
 } from "./system";
 
@@ -94,7 +95,7 @@ export function MenuBar() {
   const [menu, setMenu] = useState<string | null>(null);
 
   return (
-    <div className="bar" onMouseLeave={() => setMenu(null)}>
+    <div className="bar anim-drop" onMouseLeave={() => setMenu(null)}>
       <div className="bar-left">
         <img className="bar-avatar" src={ME.avatar} alt="" />
         <strong className="bar-name">{ME.name}</strong>
@@ -159,15 +160,20 @@ export function DesktopIcons() {
   const { open } = useSystem();
   const [sel, setSel] = useState<AppId | null>(null);
 
+  /* the window grows out of the artwork, not the whole label-and-padding box */
+  const launch = (id: AppId, el: HTMLElement) => open(id, rectOf(el.querySelector(".icon-art")));
+
   return (
     <div className="icons" onClick={e => { if (e.target === e.currentTarget) setSel(null); }}>
       {APPS.filter(a => a.onDesktop).map((a, i) => (
         <button
           key={a.id}
           className={`icon anim-pop ${sel === a.id ? "is-sel" : ""}`}
-          style={{ animationDelay: `${0.2 + i * 0.05}s` }}
+          style={{ animationDelay: `${0.32 + i * 0.045}s` }}
           onClick={() => setSel(a.id)}
-          onDoubleClick={() => open(a.id)}
+          onDoubleClick={e => launch(a.id, e.currentTarget)}
+          /* a click selects, so the keyboard needs its own way to open */
+          onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); launch(a.id, e.currentTarget); } }}
           aria-label={`${a.name} — double-click to open`}>
           <span className="icon-art"><AppIcon kind={a.kind} size={84} src={COVER} /></span>
           <span className="icon-label">{a.name}</span>
@@ -183,12 +189,12 @@ export function DesktopIcons() {
 export function Intro() {
   const { open } = useSystem();
   return (
-    <div className="intro anim-rise" style={{ animationDelay: "0.1s" }}>
+    <div className="intro anim-rise" style={{ animationDelay: "0.16s" }}>
       <img className="intro-avatar" src={ME.avatar} alt={ME.name} />
       <div className="intro-text">
         <p className="intro-kicker">{ME.role}</p>
         <p>{ME.bio}</p>
-        <button className="intro-more" onClick={() => open("about")}>
+        <button className="intro-more" onClick={e => open("about", rectOf(e.currentTarget))}>
           More about me
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
             <path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" strokeWidth="1.3" />
@@ -216,7 +222,7 @@ export function Widgets() {
   const cf   = useCodeforces();
 
   return (
-    <aside className="widgets anim-slide" style={{ animationDelay: "0.2s" }}>
+    <aside className="widgets">
 
       <div className="w-card w-theme">
         <p className="w-kicker">Choose a theme</p>
@@ -251,20 +257,21 @@ export function Widgets() {
 
       {/* live GitHub */}
       {(gh.data || gh.loading) && (
-        <button className="w-card w-gh" onClick={() => open("projects")}>
+        <button className="w-card w-gh" onClick={e => open("projects", rectOf(e.currentTarget))}>
           <p className="w-kicker">GitHub · {CONFIG.github}</p>
           {gh.data ? (
             <>
               <div className="w-stats">
-                <div><strong>{gh.data.repos}</strong><span>repos</span></div>
-                <div><strong>{gh.data.stars}</strong><span>stars</span></div>
-                <div><strong>{PROJECTS.length}</strong><span>featured</span></div>
+                <div><strong><CountUp value={gh.data.repos} /></strong><span>repos</span></div>
+                <div><strong><CountUp value={gh.data.stars} /></strong><span>stars</span></div>
+                <div><strong><CountUp value={PROJECTS.length} /></strong><span>featured</span></div>
               </div>
               {act.data && (
                 <>
                   <div className="spark" aria-label="Recent public activity">
                     {act.data.map((n, i) => (
-                      <span key={i} className="spark-b" style={{ opacity: n ? Math.min(1, 0.3 + n * 0.18) : 0.1 }} />
+                      <span key={i} className="spark-b"
+                        style={{ ...nth(i), opacity: n ? Math.min(1, 0.3 + n * 0.18) : 0.1 }} />
                     ))}
                   </div>
                   <p className="w-sub">last 21 days of public activity</p>
@@ -303,8 +310,8 @@ export function Widgets() {
       <div className="w-card">
         <p className="w-kicker">By the numbers</p>
         <div className="w-stats">
-          {STATS.map(([v, l]) => (
-            <div key={l}><strong>{v}</strong><span>{l}</span></div>
+          {STATS.map(([v, l], i) => (
+            <div key={l}><strong><CountUp value={v} delay={700 + i * 90} /></strong><span>{l}</span></div>
           ))}
         </div>
       </div>
@@ -318,8 +325,21 @@ export function Widgets() {
 /* `win` is passed in rather than looked up: a closing window is still being
    rendered after the close is asked for, and a lookup by id would race the
    manager dropping it. */
-/* Which edges a handle drags. "e" widens, "s" heightens, "se" both. */
+/* Which edges a handle drags. "e" widens, "s" heightens, "se" both.
+
+   The class names are written out in full on purpose. index.css sits in a
+   Tailwind layer, and Tailwind drops any rule there whose class it can't find
+   spelled out in the source — `grip-${edge}` never spells one, so all three
+   grips shipped with no size at all and windows could not be resized. */
 const EDGES = ["e", "s", "se"] as const;
+const GRIP_CLASS: Record<typeof EDGES[number], string> = { e: "grip-e", s: "grip-s", se: "grip-se" };
+
+/* Handing a window an onUpdate keeps framer from offloading its opacity fade to
+   the Web Animations API. That path finishes a frame before framer writes the
+   end value, and for that one frame the window snaps back to full opacity — a
+   minimised window flashed solid beside the dock on its way in. Driven from
+   framer's own frame loop the fade lands exactly on its last value. */
+const keepOnMainThread = () => {};
 
 function Window({ win }: { win: WinState }) {
   const { close, focus, minimise, zoom, move, resize, topId, open } = useSystem();
@@ -358,22 +378,61 @@ function Window({ win }: { win: WinState }) {
     window.addEventListener("pointerup", onUp);
   };
 
+  /* A zoom is the one size change that should animate. Every other one — a
+     drag on a grip — has already been painted onto the node by the time state
+     hears of it, so tweening it would play the resize a second time. */
+  const lastZoom = useRef(win.zoomed);
+  const zoomFlip = lastZoom.current !== win.zoomed;
+  useEffect(() => { lastZoom.current = win.zoomed; }, [win.zoomed]);
+
+  /* Where a minimised window goes: into its own tile in the dock, the way the
+     macOS scale effect does it. No tile (the app isn't docked) and it just
+     drops back and fades where it stands. */
+  const tile = win.minimised ? rectOf(document.querySelector(`[data-dock="${id}"] .dock-art`)) : undefined;
+
+  /* centre a w×h box on a rect at the scale that makes it the rect's width */
+  const onto = (r: { x: number; y: number; w: number; h: number }) => ({
+    x: r.x + r.w / 2 - win.w / 2,
+    y: r.y + r.h / 2 - win.h / 2,
+    scale: Math.max(0.05, r.w / win.w),
+  });
+
+  /* A launched window grows out of the icon that launched it. One restored
+     from the last visit has no launcher, so it settles in from just below. */
+  const initial = win.origin
+    ? { ...onto(win.origin), opacity: 0, width: win.w, height: win.h }
+    : { x: win.x, y: win.y + 14, scale: 0.96, opacity: 0, width: win.w, height: win.h };
+
+  const animate = {
+    ...(tile ? onto(tile) : { x: win.x, y: win.y, scale: win.minimised ? 0.9 : 1 }),
+    opacity: win.minimised ? 0 : 1,
+    width: win.w, height: win.h,
+    pointerEvents: (win.minimised ? "none" : "auto") as "none" | "auto",
+  };
+
+  const transition: Transition = {
+    /* going into the dock is critically damped — an overshoot past a 46px
+       target reads as a miss; coming out keeps a touch of spring */
+    default: win.minimised
+      ? { type: "spring", stiffness: 300, damping: 36, mass: 0.8 }
+      : { type: "spring", stiffness: 380, damping: 30, mass: 0.75 },
+    /* on the way in the window stays solid until it is nearly in the tile */
+    opacity: win.minimised
+      ? { duration: 0.42, ease: [0.7, 0, 0.9, 0.3] }
+      : { duration: 0.2, ease: "easeOut" },
+    width:  zoomFlip ? { type: "spring", stiffness: 340, damping: 34 } : { duration: 0 },
+    height: zoomFlip ? { type: "spring", stiffness: 340, damping: 34 } : { duration: 0 },
+  };
+
   return (
     <motion.div
       ref={ref}
       className={`win ${active ? "is-active" : ""} ${win.closing ? "is-closing" : ""}`}
-      style={{ width: win.w, height: win.h, zIndex: 100 + win.z }}
-      initial={{ opacity: 0, scale: 0.9, y: win.y + 18, x: win.x }}
-      animate={{
-        opacity: win.minimised ? 0 : 1,
-        scale: win.minimised ? 0.86 : 1,
-        x: win.x, y: win.y,
-        pointerEvents: win.minimised ? "none" : "auto",
-      }}
-      transition={{
-        default: { type: "spring", stiffness: 420, damping: 32, mass: 0.7 },
-        opacity: { duration: 0.18 },
-      }}
+      style={{ zIndex: 100 + win.z }}
+      initial={initial}
+      animate={animate}
+      transition={transition}
+      onUpdate={keepOnMainThread}
       drag
       dragControls={controls}
       dragListener={false}
@@ -403,7 +462,7 @@ function Window({ win }: { win: WinState }) {
       {!win.zoomed && EDGES.map(edge => (
         <span
           key={edge}
-          className={`win-grip grip-${edge}`}
+          className={`win-grip ${GRIP_CLASS[edge]}`}
           onPointerDown={startResize(edge)}
           aria-hidden
         />
@@ -428,9 +487,21 @@ function DockTile({ app, mouseX, isOpen, onOpen }: {
   app: typeof APPS[number];
   mouseX: ReturnType<typeof useMotionValue<number | null>>;
   isOpen: boolean;
-  onOpen: () => void;
+  onOpen: (from: HTMLElement | null) => void;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
+  const art = useRef<HTMLSpanElement>(null);
+
+  /* The launch bounce. It keys off the app *becoming* open rather than off the
+     click, so a launch from the desktop, Spotlight or the terminal bounces the
+     tile too. The ref starts at the current state, so a desk restored from the
+     last visit doesn't bounce everything at once. */
+  const [hop, setHop] = useState(0);
+  const wasOpen = useRef(isOpen);
+  useEffect(() => {
+    if (isOpen && !wasOpen.current) setHop(h => h + 1);
+    wasOpen.current = isOpen;
+  }, [isOpen]);
 
   const distance = useTransform(mouseX, (x) => {
     if (x === null || !ref.current) return 9999;
@@ -443,9 +514,13 @@ function DockTile({ app, mouseX, isOpen, onOpen }: {
   const lift  = useSpring(useTransform(distance, [0, 60, 130], [-12, -5, 0]), spring);
 
   return (
-    <button ref={ref} className="dock-item" onClick={onOpen} aria-label={app.name}>
-      <motion.span className="dock-art" style={{ scale, y: lift }}>
-        <AppIcon kind={app.kind} size={46} src={COVER} />
+    <button ref={ref} className="dock-item" data-dock={app.id} onClick={() => onOpen(art.current)} aria-label={app.name}>
+      <motion.span ref={art} className="dock-art" style={{ scale, y: lift }}>
+        {/* a new key restarts the bounce; the magnification above is a
+            separate transform, so the two never fight over one property */}
+        <span key={hop} className={hop ? "dock-hop" : "dock-still"}>
+          <AppIcon kind={app.kind} size={46} src={COVER} />
+        </span>
       </motion.span>
       <span className="dock-tip">{app.name}</span>
       <span className={`dock-dot ${isOpen ? "on" : ""}`} />
@@ -459,7 +534,7 @@ export function Dock() {
   const dockApps = APPS.filter(a => a.inDock);
 
   return (
-    <div className="dock-wrap anim-rise" style={{ animationDelay: "0.35s" }}>
+    <div className="dock-wrap dock-enter">
       <div
         className="dock"
         onPointerMove={e => mouseX.set(e.clientX)}
@@ -469,8 +544,8 @@ export function Dock() {
             key={a.id}
             app={a}
             mouseX={mouseX}
-            isOpen={windows.some(w => w.id === a.id)}
-            onOpen={() => open(a.id)}
+            isOpen={windows.some(w => w.id === a.id && !w.closing)}
+            onOpen={el => open(a.id, rectOf(el))}
           />
         ))}
       </div>

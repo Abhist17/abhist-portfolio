@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { PROJECTS, SKILLS, ME } from "./data";
 import { useSystem } from "./system";
 
@@ -17,6 +16,7 @@ const LINES: Line[] = [
   { text: "mounting /dev/abhist", ok: true, delay: 130 },
   { text: "loading solidity.ko", ok: true, delay: 110 },
   { text: "loading rust.ko", ok: true, delay: 100 },
+  { text: "loading anchor.ko", ok: true, delay: 90 },
   { text: `indexing ${PROJECTS.length} repositories`, ok: true, delay: 150 },
   { text: `registering ${Object.values(SKILLS).flat().length} tools`, ok: true, delay: 110 },
   { text: "starting evm daemon", ok: true, delay: 120 },
@@ -75,6 +75,9 @@ export function BootScreen() {
           </p>
         ))}
         {shown < LINES.length && <span className="boot-caret" />}
+      </div>
+      <div className="boot-bar" aria-hidden>
+        <i style={{ transform: `scaleX(${shown / LINES.length})` }} />
       </div>
       <p className="boot-skip">Press any key to skip</p>
     </div>

@@ -14,6 +14,17 @@ export type AppId =
   | "about" | "projects" | "background" | "stack" | "contact" | "terminal" | "photo" | "merge"
   | "resume" | "writing";
 
+/* A screen rectangle — where a window was launched from, so it can grow out
+   of that spot instead of appearing from nowhere. */
+export type Rect = { x: number; y: number; w: number; h: number };
+
+/** The on-screen box of an element, as a Rect. */
+export const rectOf = (el: Element | null | undefined): Rect | undefined => {
+  if (!el) return undefined;
+  const b = el.getBoundingClientRect();
+  return { x: b.left, y: b.top, w: b.width, h: b.height };
+};
+
 export type WinState = {
   id: AppId;
   x: number; y: number;
@@ -26,6 +37,8 @@ export type WinState = {
   closing?: boolean;
   /* geometry to restore when un-zooming */
   prev?: { x: number; y: number; w: number; h: number };
+  /* what launched it — only read by the opening animation, never persisted */
+  origin?: Rect;
 };
 
 export type AppMeta = {
@@ -47,12 +60,12 @@ export type AppMeta = {
    costs a dead icon rather than a broken window. */
 export const APPS: AppMeta[] = ([
   { id: "projects",   name: "Projects",   kind: "folder",   w: 760, h: 520, slot: 0, onDesktop: true,  inDock: true  },
-  { id: "about",      name: "About Me",   kind: "doc",      w: 620, h: 480, slot: 1, onDesktop: true,  inDock: true  },
+  { id: "about",      name: "About Me",   kind: "doc",      w: 640, h: 580, slot: 1, onDesktop: true,  inDock: true  },
   { id: "writing",    name: "Writing",    kind: "writing",  w: 720, h: 560, slot: 2, onDesktop: true,  inDock: true  },
   { id: "resume",     name: "Resume",     kind: "pdf",      w: 720, h: 720, slot: 3, onDesktop: true,  inDock: true  },
-  { id: "background", name: "Background", kind: "folder-alt", w: 720, h: 460, slot: 4, onDesktop: true,  inDock: true  },
+  { id: "background", name: "Background", kind: "folder-alt", w: 720, h: 580, slot: 4, onDesktop: true,  inDock: true  },
   { id: "terminal",   name: "Terminal",   kind: "terminal", w: 680, h: 440, slot: 5, onDesktop: true,  inDock: true  },
-  { id: "stack",      name: "Tech Stack", kind: "grid",     w: 660, h: 580, slot: 6, onDesktop: false, inDock: true  },
+  { id: "stack",      name: "Tech Stack", kind: "grid",     w: 660, h: 660, slot: 6, onDesktop: false, inDock: true  },
   { id: "contact",    name: "Contact",    kind: "mail",     w: 680, h: 620, slot: 7, onDesktop: true,  inDock: true  },
   { id: "merge",      name: "Merge",      kind: "merge",   w: 520, h: 660, slot: 8, onDesktop: true,  inDock: true  },
   { id: "photo",      name: "Photos",     kind: "photo",    w: 780, h: 580, slot: 9, onDesktop: true,  inDock: true  },
@@ -74,7 +87,7 @@ type SystemCtx = {
   booted: boolean;
   boot: () => void;
   windows: WinState[];
-  open: (id: AppId) => void;
+  open: (id: AppId, from?: Rect) => void;
   close: (id: AppId) => void;
   focus: (id: AppId) => void;
   minimise: (id: AppId) => void;
@@ -159,7 +172,7 @@ export function System({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const open = useCallback((id: AppId) => {
+  const open = useCallback((id: AppId, from?: Rect) => {
     setWindows(ws => {
       const existing = ws.find(w => w.id === id);
       const top = ws.reduce((m, w) => Math.max(m, w.z), 0);
@@ -167,7 +180,7 @@ export function System({ children }: { children: React.ReactNode }) {
       if (existing) {
         return ws.map(w => (w.id === id ? { ...w, minimised: false, z: top + 1 } : w));
       }
-      return [...ws, { ...spawn(id, ws.length), z: top + 1 }];
+      return [...ws, { ...spawn(id, ws.length), z: top + 1, origin: from }];
     });
   }, []);
 
@@ -228,7 +241,8 @@ export function System({ children }: { children: React.ReactNode }) {
 
   /* write the desk back on every change; a full desktop is a few hundred bytes */
   useEffect(() => {
-    const keep = windows.filter(w => !w.closing);
+    /* origin is dropped: a restored desk should not replay every launch */
+    const keep = windows.filter(w => !w.closing).map(({ origin: _origin, ...w }) => w);
     try { localStorage.setItem(SESSION, JSON.stringify({ windows: keep, theme })); }
     catch { /* private mode, or quota — the desk just won't persist */ }
   }, [windows, theme]);
