@@ -203,6 +203,166 @@ export const TOOLS: Tool[] = [
       </>
     ),
   },
+  {
+    id: "sql", name: "SQL",
+    art: (
+      <>
+        {sq("#16212e")}
+        <path d="M13 15v18a11 4 0 0 0 22 0V15z" fill="#3b82f6" />
+        <path d="M13 21a11 4 0 0 0 22 0M13 27a11 4 0 0 0 22 0" stroke="#16212e" strokeWidth="1.4" fill="none" opacity=".6" />
+        <ellipse cx="24" cy="15" rx="11" ry="4" fill="#93c5fd" />
+      </>
+    ),
+  },
+  {
+    id: "anchor", name: "Anchor",
+    art: (
+      <>
+        {sq("#0e1a2b")}
+        <g fill="none" stroke="#e8edf5" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="24" cy="13.4" r="3.2" />
+          <path d="M24 16.6V37M18 21.6h12" />
+          <path d="M13 28.4a11 9 0 0 0 22 0" />
+          <path d="M10.2 25.6L13 28.4l3.6-1.4M37.8 25.6L35 28.4l-3.6-1.4" />
+        </g>
+      </>
+    ),
+  },
+  {
+    id: "foundry", name: "Foundry",
+    art: (
+      <>
+        {sq("#161412")}
+        <path d="M11 16H31C35 16 38 17 39.5 19C36 20.2 33 20.8 31 21L28.5 24.5L31.5 30L33.5 33H12.5L14.5 30L17.5 24.5L13 21.5C11.6 20.6 11 19 11 17.5Z"
+          fill="#e8913a" />
+        <rect x="11" y="16" width="20" height="2.2" fill="#f6c27c" />
+      </>
+    ),
+  },
+  {
+    id: "magicblock", name: "MagicBlock",
+    art: (
+      <>
+        {sq("#1b1530")}
+        <g transform="translate(22 26) scale(.95)">
+          <path d="M0-12L10.4-6 0 0-10.4-6z" fill="#ede9fe" />
+          <path d="M-10.4-6L0 0V12L-10.4 6z" fill="#a78bfa" />
+          <path d="M10.4-6L0 0V12L10.4 6z" fill="#7c3aed" />
+        </g>
+        <path d="M35.5 8.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#fde68a" />
+      </>
+    ),
+  },
+  {
+    id: "litesvm", name: "LiteSVM",
+    art: (
+      <>
+        {sq("#0d1f17")}
+        <text x="24" y="20" textAnchor="middle" fill="#9cf5cf"
+          style={{ font: "500 9px 'Inter Tight', system-ui, sans-serif", letterSpacing: ".08em" }}>lite</text>
+        <text x="24" y="33" textAnchor="middle" fill="#14f195"
+          style={{ font: "700 13.5px 'Inter Tight', system-ui, sans-serif", letterSpacing: "-0.01em" }}>SVM</text>
+      </>
+    ),
+  },
+  {
+    id: "next", name: "Next.js",
+    art: (
+      <>
+        {sq("#0a0a0a")}
+        <circle cx="24" cy="24" r="13" fill="none" stroke="#fff" strokeWidth="1.6" />
+        <path d="M19.4 30.6V17.4L30.4 32.4" stroke="#fff" strokeWidth="2.3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M28.6 17.4v8.4" stroke="#fff" strokeWidth="2.3" strokeLinecap="round" />
+      </>
+    ),
+  },
+  {
+    id: "aws", name: "AWS",
+    art: (
+      <>
+        {sq("#232f3e")}
+        <text x="24" y="26" textAnchor="middle" fill="#fff"
+          style={{ font: "700 15px 'Inter Tight', system-ui, sans-serif", letterSpacing: "-0.01em" }}>aws</text>
+        <g stroke="#ff9900" strokeWidth="2.3" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12.5 30.5c6.6 4 16 4 22.6 0" />
+          <path d="M31.4 29.4l3.7 1.1-1.2 3.6" />
+        </g>
+      </>
+    ),
+  },
+  {
+    id: "docker", name: "Docker",
+    art: (
+      <>
+        {sq("#1d63ed")}
+        <g fill="#fff">
+          {[11, 16, 21, 26, 31].map(x => <rect key={`a${x}`} x={x} y="21.6" width="4.2" height="4.2" rx=".6" />)}
+          {[16, 21, 26].map(x => <rect key={`b${x}`} x={x} y="16.6" width="4.2" height="4.2" rx=".6" />)}
+          <rect x="26" y="11.6" width="4.2" height="4.2" rx=".6" />
+          <path d="M8.5 27.2h30.2c.6-1.6 2-2.4 3.6-2.2-.2 1.3-1 2.2-2.2 2.6-1.6 6.2-8.2 9.8-16.4 9.8-7.6 0-13.2-3.6-15.2-10.2z" />
+        </g>
+      </>
+    ),
+  },
+  {
+    id: "kubernetes", name: "Kubernetes",
+    art: (
+      <>
+        {sq("#326ce5")}
+        <g transform="translate(24 24)" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" fill="none">
+          <circle r="7.6" />
+          {Array.from({ length: 7 }, (_, i) => (
+            <path key={i} d="M0 -2.6V-12.6" transform={`rotate(${(i * 360) / 7})`} />
+          ))}
+        </g>
+        <circle cx="24" cy="24" r="2.6" fill="#fff" />
+      </>
+    ),
+  },
+  {
+    id: "git", name: "Git",
+    art: (
+      <>
+        {sq("#f05133")}
+        <g stroke="#fff" strokeWidth="2.6" strokeLinecap="round" fill="none">
+          <path d="M18 15v19" />
+          <path d="M18 28c0-5 4-7 11-7.4" />
+        </g>
+        <circle cx="18" cy="14" r="3.3" fill="#fff" />
+        <circle cx="18" cy="34" r="3.3" fill="#fff" />
+        <circle cx="30.6" cy="20.6" r="3.3" fill="#fff" />
+      </>
+    ),
+  },
+  {
+    id: "linux", name: "Linux",
+    art: (
+      <>
+        {sq("#ecebe6")}
+        <ellipse cx="24" cy="27.5" rx="10" ry="11.5" fill="#18181b" />
+        <ellipse cx="24" cy="15.5" rx="6.6" ry="7" fill="#18181b" />
+        <ellipse cx="24" cy="29.5" rx="6.6" ry="8.4" fill="#fff" />
+        <ellipse cx="21.6" cy="14.6" rx="1.6" ry="2" fill="#fff" />
+        <ellipse cx="26.4" cy="14.6" rx="1.6" ry="2" fill="#fff" />
+        <circle cx="21.9" cy="15" r=".8" fill="#18181b" />
+        <circle cx="26.1" cy="15" r=".8" fill="#18181b" />
+        <path d="M21 18.2q3-1.6 6 0-1.2 2.4-3 2.4t-3-2.4z" fill="#f5b400" />
+        <ellipse cx="18.4" cy="38.6" rx="4.6" ry="2.2" fill="#f5b400" />
+        <ellipse cx="29.6" cy="38.6" rx="4.6" ry="2.2" fill="#f5b400" />
+      </>
+    ),
+  },
+  {
+    id: "pytorch", name: "PyTorch",
+    art: (
+      <>
+        {sq("#1f1412")}
+        <path d="M24 11.5l-6.6 6.6a9.4 9.4 0 1 0 13.3 0" fill="none" stroke="#ee4c2c" strokeWidth="3"
+          strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="28.8" cy="15.2" r="1.8" fill="#ee4c2c" />
+      </>
+    ),
+  },
 ];
 
 /** Every skill maps to a mark, so the Tech Stack folder is all logos. */

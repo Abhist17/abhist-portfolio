@@ -6,39 +6,48 @@
 export const ME = {
   name: "Abhist Kamle",
   handle: "@_abhist_",
-  role: "Web3 Developer",
+  role: "Software Engineer",
   location: "Nagpur, IN",
   status: "Open to Buidl",
   avatar: "/photos/abhiii.jpg",
-  bio: "1.5 yrs into Web3. Eth & Solana dev. Proficient in Solidity & Rust. B.Tech CS @ IIIT Nagpur. Web3 Lead at Elevate Club. Core member of Bhaisaaab DAO. Won couple of hackathons. Competitive programmer.",
+  bio: "2+ yrs building on Ethereum & Solana. Solidity & Rust. Accelerated Builder @ Turbin3, where I shipped stealthX. B.Tech CS @ IIIT Nagpur. Blockchain Lead at Elevate. Core member of Bhaisaaab DAO. Won a couple of hackathons.",
 };
-
-export const ROLES = ["Web3 Developer.", "Defi.", "Builder @Turbin3.", "CP/DSA Grinder."];
 
 export const ABOUT = [
-  "I'm a Web3 developer based in Nagpur, India. Started with competitive programming, fell into blockchain, haven't looked back. Currently doing B.Tech in CS at IIIT Nagpur while building in the Solana and Ethereum ecosystems.",
-  "I write Solidity and Rust. I care about security, gas efficiency, and smart contracts that actually work under pressure. Beyond blockchain — full-stack apps, CLI tools, scripts that solve real problems.",
-  "Off-chain: Web3 Lead at Elevate Club, Core Member of Bhaisaaab DAO, Turbin3 builder. Multiple projects shipped. Still grinding CP-DSA. If I'm not writing contracts, I'm reading them.",
+  "I'm a Web3 engineer based in Nagpur, India — two-plus years of shipping smart contracts and dApps across the EVM and Solana. Started with competitive programming, fell into blockchain, haven't looked back. B.Tech in CS at IIIT Nagpur, class of 2028.",
+  "I write Solidity and Rust. Most of my time goes into protocol work: Anchor programs, DeFi primitives, and the infrastructure underneath them. I care about security, gas, and contracts that hold up under pressure — and I'll happily go full-stack to put a real product on top.",
+  "Right now: Accelerated Builder at Turbin3, where I built stealthX — a private, gasless machine-to-machine payment protocol on MagicBlock's ephemeral rollups and x402. Off-chain I run Web3 at Elevate IIITN and help onboard builders with Bhaisaaab DAO.",
 ];
 
+/* Every name here should have a mark in tech.tsx — the Tech Stack folder
+   falls back to a two-letter tile, which reads as a gap in the set. */
 export const SKILLS: Record<string, string[]> = {
-  Blockchain: ["Solidity", "Rust", "Ethereum", "Solana", "Hardhat", "Ethers.js", "Web3.js"],
-  Frontend:   ["React", "TypeScript", "JavaScript", "Tailwind"],
-  Systems:    ["Node.js", "Python", "Redis", "C++"],
+  Languages:    ["Rust", "Solidity", "C++", "Python", "TypeScript", "JavaScript", "SQL"],
+  Blockchain:   ["Solana", "Anchor", "Ethereum", "Foundry", "Hardhat", "MagicBlock", "LiteSVM"],
+  Web:          ["React", "Next.js", "Node.js", "Tailwind", "Ethers.js", "Web3.js"],
+  "Infra & ML": ["AWS", "Docker", "Kubernetes", "Git", "Linux", "Redis", "PyTorch"],
 };
 
+/* `live` is a deployed demo, shown as a second button next to the repo. */
 export type Project = {
-  n: string; title: string; done: boolean; stack: string; link: string; desc: string;
+  n: string; title: string; done: boolean; stack: string; link: string; desc: string; live?: string;
 };
 
+/* Hand-picked work. Every entry here is listed in Projects whether or not the
+   repo has a star — and whether or not it lives under CONFIG.github, which is
+   how stealthX (a Turbin3 org repo) gets in. */
 export const PROJECTS: Project[] = [
-  { n:"01", title:"Sadak Sathi",            done:true,  stack:"HTML · CSS · JS · Python",      link:"https://github.com/Abhist17/sadak-sathi-",           desc:"Real-world problem solving via tech-driven systems focused on road safety, reporting, and actionable civic insights." },
-  { n:"02", title:"Web3 Todo",              done:true,  stack:"Solidity · JS · HTML",          link:"https://github.com/Abhist17/todo-web3",              desc:"Fully on-chain task manager with immutable state. Built to explore decentralized state persistence and user-owned data." },
-  { n:"03", title:"Trade Journal",          done:false, stack:"TypeScript · JS",               link:"https://github.com/Abhist17/trade-journal",          desc:"Performance tracking system for traders — logs trades, analyzes patterns, and enforces disciplined decision-making." },
-  { n:"04", title:"JD-CV Match AI",         done:true,  stack:"TypeScript · Python",           link:"https://github.com/Abhist17/JD-CV-Matching",         desc:"Embedding + NER-based matching engine that aligns resumes with job descriptions using semantic similarity scoring." },
-  { n:"05", title:"DigiPramaan",            done:true,  stack:"Solidity · Web3.js · Node.js",  link:"https://github.com/Abhist17/iitr",                   desc:"A REST API that accepts Indian government identity documents (Aadhaar, PAN, Domicile, etc.), automatically processes them, and returns structured data." },
-  { n:"06", title:"Sentra",                 done:false, stack:"TypeScript · Node.js · Redis",  link:"https://github.com/Abhist17/sentra",                 desc:"Backend-focused risk monitoring engine that detects market anomalies and triggers real-time alerts via Telegram." },
-  { n:"07", title:"Web3 Attendance System", done:true,  stack:"Solidity · React · Ethers.js",  link:"https://github.com/Abhist17/web3-attendance-system", desc:"Decentralized attendance tracking leveraging smart contracts for transparency, auditability, and trustless record keeping." },
+  { n:"01", title:"stealthX",               done:true,  stack:"Rust · Anchor · MagicBlock",    link:"https://github.com/Turbin3/accel-StealthX",          desc:"Private, gasless machine-to-machine payments for AI agents on Solana — settled through MagicBlock ephemeral rollups and x402." },
+  { n:"02", title:"Sentra",                 done:true,  stack:"Rust · Solana · TypeScript",    link:"https://github.com/Abhist17/sentra",                 desc:"On-chain portfolio risk engine for Solana. Computes Value at Risk in real time and writes the risk data on-chain for continuous monitoring." },
+  { n:"03", title:"Rebind",                 done:true,  stack:"Solidity",                      link:"https://github.com/Abhist17/ReBind",                 live:"https://re-bind.vercel.app", desc:"Recovery infrastructure for compliance-restricted real-world assets: rebinds holdings to an existing verified identity after key loss." },
+  { n:"04", title:"Verityne",               done:true,  stack:"Python · Next.js",              link:"https://github.com/Abhist17/verityne",               live:"https://verityne.onrender.com/", desc:"Deepfake-aware KYC verification. Independent detectors fuse into one explainable verdict, with an auditable trail behind every decision." },
+  { n:"05", title:"DigiPramaan",            done:true,  stack:"TypeScript · Node.js",          link:"https://github.com/Abhist17/iitr",                   desc:"Document processing engine for Indian identity documents — extracts structured data, optimises the images for storage, and reports field-level confidence." },
+  { n:"06", title:"Kairos",                 done:true,  stack:"Python",                        link:"https://github.com/Abhist17/kairos",                 desc:"Real-time options trade timing engine. Scores contracts on timing, volatility, liquidity and market conditions to surface efficient entries." },
+  { n:"07", title:"Web3 Attendance System", done:true,  stack:"Solana · TypeScript",           link:"https://github.com/Abhist17/web3-attendance-system", desc:"Decentralized attendance tracking on Solana — transparent, auditable, trustless record keeping." },
+  { n:"08", title:"JD-CV Match AI",         done:true,  stack:"TypeScript · Python",           link:"https://github.com/Abhist17/JD-CV-Matching",         desc:"Embedding + NER-based matching engine that aligns resumes with job descriptions using semantic similarity scoring." },
+  { n:"09", title:"Trade Journal",          done:false, stack:"TypeScript · JS",               link:"https://github.com/Abhist17/trade-journal",          desc:"Performance tracking system for traders — logs trades, analyzes patterns, and enforces disciplined decision-making." },
+  { n:"10", title:"Web3 Todo",              done:true,  stack:"Solidity · JS · HTML",          link:"https://github.com/Abhist17/todo-web3",              desc:"Fully on-chain task manager with immutable state. Built to explore decentralized state persistence and user-owned data." },
+  { n:"11", title:"Sadak Sathi",            done:true,  stack:"HTML · CSS · JS · Python",      link:"https://github.com/Abhist17/sadak-sathi-",           desc:"Real-world problem solving via tech-driven systems focused on road safety, reporting, and actionable civic insights." },
 ];
 
 /* ── writing ──────────────────────────────
@@ -88,13 +97,19 @@ export const WRITING: Post[] = [
   },
 ];
 
-export type Exp = { role: string; org: string; period: string; desc: string; link: string };
+/* Newest start first, as on the résumé — the Background app draws them as a timeline in this order.
+   `current` puts a live pulse on the node; leave `link` empty for no link. */
+export type Exp = {
+  role: string; org: string; period: string; desc: string; link: string;
+  current?: boolean;
+};
 
 export const EXP: Exp[] = [
-  { role:"Web3 Lead",   org:"Elevate Club",   period:"2025—",     desc:"Running the blockchain community at college — sessions, initiatives, building next-gen Web3 devs.", link:"#" },
-  { role:"Builder",     org:"Solana Turbin3", period:"2026—",     desc:"Hands-on Solana dev via the Turbin3 Async Builders Program.",                                       link:"https://x.com/solanaturbine" },
-  { role:"Core Member", org:"Bhaisaaab DAO",  period:"2024—",     desc:"Indian Web3 community — education, collaboration, onboarding builders.",                            link:"https://x.com/Bhaisaaab_" },
-  { role:"B.Tech CS",   org:"IIIT Nagpur",    period:"2024—2028", desc:"Computer Science. Competitive programming. Building things that matter.",                           link:"https://iiitn.ac.in/" },
+  { role:"Accelerated Builder", org:"Turbin3",        period:"Apr — Jun 2026",                 desc:"Built stealthX, a private gasless M2M payment protocol on Solana. Production Anchor programs; MagicBlock and TukTuk wired into multi-program systems.", link:"https://x.com/solanaturbine" },
+  { role:"Builder · Graduated", org:"Turbin3",        period:"Jan — Mar 2026",                 desc:"Built Sentra, a real-time Solana portfolio risk engine. Token, vault and escrow programs across DeFi and NFT primitives.",                                 link:"https://x.com/solanaturbine" },
+  { role:"Blockchain Lead",     org:"Elevate IIITN",  period:"Aug 2025 — now",   current:true, desc:"Running Web3 at the university club — seminars, workshops, and mentoring members through Solidity, Rust and DeFi.",                                                   link:"" },
+  { role:"Core Member",         org:"Bhaisaaab DAO",  period:"2024 — now",       current:true, desc:"Indian Web3 community — education, collaboration, onboarding builders.",                                                                                   link:"https://x.com/Bhaisaaab_" },
+  { role:"B.Tech, CSE",         org:"IIIT Nagpur",    period:"2024 — 2028",      current:true, desc:"Computer Science and Engineering. Competitive programming on the side.",                                                                                     link:"https://iiitn.ac.in/" },
 ];
 
 /* `id` picks the brand mark (icons.tsx / socials.tsx).
@@ -114,10 +129,12 @@ export const SOCIALS: Social[] = [
 
 export const social = (id: SocialId) => SOCIALS.find(s => s.id === id && s.href) ?? null;
 
+/* A leading number counts up when the stat comes into view; whatever follows
+   it ("+", "y") is carried along as written. */
 export const STATS: [string, string][] = [
-  ["1.5y", "Web3 exp"],
-  ["4+",   "Projects"],
-  ["3+",   "Communities"],
+  ["2+y",                     "Web3 exp"],
+  [`${PROJECTS.length}`,      "Projects"],
+  ["3+",                      "Communities"],
 ];
 
 /* ── wallpaper themes ─────────────────────── */
