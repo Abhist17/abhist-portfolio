@@ -26,6 +26,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#2a2622;color:var(--ink);font:16px/1.55 "Titillium Web",system-ui,sans-serif;overflow:hidden}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.hint{flex-basis:100%;margin:0 0 4px;text-align:center;font:600 14px "Titillium Web",sans-serif;letter-spacing:.02em;color:#f3f5f6;text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 14px rgba(0,0,0,.7);pointer-events:none;transition:opacity .3s}
+body:has(#panel.open) .hint{opacity:0}
+@media(max-width:600px){.hint{font-size:12.5px;font-weight:500}}
 .top{position:fixed;left:max(4vw,16px);top:max(3vh,14px);pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 18px rgba(0,0,0,.7)}
 .scrim{position:fixed;inset:0 auto auto 0;width:min(560px,80vw);height:200px;pointer-events:none;background:radial-gradient(ellipse at 0 0,rgba(10,12,14,.62),rgba(10,12,14,0) 70%)}
 .top h1{margin:0;font-size:clamp(30px,4.4vw,50px);line-height:1.05;font-weight:700}
@@ -252,7 +255,7 @@ body.drive #speedfx{display:block}
 <label><input type="checkbox" data-k="ui" checked>Clicks</label><label><input type="checkbox" data-k="music" checked>Music</label></div></div>
 <canvas id="c" tabindex="0" aria-label="3D race car in a pit lane. Click the driver or a tire."></canvas>
 <svg id="lines" aria-hidden="true"></svg>
-<div class="scrim"></div><div class="top"><h1>Abhist</h1><p>Click the driver, or any tire. Click the car for a burnout.</p></div>
+
 <div id="tags"></div>
 <nav class="keys" id="keys" aria-label="Sections"></nav>
 <aside id="panel" aria-live="polite"><button id="close" aria-label="Close">×</button><div id="pbody"></div></aside>
@@ -1265,7 +1268,7 @@ async function typeIn(root){ const run=++typeRun, els=[...root.querySelectorAll(
     for(;;){ if(run!==typeRun) return; const c=Math.floor((performance.now()-t0)*0.12); if(c>=t.length) break; e.textContent=t.slice(0,c); await new Promise(r=>setTimeout(r,16)); }   // ~120 chars/s, by the clock
     e.textContent=t; e.classList.remove('typing'); }
   root.querySelectorAll('.bar i').forEach((b,i)=>setTimeout(()=>{ if(b.dataset.f==='1') b.classList.add('f'); },i*25)); }
-function showPanel(s){ SND.click(); showTitle(s);
+function showPanel(s){ SND.click();   /* the big outlined section word behind the car was removed (Abhi, Dec 12) */
   pbody.innerHTML=`<div class="hud"><span>PIT WALL · ${esc(s.title)}</span><span><b>●</b> LIVE ${lap()}</span></div><div class="kicker"><i style="background:${esc(s.colour)}"></i>${esc(s.kicker)}</div><h2>${esc(s.name)}</h2>${RENDER[s.id](s)}`;
   pbody.querySelectorAll('.tt button').forEach(b=>b.addEventListener('click',()=>{ const li=b.parentElement, on=li.classList.toggle('on'); b.setAttribute('aria-expanded',on); SND.click(); }));
   if(reduce) pbody.querySelectorAll('.bar i').forEach(b=>{ if(b.dataset.f==='1') b.classList.add('f'); });
@@ -1379,7 +1382,7 @@ function activate(id){
 }
 document.getElementById('close').addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!DRIVE.on)close();});
-document.getElementById('keys').innerHTML=SECTIONS.map(s=>`<button data-id="${s.id}" style="--c:${s.colour}"><i style="background:${s.colour};color:${s.colour}"></i><span>${esc(s.name)}</span></button>`).join('');
+document.getElementById('keys').innerHTML='<p class="hint">Click the driver or any tire to open a section. Click the car for a burnout.</p>'+SECTIONS.map(s=>`<button data-id="${s.id}" style="--c:${s.colour}"><i style="background:${s.colour};color:${s.colour}"></i><span>${esc(s.name)}</span></button>`).join('');
 document.getElementById('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)activate(b.dataset.id);});
 
 // Labels pulled out from the car on leader lines
