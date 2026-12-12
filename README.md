@@ -1,4 +1,4 @@
-# Abhist Kamle | Pit Lane Portfolio
+# Abhist | Pit Lane Portfolio
 
 An interactive 3D portfolio set in a race pit lane. The car rolls into its box; click the driver for About me, or a tire for Projects, Skills, Experience and Contact. Drive mode, night mode and rain are built in.
 
