@@ -77,6 +77,23 @@ body.drive #tags,body.drive #lines,body.drive #keys,body.drive .top,body.drive .
 #dhud .wrong{position:fixed;left:50%;top:15vh;transform:translateX(-50%);color:#ff3b3b;font-weight:800;font-size:24px;letter-spacing:.22em;display:none;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 #dhud .help{position:fixed;left:50%;bottom:max(3vh,14px);transform:translateX(-50%);font-size:12px;color:rgba(255,255,255,.8);background:rgba(15,18,20,.6);padding:8px 14px;border-radius:16px;white-space:nowrap}
 @media (max-width:760px){#dhud .help{display:none}}
+#dfin{display:none;position:fixed;inset:0;z-index:7;pointer-events:none;font-family:"Titillium Web",sans-serif;color:#fff}
+body.drive #dfin.on{display:block}
+#dfin .chq{position:absolute;left:0;right:0;top:calc(50% - 32px);height:64px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/32px 32px;transform:skewY(-3deg) scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#dfin.on .chq{transform:skewY(-3deg) scaleX(1);animation:chqWave .9s ease-in-out .5s infinite alternate}
+@keyframes chqWave{to{transform:skewY(2deg) scaleX(1)}}
+#dfin .res{position:absolute;left:50%;top:50%;width:min(420px,90vw);transform:translate(-50%,-40%);opacity:0;transition:opacity .4s,transform .4s;background:rgba(14,17,19,.9);border:1px solid rgba(255,255,255,.14);border-top:4px solid #e10600;border-radius:12px;padding:22px 24px 20px;text-align:center;pointer-events:none;backdrop-filter:blur(6px)}
+#dfin.res-on .res{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+#dfin .res h4{margin:0;font:italic 800 30px/1 "Saira Condensed",sans-serif;letter-spacing:.06em}
+#dfin .res .k{margin-top:16px;font:600 11px/1 "Titillium Web",sans-serif;letter-spacing:.24em;opacity:.65}
+#dfin .res .t{font:700 46px/1.1 ui-monospace,Menlo,monospace;margin-top:4px}
+#dfin .res .fpb{margin-top:10px;font:600 14px ui-monospace,Menlo,monospace;opacity:.85}
+#dfin .res .nb{display:none;margin:12px auto 0;width:max-content;padding:4px 10px;border-radius:4px;background:#a020f0;font:700 12px/1 "Titillium Web",sans-serif;letter-spacing:.18em;transform:skewX(-10deg)}
+#dfin .res.new .nb{display:block}
+#dfin .res .b{display:flex;gap:10px;justify-content:center;margin-top:20px}
+#dfin .res button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 14px "Saira Condensed",sans-serif;letter-spacing:.12em;cursor:pointer}
+#dfin .res button.pri{background:#e10600;border-color:#e10600}
+#dfin .res button:hover,#dfin .res button:focus-visible{filter:brightness(1.15);outline:2px solid #fff;outline-offset:2px}
 #dfade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:9}
 #snd .menu{display:none;position:absolute;left:0;bottom:52px;min-width:230px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(15,18,20,.9);color:var(--ink)}
 #snd.open .menu{display:block}
@@ -245,9 +262,10 @@ body.drive #speedfx{display:block}
 <body>
 <div id="loading">Warming up the tyres…</div>
 <button id="driveBtn" aria-label="Drive the car"><span class="flag"></span><span class="lt"><b>DRIVE</b><i>TAKE IT ON TRACK</i></span><span class="go">&#9658;</span></button><div id="dfade"></div>
+<div id="dfin" aria-live="polite"><div class="chq"></div><div class="res" role="dialog" aria-label="Lap result"><h4>CHEQUERED FLAG</h4><div class="k">HOT LAP</div><div class="t" id="fTime">0:00.000</div><div class="fpb">PERSONAL BEST <span id="fPb">-:--.---</span></div><div class="nb">NEW PERSONAL BEST</div><div class="b"><button class="pri" id="fAgain">RACE AGAIN</button><button id="fPit">BACK TO PIT</button></div></div></div>
 <div id="speedfx" aria-hidden="true"></div><div id="dhud"><canvas id="dMap" width="440" height="300" aria-hidden="true"></canvas><svg class="arrow" id="dArrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L35 31 L20 24 L5 31 Z" fill="#2bff88" stroke="#0b3" stroke-width="1"/></svg>
 <div class="wrong" id="dWrong">WRONG WAY</div>
-<div class="lap"><div class="lt"><span id="dLapN">OUT LAP</span></div><b id="dLap">0:00.000</b><div class="lr"><span>LAST</span> <i id="dLast">-:--.---</i> &nbsp; <span>BEST</span> <i id="dBest">-:--.---</i></div></div>
+<div class="lap"><div class="lt"><span id="dLapN">OUT LAP</span></div><b id="dLap">0:00.000</b><div class="lr"><span>BEST</span> <i id="dBest">-:--.---</i></div></div>
 <div class="spd"><em id="dBoost" title="Boost (E)"><kbd>E</kbd> BOOST</em><i id="dGear">N</i><b id="dSpd">0</b><span>KM/H</span></div>
 <div class="help">W / S throttle, brake &nbsp;·&nbsp; A / D steer &nbsp;·&nbsp; Space handbrake &nbsp;·&nbsp; E boost &nbsp;·&nbsp; R reset &nbsp;·&nbsp; Esc back to pit</div></div>
 <div id="tod"><button id="todBtn" aria-label="Switch to night" title="Night mode">☾</button> <button id="rainBtn" aria-label="Turn rain on" title="Rain">☂</button></div>
@@ -1594,9 +1612,18 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
     ready=true; $('driveBtn').classList.add('ready'); }
   async function enter(){ if(!ready||on) return; if(open){ await close(); } if(busy) return;
     on=true; busy=true; chasing=true; controls.enabled=false; hover=null; document.body.classList.add('drive'); SND.musicDrive&&SND.musicDrive(true); $('driveBtn').textContent='BACK TO PIT'; $('driveBtn').setAttribute('aria-label','Back to the pit box');
-    S.x=car.position.x; S.z=car.position.z; S.h=car.rotation.y; S.vx=S.vz=0; S.spin=0; S.steer=0; S.near=nearest(S.x,S.z,0,true); S.lapT0=null; S.lapN=0; $('dLapN').textContent='OUT LAP'; $('dLast').textContent='-:--.---';
+    S.x=car.position.x; S.z=car.position.z; S.h=car.rotation.y; S.vx=S.vz=0; S.spin=0; S.steer=0; S.near=nearest(S.x,S.z,0,true); S.lapT0=null; S.lapN=0; S.fin=0; $('dLapN').textContent='OUT LAP'; $('dBest').textContent=fmt(PB()); $('dfin').className='';
     FLAME.prep(); camP.copy(camera.position); camL.copy(controls.target); guides.visible=true; SND.click(); SND.driveStart&&SND.driveStart(); canvas.focus(); }
-  async function exit(){ if(!on) return; on=false; FLAME.hide(); S.boost=0; const f=$('dfade'); f.style.opacity=1; await new Promise(r=>setTimeout(r,380));
+  /* one hot lap (Abhi, Dec 12): out lap from the box, one timed lap, chequered flag, the car coasts to a stop, then a result card */
+  const PB=()=>{ const v=parseFloat(localStorage.getItem('pbLap')); return isFinite(v)?v:null; };
+  function finish(lap){ S.fin=S.t; const pb=PB(), nb=pb==null||lap<pb; if(nb) localStorage.setItem('pbLap',String(lap));
+    $('dLap').textContent=fmt(lap); $('dLapN').textContent='FINISHED'; $('fTime').textContent=fmt(lap); $('fPb').textContent=fmt(nb?lap:pb); $('dBest').textContent=fmt(nb?lap:pb);
+    const d=$('dfin'); d.querySelector('.res').classList.toggle('new',nb); d.className='on'; for(const k in keys) keys[k]=false;
+    if(nb&&NIGHTFX) NIGHTFX.celebrate(S.x+Math.cos(S.h)*60,S.z-Math.sin(S.h)*60);
+    setTimeout(()=>{ if(on&&S.fin){ d.className='on res-on'; $('fAgain').focus({preventScroll:true}); } },1800); }
+  $('fAgain').addEventListener('click',async()=>{ SND.click(); await exit(); enter(); });
+  $('fPit').addEventListener('click',()=>{ SND.click(); exit(); });
+  async function exit(){ if(!on) return; on=false; $('dfin').className=''; FLAME.hide(); S.boost=0; const f=$('dfade'); f.style.opacity=1; await new Promise(r=>setTimeout(r,380));
     S.x=0; S.z=CAR_Z; S.h=0; S.vx=S.vz=0; S.pitch=S.roll=0; place(); for(const w of WHEELS) if(w.id[0]==='f') w.pivot.rotation.y=0;
     guides.visible=false; camera.position.copy(HOME.pos); controls.target.copy(HOME.target); camera.fov=30; camera.updateProjectionMatrix();
     controls.enabled=true; chasing=false; busy=false; document.body.classList.remove('drive'); SND.musicDrive&&SND.musicDrive(false); $('driveBtn').innerHTML='<span class="flag"></span><span class="lt"><b>DRIVE</b><i>TAKE IT ON TRACK</i></span><span class="go">&#9658;</span>'; $('driveBtn').setAttribute('aria-label','Drive the car');
@@ -1604,18 +1631,19 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
   const fmt=t=>t==null?'-:--.---':Math.floor(t/60)+':'+(t%60).toFixed(3).padStart(6,'0');
   function update(dt){ if(!on) return; dt=Math.min(dt,0.1); const nsub=Math.ceil(dt/(1/120)); for(let i=0;i<nsub;i++) step(dt/nsub, i===nsub-1?dt:0); }
   function step(dt,frameDt){ const last=frameDt>0; S.t+=dt;
-    const thr=keys.w||keys.arrowup?1:0, brk=keys.s||keys.arrowdown?1:0, st=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0), hb=keys[' ']?1:0;
+    const ctl=!S.fin, thr=ctl&&(keys.w||keys.arrowup)?1:0, brk=ctl&&(keys.s||keys.arrowdown)?1:0, st=ctl?(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0):S.fin?S.auto||0:0, hb=ctl&&keys[' ']?1:0;
     let fx=Math.cos(S.h), fz=-Math.sin(S.h), rx=Math.sin(S.h), rz=Math.cos(S.h);
     let vf=S.vx*fx+S.vz*fz, vr=S.vx*rx+S.vz*rz;
     S.near=nearest(S.x,S.z,S.near,false); const R0=regions(S.x,S.z,S.near);
+    if(S.fin){ let e=Math.atan2(-R0.tz,R0.tx)-S.h; e=Math.atan2(Math.sin(e),Math.cos(e)); S.auto=THREE.MathUtils.clamp(e*3,-1,1); }   /* after the flag the car steers itself along the track while it coasts */
     const off=!(Math.abs(R0.lat)<W/2+0.3||R0.lm>-HW||R0.em>0);
-    if(keys.e&&!S.boost&&(S.boostCd||0)<=0&&vf>-0.5){ S.boost=1.6; S.boostCd=6; SND.shift&&SND.shift(); $('dBoost')&&$('dBoost').classList.add('on'); }   /* E: short boost, then a 6 s recharge */
+    if(keys.e&&!S.fin&&!S.boost&&(S.boostCd||0)<=0&&vf>-0.5){ S.boost=1.6; S.boostCd=6; SND.shift&&SND.shift(); $('dBoost')&&$('dBoost').classList.add('on'); }   /* E: short boost, then a 6 s recharge */
     if(S.boost>0){ S.boost-=dt; vf+=(18*(1-Math.min(1,(vf/104)**2)))*dt; S.shake=Math.max(S.shake||0,0.12); if(S.boost<=0){ S.boost=0; $('dBoost')&&$('dBoost').classList.remove('on'); } }
     FLAME.update(S.boost>0&&on,S.t);
     if(S.boostCd>0){ S.boostCd-=dt; const b=$('dBoost'); if(b) b.style.setProperty('--p',Math.max(0,1-S.boostCd/6)); }
     if(thr) vf+=(vf<-0.5?30:16*(1-Math.min(1,(vf/(S.boost>0?104:88))**2)))*dt;
     const rev=brk&&!thr&&vf<=0.8; if(brk&&!rev) vf-=32*dt; if(rev) vf=Math.max(vf-14*dt,-12);
-    const drag=(0.35+0.0009*vf*vf+(!thr&&!brk&&vf>3?2.6:0)+(off&&!rev?7:off?1.5:0)+(hb?8:0))*dt; vf-=Math.sign(vf)*Math.min(Math.abs(vf),drag);
+    const drag=(0.35+0.0009*vf*vf+(!thr&&!brk&&vf>3?2.6:0)+(off&&!rev?7:off?1.5:0)+(hb?8:0)+(S.fin?14:0))*dt; vf-=Math.sign(vf)*Math.min(Math.abs(vf),drag);
     const maxSt=0.45/(1+(Math.abs(vf)/14)**1.3); S.steer+=(st*maxSt-S.steer)*Math.min(1,dt*7);
     const yaw=vf*Math.tan(S.steer)/3.6*(hb?1.5:1);
     vr*=Math.exp(-dt*(hb?1.3:off?3:10-3.5*rainLevel));   // wet: the rear lets go more easily
@@ -1642,8 +1670,9 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
         if(hit>7){ S.spin+=(off>0?1:off<0?-1:(Math.random()<0.5?-1:1))*Math.sign(S.vx*nz-S.vz*nx||1)*Math.min(hit*0.09,3); S.shake=Math.min(1,hit/22); } }
       S.x-=ox; S.z-=oz; } }
     // lap timer: start/finish under the gantry
-    if(px<LAP_X&&S.x>=LAP_X&&Math.abs(S.z-T.Z0)<10){ if(S.lapT0!=null){ const lap=S.t-S.lapT0; const nb=S.best==null||lap<S.best; S.best=S.best==null?lap:Math.min(S.best,lap); if(nb&&NIGHTFX) NIGHTFX.celebrate(S.x+Math.cos(S.h)*60,S.z-Math.sin(S.h)*60);   /* fireworks on a new best lap */ $('dLast').textContent=fmt(lap); $('dBest').textContent=fmt(S.best); } S.lapN++; S.lapT0=S.t; $('dLapN').textContent='LAP '+S.lapN; }
-    $('dLap').textContent=S.lapT0==null?'-:--.---':fmt(S.t-S.lapT0);   // the clock only runs once you cross the line
+    if(!S.fin&&px<LAP_X&&S.x>=LAP_X&&Math.abs(S.z-T.Z0)<10){ if(S.lapT0!=null){ if(S.half) finish(S.t-S.lapT0); } else { S.lapN=1; S.lapT0=S.t; S.i0=S.near; S.half=false; $('dLapN').textContent='HOT LAP'; } }
+    if(S.lapT0!=null&&!S.half){ const q=((S.near-S.i0)%n+n)%n/n; if(q>0.4&&q<0.6) S.half=true; }   /* the lap only counts once you've been round the far side */
+    if(!S.fin) $('dLap').textContent=S.lapT0==null?'-:--.---':fmt(S.t-S.lapT0);   // the clock only runs once you cross the line
     // body motion
     const along=(vf-S.vfPrev)/Math.max(dt,1e-3); S.vfPrev=vf;
     S.pitch+=(THREE.MathUtils.clamp(along*0.0012,-0.025,0.025)-S.pitch)*Math.min(1,dt*6);
@@ -1677,7 +1706,7 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
   }
   const keyOf=e=>e.code==='Space'?' ':/^Key[A-Z]$/.test(e.code)?e.code.slice(3).toLowerCase():e.key.toLowerCase();   /* physical key, so Shift/Caps/layout can't leave a key 'stuck' */
   addEventListener('keydown',e=>{ if(!on) return; const k=keyOf(e); if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
-    if(k==='escape'){ exit(); return; } if(k==='r'&&!e.repeat){ const r=regions(S.x,S.z,S.near); resetTo(r.lm<0&&r.em<0); return; } keys[k]=true; });
+    if(k==='escape'){ exit(); return; } if(S.fin) return; if(k==='r'&&!e.repeat){ const r=regions(S.x,S.z,S.near); resetTo(r.lm<0&&r.em<0); return; } keys[k]=true; });
   addEventListener('keyup',e=>{ keys[keyOf(e)]=false; keys[e.key.toLowerCase()]=false; });
   const releaseAll=()=>{ for(const k in keys) keys[k]=false; };
   document.addEventListener('visibilitychange',releaseAll); canvas.addEventListener('lostpointercapture',()=>{ if(LOOK.drag){ LOOK.drag=null; LOOK.t=performance.now(); } });
