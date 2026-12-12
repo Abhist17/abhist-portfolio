@@ -147,7 +147,28 @@ h1,#bc .nm,#bc .num,.card .num,.card .nm,#dhud .spd b,#dhud .spd i,#driveBtn,.ke
 .card dt{color:var(--dim)} .card dd{margin:0}
 .radio{display:grid;gap:8px;margin-top:6px}
 .radio p{margin:0;padding:8px 12px;border-left:3px solid #3fb37f;background:rgba(255,255,255,.04);border-radius:0 8px 8px 0;font-size:15px}
-.radio p:before{content:"▮▮ ";color:#3fb37f;font-size:11px;letter-spacing:-2px}
+.pcs{display:grid;gap:10px;margin-top:10px}
+.pc{position:relative;padding:12px 14px 12px 16px;border-radius:8px;background:linear-gradient(100deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line);border-left:4px solid rgba(255,255,255,.35)}
+.pc.pod1{border-left-color:#f2c14e;background:linear-gradient(100deg,rgba(242,193,78,.16),rgba(255,255,255,.03) 60%)}
+.pc.pod2{border-left-color:#cfd6da}.pc.pod3{border-left-color:#c98a52}.pc.pit{border-left-color:#e5383b}
+.pch{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.pch .p{font:700 12px ui-monospace,Menlo,Consolas,monospace;padding:2px 6px;border-radius:4px;background:var(--ink);color:#111;transform:skewX(-10deg)}
+.pc.pod1 .pch .p{background:#f2c14e}.pc.pit .pch .p{background:#e5383b;color:#fff}
+.pch b{font:700 20px/1.1 "Saira Condensed","Titillium Web",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.pc.pod .pch b{font-size:23px}
+.pch .t{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--dim)}
+.pd{margin:6px 0 10px;font-size:14px;line-height:1.45;color:#d3dadd}
+.pst{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.pst span{font:11px ui-monospace,Menlo,Consolas,monospace;padding:2px 7px;border-radius:10px;border:1px solid var(--line);color:var(--dim)}
+.pl{display:flex;margin-top:2px;flex-wrap:wrap;gap:8px}
+.pb{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink);text-decoration:none;transform:skewX(-8deg);transition:background .2s,border-color .2s}
+.pb>*{transform:skewX(8deg)}
+.pb svg{width:18px;height:18px;flex:none}
+.pb span{display:flex;flex-direction:column;font:700 13px/1.1 "Saira Condensed","Titillium Web",sans-serif;letter-spacing:.1em}
+.pb small{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;color:var(--dim);font-weight:400;margin-top:2px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb:hover,.pb:focus-visible{background:rgba(255,255,255,.16);border-color:#fff;outline:none}
+.pb.site{background:#e5383b;border-color:#e5383b}.pb.site small{color:#ffe1e1}
+.pb.site:hover,.pb.site:focus-visible{background:#ff4b4e;border-color:#fff}
 .tt{margin-top:16px;display:grid;gap:4px}
 .tt button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border-radius:6px;background:rgba(255,255,255,.04);cursor:pointer;font-size:14px}
 .tt button:hover,.tt button:focus-visible{background:rgba(255,255,255,.1);outline:1px solid var(--line)}
@@ -190,6 +211,7 @@ h1,#bc .nm,#bc .num,.card .num,.card .nm,#dhud .spd b,#dhud .spd i,#driveBtn,.ke
 #close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
 #close:focus-visible{outline:2px solid var(--ink)}
 @media(max-width:600px){#panel{top:auto;height:62vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}.keys{bottom:10px}.keys button{padding:6px 12px;font-size:14px}.tag,#lines{display:none}}
+@media(max-width:600px){body:has(#panel.open) :is(#snd,#tod,#rainBtn){opacity:0;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#panel{transition:none}}
 #dBoost{display:block;font:700 11px/1 'Titillium Web',sans-serif;letter-spacing:.14em;font-style:normal;color:#fff;padding:5px 8px;border-radius:4px;margin-bottom:6px;text-align:center;background:linear-gradient(90deg,rgba(40,170,255,.85) calc(var(--p,1)*100%),rgba(255,255,255,.12) 0)}
 #dBoost.on{background:#28aaff;box-shadow:0 0 14px #28aaff}
@@ -1193,8 +1215,13 @@ const RENDER={
     <div class="stats">${s.stats.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
     <h3>TEAM RADIO</h3><div class="radio">${s.radio.map(l=>`<p data-type>${esc(l)}</p>`).join('')}</div>
     <a class="cta" href="${esc(s.card.resume)}" target="_blank" rel="noopener" download="Abhist-Kamle-Resume.pdf">Download resume ↓</a>`,
-  fl:s=>`<h3>CLASSIFICATION</h3><ol class="tt" style="list-style:none;padding:0;margin:0">${s.results.map((r,i)=>`<li class="${r.pit?'pit':''}"><button aria-expanded="false"><span class="p">${r.pit?'PIT':'P'+(i+1)}</span><span data-type>${esc(r.name)}</span><span class="t">${esc(r.time)}</span></button>
-    <div class="more"><div class="mono" style="color:var(--ink);font-size:12px;margin-bottom:4px">${esc(r.stack)}</div>${esc(r.desc)}<div class="lk"><a href="${esc(r.link)}" target="_blank" rel="noopener">GitHub ↗</a>${r.live?`<a href="${esc(r.live)}" target="_blank" rel="noopener">Live ↗</a>`:''}</div></div></li>`).join('')}</ol>`,
+  fl:s=>{ const host=u=>u.replace(/^https?:\/\//,'').replace(/\/$/,''), live=s.results.filter(r=>r.live).length;
+    return `<h3>CLASSIFICATION · ${s.results.length} ENTRIES · ${live} LIVE</h3><div class="pcs">${s.results.map((r,i)=>`<article class="pc${i<3&&!r.pit?' pod pod'+(i+1):''}${r.pit?' pit':''}">
+      <div class="pch"><span class="p">${r.pit?'PIT':'P'+(i+1)}</span><b data-type>${esc(r.name)}</b><span class="t">${r.pit?'WORK IN PROGRESS':esc(r.time)}</span></div>
+      <p class="pd">${esc(r.desc)}</p>
+      <div class="pst">${r.stack.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      <div class="pl"><a class="pb" href="${esc(r.link)}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>CODE<small>${esc(host(r.link).replace(/^github\.com\//,''))}</small></span></a>${r.live?`<a class="pb site" href="${esc(r.live)}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>VISIT SITE<small>${esc(host(r.live))}</small></span></a>`:''}</div>
+    </article>`).join('')}</div><a class="cta" href="https://github.com/Abhist17" target="_blank" rel="noopener">All repos on GitHub ↗</a>`; },
   fr:s=>s.setup.map(([g,items])=>`<h3>${esc(g.toUpperCase())}</h3><div class="chips">${items.map(n=>`<span data-type>${esc(n)}</span>`).join('')}</div>`).join(''),
   rl:s=>`<h3>SEASON CALENDAR</h3><ol class="season" style="list-style:none;padding:0;margin:0">${s.season.map(([r,y,team,role,res,link])=>`<li><div class="r">${esc(r)}</div><div><small class="yr">${esc(y)}</small><b data-type>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(team)}</a>`:esc(team)}</b><span>${esc(role)}</span>${res?`<span class="res">${esc(res)}</span>`:''}</div></li>`).join('')}</ol>`,
   rr:s=>`<h3>OPEN TEAM RADIO</h3><div class="radio"><p data-type>Box this lap if you want to talk. Channels below.</p></div><div class="contact">${s.contact.map(([n,v,h,note])=>`<a href="${esc(h)}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''}><b>${esc(n)}${note?`<small>${esc(note)}</small>`:''}</b><span>${esc(v)}</span></a>`).join('')}</div>`,
