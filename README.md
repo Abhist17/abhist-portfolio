@@ -1,31 +1,22 @@
-# Abhist — Portfolio Website
-A personal portfolio website to showcase my profile, skills, projects, achievements, and ways to connect with me.
+# Abhist Kamle | Pit Lane Portfolio
 
-## Live Website
+An interactive 3D portfolio set in a race pit lane. The car rolls into its box; click the driver for About me, or a tire for Projects, Skills, Experience and Contact. Drive mode, night mode and rain are built in.
 
-https://your-vercel-domain.vercel.app
+Live: https://abhistcodes.live
 
-## About Me
+## How it's built
 
-I am Abhist, a tech enthusiast focused on learning, building, and improving meaningful digital products. This portfolio represents my work, interests, and professional journey.
+- Plain HTML + [three.js](https://threejs.org) 0.170 (bundled locally in `public/vendor/`, no CDN).
+- Everything the site serves lives in `public/`. `index.html` holds the whole scene and the section content (`SECTIONS`).
+- Models, textures and sounds ship as `.json` files next to it.
 
-## Features
+## Run it locally
 
-• Modern responsive design  
-• Smooth navigation and clean UI  
-• Fast and optimized performance  
-• Mobile-friendly  
-• Always live and accessible
+```
+npm run dev      # serves public/ on http://localhost:8080
+npm run build    # copies public/ to dist/
+```
 
-## Tech Stack
+## Deploy
 
-• React + Vite  
-• TypeScript / JavaScript  
-• Tailwind CSS / CSS  
-• Vercel Deployment
-
-## Preview
-
-(Add website screenshot here)
-
-## Setup
+Vercel builds from `main` using `vercel.json` (build `npm run build`, output `dist`).
