@@ -77,6 +77,13 @@ body.drive #tags,body.drive #lines,body.drive #keys,body.drive .top,body.drive .
 #dhud .wrong{position:fixed;left:50%;top:15vh;transform:translateX(-50%);color:#ff3b3b;font-weight:800;font-size:24px;letter-spacing:.22em;display:none;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 #dhud .help{position:fixed;left:50%;bottom:max(3vh,14px);transform:translateX(-50%);font-size:12px;color:rgba(255,255,255,.8);background:rgba(15,18,20,.6);padding:8px 14px;border-radius:16px;white-space:nowrap}
 @media (max-width:760px){#dhud .help{display:none}}
+#dLights{position:absolute;left:50%;top:max(3vh,14px);transform:translateX(-50%);display:none;gap:10px;padding:10px 14px;background:rgba(10,12,14,.82);border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+#dLights.on{display:flex} #dLights.out{opacity:0;transition:opacity .6s .5s}
+#dLights i{display:grid;gap:6px;padding:6px;background:#111;border-radius:8px}
+#dLights i::before,#dLights i::after{content:"";width:clamp(18px,3vw,28px);aspect-ratio:1;border-radius:50%;background:#2a0b0b;box-shadow:inset 0 2px 4px rgba(0,0,0,.7)}
+#dLights i.r::before,#dLights i.r::after{background:radial-gradient(circle at 40% 35%,#ff8a80,#ff1a1a 45%,#b00000);box-shadow:0 0 14px #ff2020,0 0 30px rgba(255,30,30,.55)}
+#dJump{position:absolute;left:50%;top:calc(max(3vh,14px) + 92px);transform:translateX(-50%) skewX(-10deg);display:none;padding:5px 12px;background:#ffd21a;color:#111;font:800 15px/1 "Saira Condensed",sans-serif;letter-spacing:.12em}
+#dJump.on{display:block}
 #dfin{display:none;position:fixed;inset:0;z-index:7;pointer-events:none;font-family:"Titillium Web",sans-serif;color:#fff}
 body.drive #dfin.on{display:block}
 #dfin .chq{position:absolute;left:0;right:0;top:calc(50% - 32px);height:64px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/32px 32px;transform:skewY(-3deg) scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1);box-shadow:0 8px 30px rgba(0,0,0,.5)}
@@ -264,7 +271,7 @@ body.drive #speedfx{display:block}
 <button id="driveBtn" aria-label="Drive the car"><span class="flag"></span><span class="lt"><b>DRIVE</b><i>TAKE IT ON TRACK</i></span><span class="go">&#9658;</span></button><div id="dfade"></div>
 <div id="dfin" aria-live="polite"><div class="chq"></div><div class="res" role="dialog" aria-label="Lap result"><h4>CHEQUERED FLAG</h4><div class="k">HOT LAP</div><div class="t" id="fTime">0:00.000</div><div class="fpb">PERSONAL BEST <span id="fPb">-:--.---</span></div><div class="nb">NEW PERSONAL BEST</div><div class="b"><button class="pri" id="fAgain">RACE AGAIN</button><button id="fPit">BACK TO PIT</button></div></div></div>
 <div id="speedfx" aria-hidden="true"></div><div id="dhud"><canvas id="dMap" width="440" height="300" aria-hidden="true"></canvas><svg class="arrow" id="dArrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L35 31 L20 24 L5 31 Z" fill="#2bff88" stroke="#0b3" stroke-width="1"/></svg>
-<div class="wrong" id="dWrong">WRONG WAY</div>
+<div class="wrong" id="dWrong">WRONG WAY</div><div id="dLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="dJump">JUMP START +5 S</div>
 <div class="lap"><div class="lt"><span id="dLapN">OUT LAP</span></div><b id="dLap">0:00.000</b><div class="lr"><span>BEST</span> <i id="dBest">-:--.---</i></div></div>
 <div class="spd"><em id="dBoost" title="Boost (E)"><kbd>E</kbd> BOOST</em><i id="dGear">N</i><b id="dSpd">0</b><span>KM/H</span></div>
 <div class="help">W / S throttle, brake &nbsp;·&nbsp; A / D steer &nbsp;·&nbsp; Space handbrake &nbsp;·&nbsp; E boost &nbsp;·&nbsp; R reset &nbsp;·&nbsp; Esc back to pit</div></div>
@@ -1544,6 +1551,7 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
   const ROUTE=[[4,CAR_Z],[20,-0.6],[36,3.2],...T.exit];
   const OBS=[...[-36,-32.5,-29,38,41.5].map(x=>[x,WALLZ-1.6,1.3,1.0]), [70,T.Z0+10.4,2.1,0.5]];   // team booths, gantry leg
   const HW=0.95;   // car half width
+  const GRID_X=126, GRID_LX=150, LAMPS=[];   // grid slot and the start-light beam (just past the line at LAP_X)
   // boost flames out of the exhaust (Dec 11): two additive flickering cones and a small orange light, attached to the car
   const FLAME=(()=>{ const g=new THREE.Group(); g.visible=false; let ready=false;
     const mk=(r,col0,col1)=>{ const geo=new THREE.ConeGeometry(r,1,14,1,true); geo.translate(0,-0.5,0); geo.rotateZ(-Math.PI/2);   /* tip toward -x (backwards) */
@@ -1609,21 +1617,33 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
       const path=(pts,close)=>{ h.beginPath(); pts.forEach(([x,z],k)=>{ const [u,v]=MAP.f(x,z); k?h.lineTo(u,v):h.moveTo(u,v); }); if(close) h.closePath(); h.stroke(); };
       h.lineJoin=h.lineCap='round'; h.strokeStyle='rgba(255,255,255,.85)'; h.lineWidth=7; path(P,true); h.lineWidth=4; h.strokeStyle='rgba(255,255,255,.45)'; path(T.exit,false); path([[0,PWZ+6],[LANE_STOP,PWZ+6]],false);
       const [fx1,fz1]=MAP.f(LAP_X,T.Z0-W/2), [fx2,fz2]=MAP.f(LAP_X,T.Z0+W/2); h.strokeStyle='#e10600'; h.lineWidth=4; h.beginPath(); h.moveTo(fx1,fz1); h.lineTo(fx2,fz2); h.stroke(); }
+    // start lights (Abhi, Dec 13): a beam over the line with five pods of two red lamps, lit one by one before the hot lap
+    { const zc=T.Z0, half=W/2+3.6, gm=new THREE.MeshStandardMaterial({color:'#2b2f33',roughness:0.5,metalness:0.6}), hm=new THREE.MeshStandardMaterial({color:'#0d0f10',roughness:0.7});
+      const beam=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.6,half*2+0.6),gm); beam.position.set(GRID_LX,7.4,zc); guides.add(beam);
+      for(const sz of [-1,1]){ const p=new THREE.Mesh(new THREE.BoxGeometry(0.45,7.7,0.45),gm); p.position.set(GRID_LX,3.85,zc+sz*half); guides.add(p); OBS.push([GRID_LX,zc+sz*half,0.25,0.25]); }
+      const off=new THREE.MeshBasicMaterial({color:'#2a0707'}), lit=new THREE.MeshBasicMaterial({color:new THREE.Color('#ff1010').multiplyScalar(2.2),toneMapped:false}), lg=new THREE.CircleGeometry(0.2,20);
+      for(let k=0;k<5;k++){ const z=zc+(k-2)*1.05, box=new THREE.Mesh(new THREE.BoxGeometry(0.35,1.15,0.8),hm); box.position.set(GRID_LX-0.3,6.6,z); guides.add(box);
+        const pair=[]; for(const y of [6.9,6.35]){ const l=new THREE.Mesh(lg,off); l.rotation.y=-Math.PI/2; l.position.set(GRID_LX-0.48,y,z); guides.add(l); pair.push(l); } LAMPS.push(pair); }
+      LAMPS.on=(n)=>LAMPS.forEach((pair,k)=>pair.forEach(l=>l.material=k<n?lit:off)); }
     ready=true; $('driveBtn').classList.add('ready'); }
   async function enter(){ if(!ready||on) return; if(open){ await close(); } if(busy) return;
     on=true; busy=true; chasing=true; controls.enabled=false; hover=null; document.body.classList.add('drive'); SND.musicDrive&&SND.musicDrive(true); $('driveBtn').textContent='BACK TO PIT'; $('driveBtn').setAttribute('aria-label','Back to the pit box');
-    S.x=car.position.x; S.z=car.position.z; S.h=car.rotation.y; S.vx=S.vz=0; S.spin=0; S.steer=0; S.near=nearest(S.x,S.z,0,true); S.lapT0=null; S.lapN=0; S.fin=0; $('dLapN').textContent='OUT LAP'; $('dBest').textContent=fmt(PB()); $('dfin').className='';
-    FLAME.prep(); camP.copy(camera.position); camL.copy(controls.target); guides.visible=true; SND.click(); SND.driveStart&&SND.driveStart(); canvas.focus(); }
-  /* one hot lap (Abhi, Dec 12): out lap from the box, one timed lap, chequered flag, the car coasts to a stop, then a result card */
+    const fd=$('dfade'); fd.style.opacity=1; await new Promise(r=>setTimeout(r,380));
+    S.x=GRID_X; S.z=T.Z0; S.h=0; S.vx=S.vz=0; S.spin=0; S.steer=0; S.pitch=S.roll=0; S.vfPrev=0; S.launch=0; S.near=nearest(S.x,S.z,0,true); place(); for(const w of WHEELS) if(w.id[0]==='f') w.pivot.rotation.y=0;
+    S.lapT0=null; S.lapN=0; S.fin=0; S.jump=false; S.lt=0; S.ln=-1; S.go=5.2+Math.random()*2.8; $('dLapN').textContent='GRID'; $('dLap').textContent='0:00.000'; $('dBest').textContent=fmt(PB()); $('dfin').className=''; $('dJump').className=''; $('dLights').className='on'; LAMPS.on(0);
+    FLAME.prep(); guides.visible=true; const fx0=Math.cos(S.h), fz0=-Math.sin(S.h); camP.set(S.x-fx0*7.2,2.25,S.z-fz0*7.2); camL.set(S.x+fx0*5,0.9,S.z+fz0*5); camera.position.copy(camP); camera.lookAt(camL);
+    sun.target.position.set(S.x,0,S.z); SND.click(); SND.driveStart&&SND.driveStart(); canvas.focus(); fd.style.opacity=0; }
+  /* one hot lap (Abhi, Dec 12/13): grid start under five red lights, one timed lap, chequered flag, the car coasts to a stop, then a result card */
   const PB=()=>{ const v=parseFloat(localStorage.getItem('pbLap')); return isFinite(v)?v:null; };
-  function finish(lap){ S.fin=S.t; const pb=PB(), nb=pb==null||lap<pb; if(nb) localStorage.setItem('pbLap',String(lap));
+  function finish(lap){ if(S.jump) lap+=5; S.fin=S.t; const pb=PB(), nb=pb==null||lap<pb; if(nb) localStorage.setItem('pbLap',String(lap));
     $('dLap').textContent=fmt(lap); $('dLapN').textContent='FINISHED'; $('fTime').textContent=fmt(lap); $('fPb').textContent=fmt(nb?lap:pb); $('dBest').textContent=fmt(nb?lap:pb);
     const d=$('dfin'); d.querySelector('.res').classList.toggle('new',nb); d.className='on'; for(const k in keys) keys[k]=false;
     if(nb&&NIGHTFX) NIGHTFX.celebrate(S.x+Math.cos(S.h)*60,S.z-Math.sin(S.h)*60);
     setTimeout(()=>{ if(on&&S.fin){ d.className='on res-on'; $('fAgain').focus({preventScroll:true}); } },1800); }
+  const lightsOut=()=>{ LAMPS.on(0); $('dLights').className='on out'; S.lapN=1; S.lapT0=S.t; S.i0=S.near; S.half=false; $('dLapN').textContent=S.jump?'HOT LAP · +5 S':'HOT LAP'; };
   $('fAgain').addEventListener('click',async()=>{ SND.click(); await exit(); enter(); });
   $('fPit').addEventListener('click',()=>{ SND.click(); exit(); });
-  async function exit(){ if(!on) return; on=false; $('dfin').className=''; FLAME.hide(); S.boost=0; const f=$('dfade'); f.style.opacity=1; await new Promise(r=>setTimeout(r,380));
+  async function exit(){ if(!on) return; on=false; $('dfin').className=''; $('dLights').className=''; $('dJump').className=''; LAMPS.on&&LAMPS.on(0); FLAME.hide(); S.boost=0; const f=$('dfade'); f.style.opacity=1; await new Promise(r=>setTimeout(r,380));
     S.x=0; S.z=CAR_Z; S.h=0; S.vx=S.vz=0; S.pitch=S.roll=0; place(); for(const w of WHEELS) if(w.id[0]==='f') w.pivot.rotation.y=0;
     guides.visible=false; camera.position.copy(HOME.pos); controls.target.copy(HOME.target); camera.fov=30; camera.updateProjectionMatrix();
     controls.enabled=true; chasing=false; busy=false; document.body.classList.remove('drive'); SND.musicDrive&&SND.musicDrive(false); $('driveBtn').innerHTML='<span class="flag"></span><span class="lt"><b>DRIVE</b><i>TAKE IT ON TRACK</i></span><span class="go">&#9658;</span>'; $('driveBtn').setAttribute('aria-label','Drive the car');
@@ -1635,6 +1655,9 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
     let fx=Math.cos(S.h), fz=-Math.sin(S.h), rx=Math.sin(S.h), rz=Math.cos(S.h);
     let vf=S.vx*fx+S.vz*fz, vr=S.vx*rx+S.vz*rz;
     S.near=nearest(S.x,S.z,S.near,false); const R0=regions(S.x,S.z,S.near);
+    if(S.lapT0==null&&!S.fin){ S.lt+=dt; const n=Math.max(0,Math.min(5,Math.floor(S.lt))); if(n!==S.ln){ S.ln=n; LAMPS.on(n); $('dLights').querySelectorAll('i').forEach((e,k)=>e.classList.toggle('r',k<n)); }
+      if(!S.jump&&Math.abs(S.x-GRID_X)>1.2){ S.jump=true; $('dJump').className='on'; }   /* moved before lights out */
+      if(S.lt>=S.go) lightsOut(); }
     if(S.fin){ let e=Math.atan2(-R0.tz,R0.tx)-S.h; e=Math.atan2(Math.sin(e),Math.cos(e)); S.auto=THREE.MathUtils.clamp(e*3,-1,1); }   /* after the flag the car steers itself along the track while it coasts */
     const off=!(Math.abs(R0.lat)<W/2+0.3||R0.lm>-HW||R0.em>0);
     if(keys.e&&!S.fin&&!S.boost&&(S.boostCd||0)<=0&&vf>-0.5){ S.boost=1.6; S.boostCd=6; SND.shift&&SND.shift(); $('dBoost')&&$('dBoost').classList.add('on'); }   /* E: short boost, then a 6 s recharge */
@@ -1670,7 +1693,7 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
         if(hit>7){ S.spin+=(off>0?1:off<0?-1:(Math.random()<0.5?-1:1))*Math.sign(S.vx*nz-S.vz*nx||1)*Math.min(hit*0.09,3); S.shake=Math.min(1,hit/22); } }
       S.x-=ox; S.z-=oz; } }
     // lap timer: start/finish under the gantry
-    if(!S.fin&&px<LAP_X&&S.x>=LAP_X&&Math.abs(S.z-T.Z0)<10){ if(S.lapT0!=null){ if(S.half) finish(S.t-S.lapT0); } else { S.lapN=1; S.lapT0=S.t; S.i0=S.near; S.half=false; $('dLapN').textContent='HOT LAP'; } }
+    if(!S.fin&&px<LAP_X&&S.x>=LAP_X&&Math.abs(S.z-T.Z0)<10){ if(S.lapT0!=null&&S.half) finish(S.t-S.lapT0); }
     if(S.lapT0!=null&&!S.half){ const q=((S.near-S.i0)%n+n)%n/n; if(q>0.4&&q<0.6) S.half=true; }   /* the lap only counts once you've been round the far side */
     if(!S.fin) $('dLap').textContent=S.lapT0==null?'-:--.---':fmt(S.t-S.lapT0);   // the clock only runs once you cross the line
     // body motion
@@ -1706,7 +1729,7 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
   }
   const keyOf=e=>e.code==='Space'?' ':/^Key[A-Z]$/.test(e.code)?e.code.slice(3).toLowerCase():e.key.toLowerCase();   /* physical key, so Shift/Caps/layout can't leave a key 'stuck' */
   addEventListener('keydown',e=>{ if(!on) return; const k=keyOf(e); if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
-    if(k==='escape'){ exit(); return; } if(S.fin) return; if(k==='r'&&!e.repeat){ const r=regions(S.x,S.z,S.near); resetTo(r.lm<0&&r.em<0); return; } keys[k]=true; });
+    if(k==='escape'){ exit(); return; } if(S.fin) return; if(k==='r'&&!e.repeat&&S.lapT0!=null){ const r=regions(S.x,S.z,S.near); resetTo(r.lm<0&&r.em<0); return; } keys[k]=true; });
   addEventListener('keyup',e=>{ keys[keyOf(e)]=false; keys[e.key.toLowerCase()]=false; });
   const releaseAll=()=>{ for(const k in keys) keys[k]=false; };
   document.addEventListener('visibilitychange',releaseAll); canvas.addEventListener('lostpointercapture',()=>{ if(LOOK.drag){ LOOK.drag=null; LOOK.t=performance.now(); } });
