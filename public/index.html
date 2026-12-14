@@ -250,7 +250,7 @@ body.ql-off #ql{opacity:0;visibility:hidden;pointer-events:none}
 .ql-nav{display:flex;gap:18px;font-weight:600;font-size:15px;letter-spacing:.08em}.ql-nav a{text-decoration:none;color:var(--dim)}.ql-nav a:hover{color:#fff}
 .ql-load{margin-left:auto;display:flex;align-items:center;gap:12px;font:600 12px "Saira Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
 .ql-prog{width:min(220px,18vw);height:4px;background:#2a2f33;border-radius:2px;overflow:hidden}.ql-prog i{display:block;height:100%;width:3%;background:linear-gradient(90deg,#e10600,#ff6a3d);transition:width .6s}
-#ql.ready .ql-load{display:none}#ql.ready #qlGo{margin-left:auto}
+#ql:not(.loading3d) .ql-load,#ql.ready .ql-load{display:none}#ql:not(.loading3d) #qlGo,#ql.ready #qlGo{margin-left:auto}
 .ql-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:#171c1f;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:.06em;text-decoration:none;cursor:pointer;white-space:nowrap}
 .ql-btn:hover,.ql-btn:focus-visible{border-color:#fff;outline:none}.ql-btn.ql-r{background:#e10600;border-color:#e10600;color:#fff}.ql-btn.ql-r:hover{background:#ff1a12}
 .ql-btn:disabled{opacity:.45;cursor:default;background:#171c1f;border-color:var(--line)}
@@ -285,45 +285,127 @@ body.ql-off #ql{opacity:0;visibility:hidden;pointer-events:none}
 .ql-ct a{display:flex;flex-direction:column;padding:16px 18px;background:#151a1d;border:1px solid var(--line);border-radius:6px;text-decoration:none}.ql-ct a:hover{border-color:#fff}
 .ql-ct b{font-size:17px;word-break:break-word}.ql-ct small{color:var(--dim);font-size:13.5px}
 .ql-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 0 50px;border-top:1px solid var(--line);color:var(--dim)}
-#qlOpen{position:fixed;top:max(3vh,14px);right:max(2vw,12px);z-index:4;min-height:40px;padding:6px 14px;border-radius:4px;border:1px solid var(--line);background:rgba(15,18,20,.72);color:var(--ink);font:700 14px "Saira Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#qlOpen{position:fixed;top:max(3vh,14px);right:max(2vw,12px);z-index:6;min-height:40px;padding:6px 14px;border-radius:4px;border:1px solid var(--line);background:rgba(15,18,20,.72);color:var(--ink);font:700 14px "Saira Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+/* START CHOICE (Dec 14, Abhi): pick the classic portfolio page or the 3D pit lane */
+#gate{position:fixed;inset:0;z-index:60;overflow-y:auto;display:grid;place-items:center;padding:28px 18px 40px;background:radial-gradient(ellipse at 50% -10%,#2a1a10,#0f1214 60%),#0f1214;color:var(--ink);font:16px/1.55 "Titillium Web",system-ui,sans-serif;transition:opacity .45s,visibility .45s}
+#gate:after{content:"";position:fixed;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#e10600 0 36px,#f3f5f6 36px 72px);opacity:.85}
+body:not(.gate) #gate{opacity:0;visibility:hidden;pointer-events:none}
+.g-in{width:min(980px,100%);text-align:center}
+.g-ph{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #e10600;display:block;margin:0 auto 14px}
+#gate .ql-k{font:600 13px "Saira Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0}
+.g-h{margin:4px 0 6px;font:800 clamp(48px,8vw,84px)/.95 "Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}.g-h span{color:#e10600}
+.g-q{margin:0 0 26px;color:#dfe4e6;font-size:18px}
+.g-opts{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+.g-opt{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 0 22px;border:1px solid var(--line);border-radius:10px;background:#151a1d;color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.g-opt:hover,.g-opt:focus-visible{transform:translateY(-3px);border-color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.45);outline:none}
+.g-opt:active{transform:scale(.985)}
+.g-art{height:118px;display:block;border-bottom:1px solid var(--line)}
+.g-classic .g-art{background:
+ linear-gradient(#e10600,#e10600) 24px 26px/34px 34px no-repeat,
+ linear-gradient(#f3f5f6,#f3f5f6) 72px 28px/38% 10px no-repeat,
+ linear-gradient(#5b656b,#5b656b) 72px 46px/26% 7px no-repeat,
+ linear-gradient(#2c3438,#2c3438) 24px 76px/calc(33% - 26px) 24px no-repeat,
+ linear-gradient(#2c3438,#2c3438) 50% 76px/calc(33% - 26px) 24px no-repeat,
+ linear-gradient(#2c3438,#2c3438) calc(100% - 24px) 76px/calc(33% - 26px) 24px no-repeat,#1b2124}
+.g-pit .g-art{background:
+ linear-gradient(170deg,transparent 0 58%,#2b2f33 58% 100%),
+ repeating-linear-gradient(90deg,#e10600 0 22px,#f3f5f6 22px 44px) 0 100%/100% 9px no-repeat,
+ radial-gradient(circle at 80% 38%,#ffcf8a 0 6%,rgba(255,170,90,.55) 7%,transparent 32%),
+ linear-gradient(#3a2414,#c9773a 75%,#e6a25b)}
+.g-tag,.g-opt b,.g-go{font-family:"Saira Condensed",sans-serif;text-transform:uppercase}
+.g-tag{margin:14px 22px 0;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#ff6a3d}
+.g-opt b{margin:0 22px;font-size:32px;line-height:1;font-weight:800;letter-spacing:.02em}
+.g-d{margin:0 22px;color:#cfd6da;font-size:15.5px;flex:1}
+.g-go{align-self:flex-start;margin:6px 22px 0;padding:9px 16px;border-radius:4px;background:#e10600;color:#fff;font-weight:700;font-size:15px;letter-spacing:.06em}
+.g-classic .g-go{background:#f3f5f6;color:#111}
+.g-foot{margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font:600 14px "Saira Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.g-foot a{color:var(--dim);text-decoration:none;padding:6px 2px}.g-foot a:hover{color:#fff}
+@media(max-width:700px){#gate{place-items:start center;padding:20px 14px 24px}#gate:after{display:none}.g-ph{width:60px;height:60px;margin-bottom:6px}#gate .ql-k{font-size:11.5px}.g-h{font-size:46px}.g-q{margin-bottom:14px;font-size:15.5px}.g-opts{grid-template-columns:1fr;gap:12px}.g-art{height:10px}.g-pit .g-art{background:repeating-linear-gradient(90deg,#e10600 0 18px,#f3f5f6 18px 36px)}.g-classic .g-art{background:#f3f5f6}.g-tag{margin-top:12px}.g-opt b{font-size:26px}.g-d{font-size:14.5px}.g-opt{padding-bottom:16px;gap:6px}.g-go{padding:8px 14px;font-size:14px}.g-foot{margin-top:14px}}
+/* classic page: What I do + Resume */
+.ql-do{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ql-do div{padding:20px;background:#151a1d;border:1px solid var(--line);border-top:3px solid #e10600;border-radius:6px}
+#ql .ql-do h3{font-size:21px;font-weight:700;margin-bottom:6px}.ql-do p{color:#cfd6da;font-size:15px}#ql .ql-do .ql-stack{margin-top:10px}
+.ql-cv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px;background:#151a1d;border:1px solid var(--line);border-left:4px solid #e10600;border-radius:6px}
+.ql-cv b{display:block;font:700 22px "Saira Condensed",sans-serif;text-transform:uppercase}.ql-cv span{color:#cfd6da;font-size:15px}
+.ql-sec{scroll-margin-top:74px}
+#ql .ql-about p{margin:0 0 14px}
+/* the close button stays pinned at the top of a section panel while its content scrolls (Dec 14, Abhi) */
+#close{position:sticky!important;top:0;display:block;z-index:3;margin:calc(14px - clamp(24px,4vh,44px)) -14px -44px auto;background:rgba(15,18,20,.88);font-size:24px;line-height:1}
+#close:hover{background:#f3f5f6;color:#111}
+/* phones: lighter page effects so scrolling stays smooth (Dec 14) */
+body.lite #ql{background:radial-gradient(ellipse at 15% 0,#26190f,#0f1214 55%) no-repeat,#0f1214;scroll-behavior:auto}
+body.lite .ql-bar{backdrop-filter:none;background:#0d1012}
+body.lite #panel{backdrop-filter:none;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 3px,#11161a}
+@media(max-width:900px){.ql-bar{flex-wrap:wrap;row-gap:6px}.ql-nav{display:flex;order:5;width:100%;overflow-x:auto;gap:20px;padding:2px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ql-nav::-webkit-scrollbar{display:none}.ql-nav a{flex:none;padding:4px 0;white-space:nowrap}.ql-sec{scroll-margin-top:104px}}
 #qlOpen:hover,#qlOpen:focus-visible{background:#f3f5f6;color:#111;outline:none}
 body.drive #qlOpen,body:not(.ql-off) #qlOpen,body:has(#panel.open) #qlOpen{display:none}
-@media(max-width:900px){.ql-nav{display:none}.ql-xp{grid-template-columns:1fr}}
+@media(max-width:900px){.ql-xp{grid-template-columns:1fr}}
 @media(max-width:600px){.ql-bar{gap:10px;padding:10px 14px}.ql-brand{font-size:20px}.ql-load span{display:none}.ql-prog{width:60px}.ql-hero{grid-template-columns:1fr;gap:18px;padding:36px 0 28px}.ql-hero img{width:110px;height:110px}.ql-lead{font-size:17px}.ql-stats{gap:22px}.ql-grid{grid-template-columns:1fr}#ql .ql-bar .ql-btn{min-height:38px;padding:6px 12px;font-size:14px}}
 </style>
 </head>
-<body>
-<div id="ql" role="region" aria-label="Quick look"><header class="ql-bar"><a class="ql-brand" href="#ql-top">Abhist <span>#17</span></a>
-<nav class="ql-nav" aria-label="Quick look sections"><a href="#ql-projects">Projects</a><a href="#ql-exp">Experience</a><a href="#ql-skills">Skills</a><a href="#ql-contact">Contact</a></nav>
+<body class="gate">
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gH"><div class="g-in">
+<img class="g-ph" src="photo.jpg" alt="" width="96" height="96">
+<p class="ql-k">Software Engineer · Web3 · Nagpur, India</p><h1 class="g-h" id="gH">Abhist <span>#17</span></h1>
+<p class="g-q">How do you want to look around?</p>
+<div class="g-opts">
+<button class="g-opt g-classic" id="gClassic"><span class="g-art" aria-hidden="true"></span><span class="g-tag">Instant · Easy to read</span><b>Classic portfolio</b><span class="g-d">About me, what I do, projects, experience, skills, resume and contact, all on one clean page.</span><span class="g-go">Open portfolio &#9658;</span></button>
+<button class="g-opt g-pit" id="gPit"><span class="g-art" aria-hidden="true"></span><span class="g-tag" id="gPitTag">Interactive 3D · Best on a computer</span><b>Pit lane 3D</b><span class="g-d" id="gPitD">An F1 pit box in your browser. Click the driver or a tyre to open each section, then take the car out on track.</span><span class="g-go">Start engine &#9658;</span></button>
+</div>
+<p class="g-foot"><a href="resume.pdf" target="_blank" rel="noopener">Resume PDF</a><a href="https://github.com/Abhist17" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:abhistcodes17@gmail.com">Email</a></p>
+</div></div>
+<div id="ql" role="region" aria-label="Classic portfolio"><header class="ql-bar"><a class="ql-brand" href="#ql-top">Abhist <span>#17</span></a>
+<nav class="ql-nav" aria-label="Portfolio sections"><a href="#ql-about">About</a><a href="#ql-do">What I do</a><a href="#ql-projects">Projects</a><a href="#ql-exp">Experience</a><a href="#ql-skills">Skills</a><a href="#ql-resume">Resume</a><a href="#ql-contact">Contact</a></nav>
 <div class="ql-load"><span id="qlStat">3D pit lane loading</span><div class="ql-prog"><i id="qlBar"></i></div></div>
-<button id="qlGo" class="ql-btn ql-r" disabled>Loading 3D</button></header>
+<button id="qlGo" class="ql-btn ql-r">Pit lane 3D &#9658;</button></header>
 <main class="ql-main" id="ql-top">
 <section class="ql-hero"><img src="photo.jpg" alt="Abhist" width="150" height="150">
 <div><p class="ql-k">Software Engineer · Web3 · Nagpur, India · Open to Buidl</p><h1>Abhist <span>#17</span></h1>
 <p class="ql-lead">Web3 engineer shipping smart contracts and dApps on Solana and the EVM, in Rust and Solidity. Accelerated Builder at Turbin3, B.Tech CS at IIIT Nagpur.</p>
 <div class="ql-stats"><div><b>2+ YRS</b><span>Web3</span></div><div><b>11</b><span>Projects</span></div><div><b>3+</b><span>Communities</span></div></div>
 <div class="ql-cta"><a class="ql-btn ql-r" href="resume.pdf" target="_blank" rel="noopener">Resume</a><a class="ql-btn" href="mailto:abhistcodes17@gmail.com">Email</a><a class="ql-btn" href="https://github.com/Abhist17" target="_blank" rel="noopener">GitHub</a><a class="ql-btn" href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener">LinkedIn</a><a class="ql-btn" href="https://x.com/_abhist_" target="_blank" rel="noopener">X</a></div></div></section>
-<section class="ql-sec"><h2>About</h2><div class="ql-about"><p>I'm a Web3 engineer based in Nagpur, India, with two-plus years of shipping smart contracts and dApps across the EVM and Solana. Started with competitive programming, fell into blockchain, haven't looked back. B.Tech in CS at IIIT Nagpur, class of 2028.</p><p>I write Solidity and Rust. Most of my time goes into protocol work: Anchor programs, DeFi primitives, and the infrastructure underneath them. I care about security, gas, and contracts that hold up under pressure, and I'll happily go full-stack to put a real product on top.</p><p>Right now: Accelerated Builder at Turbin3, where I built stealthX, a private, gasless machine-to-machine payment protocol on MagicBlock's ephemeral rollups and x402. Off-chain I run Web3 at Elevate IIITN and help onboard builders with Bhaisaaab DAO.</p></div></section>
+<section class="ql-sec" id="ql-about"><h2>About</h2><div class="ql-about"><p>I'm a Web3 engineer based in Nagpur, India, with two-plus years of shipping smart contracts and dApps across the EVM and Solana. Started with competitive programming, fell into blockchain, haven't looked back. B.Tech in CS at IIIT Nagpur, class of 2028.</p><p>I write Solidity and Rust. Most of my time goes into protocol work: Anchor programs, DeFi primitives, and the infrastructure underneath them. I care about security, gas, and contracts that hold up under pressure, and I'll happily go full-stack to put a real product on top.</p><p>Right now: Accelerated Builder at Turbin3, where I built stealthX, a private, gasless machine-to-machine payment protocol on MagicBlock's ephemeral rollups and x402. Off-chain I run Web3 at Elevate IIITN and help onboard builders with Bhaisaaab DAO.</p></div></section>
+<section class="ql-sec" id="ql-do"><h2>What I do</h2><div class="ql-do">
+<div><h3>Solana programs</h3><p>Production Anchor programs in Rust: payments, vaults, escrows and on-chain risk engines, wired across multiple programs.</p><p class="ql-stack">Rust · Anchor · MagicBlock · LiteSVM</p></div>
+<div><h3>EVM smart contracts</h3><p>Solidity contracts built to be secure and gas efficient, from DeFi primitives to recovery infrastructure for real-world assets.</p><p class="ql-stack">Solidity · Foundry · Hardhat</p></div>
+<div><h3>Full-stack dApps</h3><p>Front ends and services that turn a protocol into a real product people can actually use.</p><p class="ql-stack">React · Next.js · Node.js · TypeScript</p></div>
+<div><h3>Community</h3><p>Running Web3 at Elevate IIITN with seminars and workshops, and onboarding new builders with Bhaisaaab DAO.</p><p class="ql-stack">Teaching · Mentoring</p></div>
+</div></section>
 <section class="ql-sec" id="ql-projects"><h2>Projects</h2><div class="ql-grid"><article class="ql-card ql-p1"><div class="ql-ch"><span class="ql-pos">P1</span><h3>stealthX</h3></div><p class="ql-stack">Rust · Anchor · MagicBlock</p><p>Private, gasless machine-to-machine payments for AI agents on Solana, settled through MagicBlock ephemeral rollups and x402.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Turbin3/accel-StealthX" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card ql-p2"><div class="ql-ch"><span class="ql-pos">P2</span><h3>Sentra</h3></div><p class="ql-stack">Rust · Solana · TypeScript</p><p>On-chain portfolio risk engine for Solana. Computes Value at Risk in real time and writes the risk data on-chain for continuous monitoring.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/sentra" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card ql-p3"><div class="ql-ch"><span class="ql-pos">P3</span><h3>Rebind</h3></div><p class="ql-stack">Solidity</p><p>Recovery infrastructure for compliance-restricted real-world assets: rebinds holdings to an existing verified identity after key loss.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/ReBind" target="_blank" rel="noopener">Code</a><a class="ql-btn ql-s ql-r" href="https://re-bind.vercel.app" target="_blank" rel="noopener">Visit site</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P4</span><h3>Verityne</h3></div><p class="ql-stack">Python · Next.js</p><p>Deepfake-aware KYC verification. Independent detectors fuse into one explainable verdict, with an auditable trail behind every decision.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/verityne" target="_blank" rel="noopener">Code</a><a class="ql-btn ql-s ql-r" href="https://verityne.onrender.com/" target="_blank" rel="noopener">Visit site</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P5</span><h3>DigiPramaan</h3></div><p class="ql-stack">TypeScript · Node.js</p><p>Document processing engine for Indian identity documents. It extracts structured data, optimises the images for storage, and reports field-level confidence.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/iitr" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P6</span><h3>Kairos</h3></div><p class="ql-stack">Python</p><p>Real-time options trade timing engine. Scores contracts on timing, volatility, liquidity and market conditions to surface efficient entries.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/kairos" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P7</span><h3>Web3 Attendance System</h3></div><p class="ql-stack">Solana · TypeScript</p><p>Decentralized attendance tracking on Solana: transparent, auditable, trustless record keeping.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/web3-attendance-system" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P8</span><h3>JD-CV Match AI</h3></div><p class="ql-stack">TypeScript · Python</p><p>Embedding + NER-based matching engine that aligns resumes with job descriptions using semantic similarity scoring.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/JD-CV-Matching" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P9</span><h3>Web3 Todo</h3></div><p class="ql-stack">Solidity · JS · HTML</p><p>Fully on-chain task manager with immutable state. Built to explore decentralized state persistence and user-owned data.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/todo-web3" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P10</span><h3>Sadak Sathi</h3></div><p class="ql-stack">HTML · CSS · JS · Python</p><p>Real-world problem solving via tech-driven systems focused on road safety, reporting, and actionable civic insights.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/sadak-sathi-" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">WIP</span><h3>Trade Journal</h3></div><p class="ql-stack">TypeScript · JS</p><p>Performance tracking system for traders that logs trades, analyzes patterns, and enforces disciplined decision-making. Still in the garage: work in progress.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/trade-journal" target="_blank" rel="noopener">Code</a></div></article></div></section><section class="ql-sec" id="ql-exp"><h2>Experience</h2><div class="ql-xp"><article class="ql-x" style="--o:#14f195"><img src="logos/turbin3.png" alt="" width="40" height="40" loading="lazy"><div><h3><a href="https://x.com/solanaturbine" target="_blank" rel="noopener">Turbin3</a></h3><p class="ql-role">Accelerated Builder · Apr to Jun 2026</p><p>Built stealthX, a private gasless M2M payment protocol on Solana. Production Anchor programs; MagicBlock and TukTuk wired into multi-program systems.</p></div></article><article class="ql-x" style="--o:#14f195"><img src="logos/turbin3.png" alt="" width="40" height="40" loading="lazy"><div><h3><a href="https://x.com/solanaturbine" target="_blank" rel="noopener">Turbin3</a></h3><p class="ql-role">Builder · Graduated · Jan to Mar 2026</p><p>Built Sentra, a real-time Solana portfolio risk engine. Token, vault and escrow programs across DeFi and NFT primitives.</p></div></article><article class="ql-x" style="--o:#f2c14e"><img src="logos/elevate.png" alt="" width="40" height="40" loading="lazy"><div><h3>Elevate IIITN</h3><p class="ql-role">Blockchain Lead · 2025 to now</p><p>Running Web3 at the university club: seminars, workshops, and mentoring members through Solidity, Rust and DeFi.</p></div></article><article class="ql-x" style="--o:#ff7a45"><span class="ql-ini">BD</span><div><h3><a href="https://x.com/Bhaisaaab_" target="_blank" rel="noopener">Bhaisaaab DAO</a></h3><p class="ql-role">Core Member · 2024 to now</p><p>Indian Web3 community: education, collaboration, onboarding builders.</p></div></article><article class="ql-x" style="--o:#4f8fd8"><img src="logos/iiitn.png" alt="" width="40" height="40" loading="lazy"><div><h3><a href="https://iiitn.ac.in/" target="_blank" rel="noopener">IIIT Nagpur</a></h3><p class="ql-role">B.Tech, Computer Science &amp; Engineering · 2024 to 2028</p><p>Competitive programming on the side.</p></div></article><article class="ql-x" style="--o:#cfd6da"><span class="ql-ini">DP</span><div><h3>Delhi Public School, Jankipuram, Lucknow</h3><p class="ql-role">Class XII (CBSE) 76.6% · Class X (CBSE) 91.2% · 2013 to 2023</p></div></article></div></section><section class="ql-sec" id="ql-skills"><h2>Skills</h2><div class="ql-sk"><div><h3>Languages</h3><div class="ql-chips"><span>Rust</span><span>Solidity</span><span>C++</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span></div></div><div><h3>Blockchain</h3><div class="ql-chips"><span>Solana</span><span>Anchor</span><span>Ethereum</span><span>Foundry</span><span>Hardhat</span><span>MagicBlock</span><span>LiteSVM</span><span>Ethers.js</span><span>Web3.js</span></div></div><div><h3>Web</h3><div class="ql-chips"><span>React</span><span>Next.js</span><span>Node.js</span><span>Tailwind</span><span>HTML</span><span>CSS</span></div></div><div><h3>Cloud, DevOps &amp; ML</h3><div class="ql-chips"><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>Git</span><span>GitHub Actions</span><span>Linux</span><span>Redis</span><span>Vercel</span><span>Render</span><span>PyTorch</span></div></div></div></section><section class="ql-sec"><h2>Writing</h2><a class="ql-art" href="https://medium.com/@abhistcodes17/what-crypto-trading-in-india-actually-looks-like-b447aeb11c54" target="_blank" rel="noopener"><b>What Crypto Trading in India actually looks like</b><span>A grounded look at the rules, risks, and real numbers behind India's most misunderstood asset class. Medium, 10 min read.</span></a><p><a class="ql-more" href="https://medium.com/@abhistcodes17" target="_blank" rel="noopener">All posts on Medium</a></p></section>
-<section class="ql-sec" id="ql-contact"><h2>Contact</h2><div class="ql-ct"><a href="mailto:abhistcodes17@gmail.com"><span class="ql-k">Email</span><b>abhistcodes17@gmail.com</b><small>Best for work. I read everything.</small></a><a href="https://t.me/abhistcodes" target="_blank" rel="noopener"><span class="ql-k">Telegram</span><b>@abhistcodes</b><small>Fastest reply. DMs open.</small></a><a href="tel:+919569925963"><span class="ql-k">Phone</span><b>+91 95699 25963</b></a><a href="https://x.com/_abhist_" target="_blank" rel="noopener"><span class="ql-k">X</span><b>@_abhist_</b><small>Shipping logs, Web3 takes, threads.</small></a><a href="https://github.com/Abhist17" target="_blank" rel="noopener"><span class="ql-k">GitHub</span><b>Abhist17</b><small>Contracts, tools, everything public.</small></a><a href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener"><span class="ql-k">LinkedIn</span><b>abhist-k</b><small>Resume stuff and formal intros.</small></a><a href="https://instagram.com/oyeabhist" target="_blank" rel="noopener"><span class="ql-k">Instagram</span><b>@oyeabhist</b><small>The off-chain life.</small></a></div></section><footer class="ql-foot"><span>Abhist · abhistcodes.live</span><button id="qlGo2" class="ql-btn ql-r" disabled>Loading 3D</button></footer></main></div>
+<section class="ql-sec" id="ql-resume"><h2>Resume</h2><div class="ql-cv"><div><b>Abhist · Resume</b><span>One page PDF with my experience, projects, skills and education.</span></div><div class="ql-cta"><a class="ql-btn ql-r" href="resume.pdf" target="_blank" rel="noopener">View resume</a><a class="ql-btn" href="resume.pdf" download>Download PDF</a></div></div></section>
+<section class="ql-sec" id="ql-contact"><h2>Contact</h2><div class="ql-ct"><a href="mailto:abhistcodes17@gmail.com"><span class="ql-k">Email</span><b>abhistcodes17@gmail.com</b><small>Best for work. I read everything.</small></a><a href="https://t.me/abhistcodes" target="_blank" rel="noopener"><span class="ql-k">Telegram</span><b>@abhistcodes</b><small>Fastest reply. DMs open.</small></a><a href="tel:+919569925963"><span class="ql-k">Phone</span><b>+91 95699 25963</b></a><a href="https://x.com/_abhist_" target="_blank" rel="noopener"><span class="ql-k">X</span><b>@_abhist_</b><small>Shipping logs, Web3 takes, threads.</small></a><a href="https://github.com/Abhist17" target="_blank" rel="noopener"><span class="ql-k">GitHub</span><b>Abhist17</b><small>Contracts, tools, everything public.</small></a><a href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener"><span class="ql-k">LinkedIn</span><b>abhist-k</b><small>Resume stuff and formal intros.</small></a><a href="https://instagram.com/oyeabhist" target="_blank" rel="noopener"><span class="ql-k">Instagram</span><b>@oyeabhist</b><small>The off-chain life.</small></a></div></section><footer class="ql-foot"><span>Abhist · abhistcodes.live</span><button id="qlGo2" class="ql-btn ql-r">Pit lane 3D &#9658;</button></footer></main></div>
 <div id="loading">Warming up the tyres…</div>
-<button id="qlOpen" aria-label="Open the quick look page">Quick look</button>
+<button id="qlOpen" aria-label="Open the classic portfolio page">Classic view</button>
 <script>
-/* Quick look loader: mirrors the 3D loading text into a progress bar, then turns the buttons into "Enter 3D site" (Dec 13) */
-(function(){var q=new URLSearchParams(location.search);if(q.has('fast')||q.has('noql')){document.body.classList.add('ql-off');return;}
-var ld=document.getElementById('loading'),bar=document.getElementById('qlBar'),st=document.getElementById('qlStat'),ql=document.getElementById('ql'),gos=[document.getElementById('qlGo'),document.getElementById('qlGo2')],p=3,creep=null,ready=false,entered=false;
+/* Start choice + classic page loader (Dec 14). Phones only download the 3D pit lane once it is picked; computers preload it behind the choice.
+   The 3D render loop pauses while the choice or the classic page covers it, so scrolling stays smooth. */
+(function(){var q=new URLSearchParams(location.search),B=document.body;
+var LITE=q.has('lite')||(!q.has('full')&&(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900));
+window.LITE=LITE;if(LITE)B.classList.add('lite');
+var go3d,started=false;window.GO3D=new Promise(function(r){go3d=r;});
+function start3D(){if(started)return;started=true;go3d();ql.classList.add('loading3d');}
+window.COVERED=function(){return B.classList.contains('gate')||!B.classList.contains('ql-off');};
+var ld=document.getElementById('loading'),bar=document.getElementById('qlBar'),ql=document.getElementById('ql'),gos=[document.getElementById('qlGo'),document.getElementById('qlGo2')],p=3,creep=null,ready=false,entered=false;
+if(q.has('fast')||q.has('noql')){B.classList.remove('gate');B.classList.add('ql-off');start3D();return;}
+if(q.has('classic'))B.classList.remove('gate');
+if(LITE){document.getElementById('gPitTag').textContent='Interactive 3D · Heavier on phones';document.getElementById('gPitD').textContent='An F1 pit box in your browser. Tap the driver or a tyre to open each section. Works best on a computer.';}
+else start3D();
 function set(v){p=Math.max(p,Math.min(v,99));bar.style.width=p+'%';}
-function label(t,dis){gos.forEach(function(b){b.textContent=t;b.disabled=dis;});}
-function done(){if(ready)return;ready=true;clearInterval(creep);bar.style.width='100%';ql.classList.add('ready');label('Enter 3D site \u25BA',false);}
+function label(t){gos.forEach(function(b){b.textContent=t;});}
+function done(){if(ready)return;ready=true;clearInterval(creep);bar.style.width='100%';ql.classList.add('ready');if(!entered)label('Enter 3D site ►');}
 function read(){var t=ld.textContent||'',m;if(ld.querySelector('#enterBtn'))return done();
- if(/cannot|could not/i.test(t)){clearInterval(creep);ql.classList.add('ready');gos.forEach(function(b){b.hidden=true;});return;}
+ if(/cannot|could not/i.test(t)){clearInterval(creep);ql.classList.add('ready');gos.forEach(function(b){b.hidden=true;});document.getElementById('gPit').hidden=true;return;}
  if((m=t.match(/car.*?([\d.]+) MB/)))set(5+Math.min(33,m[1]/2.9*33));
  else if((m=t.match(/(\d+) \/ (\d+)/)))set(40+30*m[1]/m[2]);
  else if(/track/i.test(t)){set(72);if(!creep)creep=setInterval(function(){set(p+(97-p)*0.05);},500);}}
 new MutationObserver(read).observe(ld,{childList:true,characterData:true,subtree:true});read();
-function go(){if(!ready)return;var eb=document.getElementById('enterBtn');if(!entered&&eb){entered=true;eb.click();}document.body.classList.add('ql-off');label('Back to 3D site \u25BA',false);var c=document.getElementById('c');c&&c.focus({preventScroll:true});}
+/* go to the 3D site: enter straight away if it is ready, otherwise show its loading screen (with "Click to enter" once done) */
+function go(){start3D();B.classList.remove('gate');var eb=document.getElementById('enterBtn');if(!entered&&eb){entered=true;eb.click();}
+ B.classList.add('ql-off');if(entered)label('Back to 3D site ►');var c=document.getElementById('c');c&&c.focus({preventScroll:true});}
 gos.forEach(function(b){b.addEventListener('click',go);});
-document.getElementById('qlOpen').addEventListener('click',function(){document.body.classList.remove('ql-off');ql.scrollTop=0;gos[0].focus({preventScroll:true});});
+document.getElementById('gPit').addEventListener('click',go);
+document.getElementById('gClassic').addEventListener('click',function(){B.classList.remove('gate','ql-off');ql.scrollTop=0;gos[0].focus({preventScroll:true});});
+document.getElementById('qlOpen').addEventListener('click',function(){B.classList.remove('ql-off');ql.scrollTop=0;gos[0].focus({preventScroll:true});});
 })();
 </script>
 <button id="driveBtn" aria-label="Drive the car"><span class="flag"></span><span class="lt"><b>DRIVE</b><i>TAKE IT ON TRACK</i></span><span class="go">&#9658;</span></button><div id="dfade"></div>
@@ -359,6 +441,8 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {EXRLoader} from 'three/addons/loaders/EXRLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import sunsetHDR from './vendor/pmndrs/sunset.exr.js';   // Poly Haven HDRI (CC0), packed as a module
+await window.GO3D;   // phones wait until the visitor picks the pit lane (Dec 14)
+const LITE=!!window.LITE;   // phones: lower resolution, smaller shadows, no bloom (Dec 14, smoothness)
 {
 // ---------- Content (sample: replace with your own) ----------
 // Section content. Everything here is SAMPLE text: swap in the real details. Each section has its own F1-style layout.
@@ -408,13 +492,13 @@ const loadingEl = document.getElementById('loading');
 // ---------- Renderer, camera ----------
 const canvas = document.getElementById('c');
 let renderer;
-try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'}); }
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:!LITE, powerPreference:'high-performance'}); }
 catch(e){ loadingEl.textContent='This browser cannot show 3D. Sections: '+SECTIONS.map(s=>s.name).join(', '); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio,LITE?1.2:1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.82;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = LITE?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const HAZE = new THREE.Color('#d6b48e'), NIGHT = new THREE.Color('#0b0d10');
 scene.fog = new THREE.Fog(HAZE.clone(), 30, 330);   // golden haze that thickens with distance
@@ -508,7 +592,7 @@ const nightSky = new THREE.Mesh(new THREE.SphereGeometry(300,48,24), new THREE.S
 nightSky.renderOrder=-10; nightSky.frustumCulled=false; nightSky.visible=false; scene.add(nightSky);
 
 const sun = new THREE.DirectionalLight('#ffb36b', 4.4);
-sun.castShadow = true; sun.shadow.mapSize.set(4096,4096);
+sun.castShadow = true; sun.shadow.mapSize.set(LITE?2048:4096,LITE?2048:4096);
 Object.assign(sun.shadow.camera,{left:-32,right:32,top:22,bottom:-22,near:1,far:220});
 sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.03;
 sun.target.position.set(-4,0,CAR_Z); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR,110);
@@ -1069,7 +1153,7 @@ const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.9,1,32,1,true), be
 beam.geometry.translate(0,-0.5,0); beam.visible=false; scene.add(beam);
 
 // ---------- Post: sun rays + bloom ----------
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType, samples:4}));
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType, samples:LITE?2:4}));
 composer.addPass(new RenderPass(scene,camera));
 const rays = new ShaderPass({uniforms:{tDiffuse:{value:null}, sunUv:{value:new THREE.Vector2(.5,.5)}, strength:{value:0}, flare:{value:0}, aspect:{value:1}},
   vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -1091,7 +1175,7 @@ const rays = new ShaderPass({uniforms:{tDiffuse:{value:null}, sunUv:{value:new T
       gl_FragColor=vec4(col,1.); }`});
 composer.addPass(rays);
 const bloom = new UnrealBloomPass(new THREE.Vector2(256,256), 0.04, 0.3, 5.0);
-composer.addPass(bloom);
+composer.addPass(bloom); bloom.enabled=!LITE;   // bloom is subtle and costs several blur passes: off on phones
 composer.addPass(new OutputPass());
 
 // ---------- Tweens ----------
@@ -1971,12 +2055,14 @@ async function loadCar(){
       var allReady=Promise.all([carReady,TEX_DONE,window.sceneryReady.catch(()=>{})]).then(()=>renderer.compileAsync(scene,camera)).catch(()=>{})
         .then(()=>new Promise(r=>{ let n=0; const t=()=>(++n>=4)?r():requestAnimationFrame(t); requestAnimationFrame(t); }));   // a few real frames behind the cover
       allReady=Promise.race([allReady,new Promise(r=>setTimeout(r,25000))]); }
-    let entered=false; loadingEl.textContent='Loading the track…'; SND.prefetch();
-    allReady.then(()=>{ requestAnimationFrame(()=>requestAnimationFrame(()=>SEAL.forEach(m=>m.visible=true)));   /* the black underfloor seal never shows before the painted body (Abhi, Dec 11) */
+    let entered=false, warm=0, allDone=false; loadingEl.textContent='Loading the track…'; SND.prefetch();
+    allReady.then(()=>{ allDone=true; requestAnimationFrame(()=>requestAnimationFrame(()=>SEAL.forEach(m=>m.visible=true)));   /* the black underfloor seal never shows before the painted body (Abhi, Dec 11) */
       if(location.search.includes('fast')){ entered=true; return; }
       loadingEl.innerHTML='<button id="enterBtn">Click to enter</button>'; const eb=document.getElementById('enterBtn'); eb.focus();
       eb.addEventListener('click',async()=>{ eb.disabled=true; await SND.init(); entered=true; }); });
-    renderer.setAnimationLoop(()=>{ if(!started&&entered){started=true;rollIn();placeCar(0);loadingEl.classList.add('gone');} frame(); });   /* start the intro BEFORE drawing, so the parked car never flashes for a frame after Click to enter (Abhi) */
+    renderer.setAnimationLoop(()=>{
+      if(window.COVERED&&window.COVERED()&&!(allDone&&!entered&&warm++<4)) return;   /* nothing is drawn under the start choice or the classic page (a few warm-up frames once loaded) */
+      if(!started&&entered){started=true;rollIn();placeCar(0);loadingEl.classList.add('gone');} frame(); });   /* start the intro BEFORE drawing, so the parked car never flashes for a frame after Click to enter (Abhi) */
   },failed);
 }
 const extrasReady=Promise.all([loadDriver(),loadGlb('cone.json')]);   // download alongside the car, not after it
