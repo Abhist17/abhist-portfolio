@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abhist | Pit Lane Portfolio</title>
 <meta name="description" content="Abhist, Web3 engineer building on Solana and Ethereum in Rust and Solidity. Accelerated Builder at Turbin3, B.Tech CS at IIIT Nagpur.">
-<meta name="author" content="Abhist Kamle">
+<meta name="author" content="Abhist">
 <link rel="canonical" href="https://abhistcodes.live/">
 <meta name="theme-color" content="#0f1214">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -16,18 +16,18 @@
 <meta property="og:url" content="https://abhistcodes.live/">
 <meta property="og:site_name" content="Abhist #17">
 <meta property="og:locale" content="en_IN">
-<meta property="og:image" content="https://abhistcodes.live/og.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://abhistcodes.live/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Abhist #17, Web3 engineer on Solana and the EVM. Interactive 3D pit lane portfolio.">
+<meta property="og:image:alt" content="Abhist, Web3 engineer. A race car parked in its pit box at sunset.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@_abhist_">
 <meta name="twitter:creator" content="@_abhist_">
 <meta name="twitter:title" content="Abhist | Software Engineer, Web3">
 <meta name="twitter:description" content="Solana &amp; EVM engineer. Rust, Solidity, Anchor. Builder at Turbin3.">
-<meta name="twitter:image" content="https://abhistcodes.live/og.png">
-<meta name="twitter:image:alt" content="Abhist #17, Web3 engineer on Solana and the EVM. Interactive 3D pit lane portfolio.">
+<meta name="twitter:image" content="https://abhistcodes.live/og.jpg">
+<meta name="twitter:image:alt" content="Abhist, Web3 engineer. A race car parked in its pit box at sunset.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
@@ -94,6 +94,19 @@ body.drive .tag{pointer-events:none!important}
 #dhud .help{position:fixed;left:50%;bottom:max(3svh,14px);transform:translateX(-50%);font-size:15px;color:#f4f1ea;background:rgba(14,17,19,.92);padding:8px 16px;border-radius:4px;white-space:nowrap}
 @media (max-width:1100px){#dhud .help{bottom:auto;top:max(3svh,14px);display:none}}
 @media (max-width:760px){#dhud .help{display:none}}
+#dhud .pads{display:none}
+@media (pointer:coarse){
+ body.drive :is(#snd,#tod){display:none}#dhud .help{display:none!important}
+ #dhud .pads{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+ .pads div{display:flex;gap:10px;align-items:end}.pads div+div{display:grid;grid-template-columns:auto auto;justify-items:end}
+ .pads button{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;width:76px;height:84px;border:0;border-radius:4px;background:rgba(14,17,19,.86);color:#f4f1ea;font:800 23px/1 "Saira Condensed",sans-serif}
+ .pads button svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:4;display:block;margin:auto}
+ .pads .go{background:var(--red);color:#fff;height:112px}.pads .bo{grid-column:1/-1;width:100%;height:48px;background:linear-gradient(90deg,#1c4fd6 calc(var(--p,1)*100%),rgba(14,17,19,.86) 0);color:#fff}.pads button.on{background:#f4f1ea;color:#0e1113}
+ #dhud .spd{bottom:auto;top:calc(max(3svh,14px) + 112px);padding:9px 14px}#dhud .spd b{font-size:50px}#dhud .spd i{font-size:32px}#dhud #dBoost{display:none}
+ #dhud .lap{min-width:0;padding:9px 14px}#dhud .lap b{font-size:36px}
+}
+@media (pointer:coarse) and (orientation:portrait){#dhud #dLights{top:30svh}#dhud .arrow{top:calc(max(3svh,14px) + 8px)}}
+@media (pointer:coarse) and (max-height:480px){#dhud #dMap{width:130px;height:88px}#dhud .spd{top:max(3svh,14px);right:calc(max(2vw,12px) + 152px);padding:8px 14px}.pads button{height:70px}.pads .go{height:86px}}
 #dLights{position:absolute;left:50%;top:max(3svh,14px);transform:translateX(-50%);display:none;gap:10px;padding:10px 14px;background:rgba(14,17,19,.92);border-radius:4px}
 #dLights.on{display:flex} #dLights.out{opacity:0;transition:opacity .6s .5s}
 #dLights i{display:grid;gap:6px;padding:6px;background:var(--on-light);border-radius:8px}
@@ -595,7 +608,7 @@ window.COVERED=function(){return B.classList.contains('gate')||!B.classList.cont
 var ld=document.getElementById('loading'),bar=document.getElementById('qlBar'),ql=document.getElementById('ql'),gos=[document.getElementById('qlGo'),document.getElementById('qlGo2')],p=3,creep=null,ready=false,entered=false;
 if(q.has('fast')||q.has('noql')){B.classList.remove('gate');B.classList.add('ql-off');start3D();return;}
 if(q.has('classic'))B.classList.remove('gate');
-if(LITE)document.getElementById('gPitD').textContent='Interactive 3D. Heavier on phones, best on a computer.';
+if(LITE)document.getElementById('gPitD').textContent='Interactive 3D you can drive. A bigger download than the page.';
 else start3D();
 function set(v){p=Math.max(p,Math.min(v,99));bar.style.width=p+'%';}
 function label(t){gos.forEach(function(b){b.textContent=t;});}
@@ -615,12 +628,13 @@ document.getElementById('gClassic').addEventListener('click',function(){B.classL
 document.getElementById('qlOpen').addEventListener('click',function(){B.classList.remove('ql-off');ql.scrollTop=0;gos[0].focus({preventScroll:true});});
 })();
 </script>
-<button id="driveBtn" aria-label="Drive the car"><span class="flag"></span><span class="lt"><b>Drive</b><i>Take it on track</i></span><span class="go">&#9658;</span></button><div id="dfade"></div>
+<button id="driveBtn" aria-label="Drive the car"><span class="flag"></span><span class="lt"><b>Drive</b><i>Pass all my projects</i></span><span class="go">&#9658;</span></button><div id="dfade"></div>
 <div id="dfin" aria-live="polite"><div class="chq"></div><div class="res" role="dialog" aria-label="Lap result"><h4>Chequered flag</h4><div class="k">Your lap</div><div class="t" id="fTime">0:00.000</div><div class="fpb">Personal best <span id="fPb">-:--.---</span></div><div class="nb">New personal best</div><div class="b"><button class="pri" id="fAgain">Race again</button><button id="fPit">Back to pit</button></div></div></div>
 <div id="speedfx" aria-hidden="true"></div><div id="dhud"><canvas id="dMap" width="440" height="300" aria-hidden="true"></canvas><svg class="arrow" id="dArrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L35 31 L20 24 L5 31 Z" fill="#2bff88" stroke="#0b3" stroke-width="1"/></svg>
 <div class="wrong" id="dWrong">Wrong way</div><div id="dLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="dJump">Jump start, +5 s</div>
 <div class="lap"><div class="lt"><span id="dLapN">Lap time</span></div><b id="dLap">0:00.000</b><div class="lr"><span>Best</span> <i id="dBest">-:--.---</i></div></div>
 <div class="spd"><em id="dBoost" title="Boost (E)"><kbd>E</kbd> Boost</em><i id="dGear">N</i><b id="dSpd">0</b><span>km/h</span></div>
+<div class="pads" aria-label="Driving controls"><div><button data-k="a" aria-label="Steer left"><svg viewBox="0 0 30 30"><path d="M19 5L9 15l10 10"/></svg></button><button data-k="d" aria-label="Steer right"><svg viewBox="0 0 30 30"><path d="M11 5l10 10-10 10"/></svg></button></div><div><button data-k="e" class="bo">Boost</button><button data-k="s" class="br">Brake</button><button data-k="w" class="go">Go</button></div></div>
 <div class="help">W / S throttle, brake &nbsp;&nbsp; A / D steer &nbsp;&nbsp; Space handbrake &nbsp;&nbsp; E boost &nbsp;&nbsp; R reset &nbsp;&nbsp; Esc back to pit</div></div>
 <div id="tod"><button id="todBtn" aria-label="Switch to night" title="Night mode">☾</button> <button id="rainBtn" aria-label="Turn rain on" title="Rain">☂</button></div>
 <div id="snd"><button id="sndBtn" aria-label="Sound settings" aria-expanded="false">♪</button><div class="menu" role="group" aria-label="Sounds">
@@ -713,8 +727,8 @@ scene.fog = new THREE.Fog(HAZE.clone(), 30, 330);   // golden haze that thickens
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
 const CAR_Z = -2.6;
 const narrow=()=>innerWidth<600;
-const HOME = {get pos(){return narrow()?new THREE.Vector3(5.0,2.1,5.9):new THREE.Vector3(5.0,1.7,3.3);},
-  get target(){return new THREE.Vector3(-0.3,0.8,CAR_Z);}};
+const HOME = {get pos(){return narrow()?new THREE.Vector3(11.3,2.45,5.2):new THREE.Vector3(5.0,1.7,3.3);}   /* phones: further round to the front, so the whole car fits */,
+  get target(){return narrow()?new THREE.Vector3(0.1,0.75,CAR_Z):new THREE.Vector3(-0.3,0.8,CAR_Z);}};
 camera.position.copy(HOME.pos);
 const controls = new OrbitControls(camera, canvas);
 controls.target.copy(HOME.target);
@@ -830,7 +844,7 @@ const LANE_LEN=412.5, LANE_D=21.5;   // = LEN and WALLZ-GZ below
 const TEX_DONE=new Promise(r=>{ const M=THREE.DefaultLoadingManager; M.onLoad=r; setTimeout(r,20000); });   // every texture in (road, sky, car extras)
 const texLoader=new THREE.TextureLoader(), maxAniso=renderer.capabilities.getMaxAnisotropy();
 function pbrSet(name,rep,srgbDiff=true){
-  const load=(f,srgb)=>{const t=texLoader.load(`env/${name}_${f}.jpg`);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.anisotropy=maxAniso;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t;};
+  const load=(f,srgb)=>{const t=texLoader.load(`env/${name}_${f}${window.LITE?'_s':''}.webp`);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.anisotropy=maxAniso;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t;};
   return {map:load('diff',srgbDiff), normalMap:load('nor_gl',false), roughnessMap:load('rough',false)};}
 // Anti-tiling: every tile is sampled at a noise-driven offset (after Inigo Quilez), so the scan never visibly repeats.
 // Also adds large, soft light/dark patches and rubber-darkened patches with slightly smoother, shinier roughness.
@@ -2064,7 +2078,7 @@ canvas.addEventListener('pointerup',e=>{ if(!down||Math.hypot(e.clientX-down[0],
 
 // ---------- Sound: soft wind and a UI tick, synthesised live with Web Audio (no files).
 let burnRevs=0;
-const SND=(()=>{ let musicG=null, musicLvl=0.13; let ctx=null, out, bus={}, amb={}, buf={}, idleG=null, on=JSON.parse(localStorage.getItem('snd3')||'{"master":true,"engine":true,"amb":true,"ui":true}'); if(on.music===undefined) on.music=true;
+const SND=(()=>{ let musicG=null, musicLvl=0.13, loadMusic=()=>{}; let ctx=null, out, bus={}, amb={}, buf={}, idleG=null, on=JSON.parse(localStorage.getItem('snd3')||'{"master":true,"engine":true,"amb":true,"ui":true}'); if(on.music===undefined) on.music=true;
   // Abhi's engine recordings (Dec 9): a deceleration clip for the intro, then a quiet idle loop (seamless, crossfaded offline)
   const raw={}, ENG={}; let fetched=false; const prefetch=()=>{ if(fetched) return; fetched=true;   /* sounds download after the car, not alongside it (Dec 13, load time) */
   for(const n of ['dec','idle_loop','screech','crash','shift']) raw[n]=fetch('snd_'+n+'.json').then(r=>r.json()).then(j=>Uint8Array.from(atob(j.mp3),c=>c.charCodeAt(0)).buffer).catch(()=>null);
@@ -2078,8 +2092,10 @@ const SND=(()=>{ let musicG=null, musicLvl=0.13; let ctx=null, out, bus={}, amb=
     out=ctx.createGain(); out.connect(ctx.destination);
     for(const k of ['engine','amb','ui','music']){ bus[k]=ctx.createGain(); bus[k].connect(out); }
     // background music (Dec 11, Abhi's royalty-free track): streamed through an <audio> element (no 100 MB decode), looped, kept low
-    fetch('snd_music.json').then(r=>r.json()).then(j=>{ const bin=Uint8Array.from(atob(j.mp3),c=>c.charCodeAt(0)); const a=new Audio(URL.createObjectURL(new Blob([bin],{type:'audio/mpeg'})));
-      a.loop=true; const src=ctx.createMediaElementSource(a), g=ctx.createGain(); musicG=g; g.gain.value=musicLvl; src.connect(g).connect(bus.music); a.play().catch(()=>{}); }).catch(()=>{});
+    // 3.8 MB: only fetched with music switched on, and on phones once the opening has played
+    loadMusic=()=>{ if(!on.master||on.music===false) return; loadMusic=()=>{}; fetch('snd_music.json').then(r=>r.json()).then(j=>{ const bin=Uint8Array.from(atob(j.mp3),c=>c.charCodeAt(0)); const a=new Audio(URL.createObjectURL(new Blob([bin],{type:'audio/mpeg'})));
+      a.loop=true; const src=ctx.createMediaElementSource(a), g=ctx.createGain(); musicG=g; g.gain.value=musicLvl; src.connect(g).connect(bus.music); a.play().catch(()=>addEventListener('pointerup',()=>a.play().catch(()=>{}),{once:true})); }).catch(()=>{}); };   /* phones can refuse to play until the next tap */
+    setTimeout(()=>loadMusic(),window.LITE?7000:0);
     for(const n in raw){ try{ const b=await raw[n]; if(b) buf[n]=await ctx.decodeAudioData(b.slice(0)); }catch(e){ console.warn('sound',n,e); } }
     for(const n in ENG){ try{ const j=await ENG[n]; if(j){ const a=Uint8Array.from(atob(j.mp3),c=>c.charCodeAt(0)).buffer; buf['eng_'+n]=Object.assign(await ctx.decodeAudioData(a),{ls:j.loopStart,le:j.loopEnd}); } }catch(e){ console.warn('sound eng',n,e); } }
     const brown=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate), bd=brown.getChannelData(0); let last=0; for(let i=0;i<bd.length;i++){ last=(last+0.02*(Math.random()*2-1))/1.02; bd[i]=last*3.5; }
@@ -2147,7 +2163,7 @@ const SND=(()=>{ let musicG=null, musicLvl=0.13; let ctx=null, out, bus={}, amb=
     set(amb.wg.gain,0.045+0.03*Math.sin(time*0.21)+0.02*Math.sin(time*0.53),0.3); set(amb.wlp.frequency,380+200*Math.sin(time*0.17),0.3); }
   const box=document.getElementById('snd'), btn=document.getElementById('sndBtn');
   btn.addEventListener('click',()=>{ const o=box.classList.toggle('open'); btn.setAttribute('aria-expanded',o); init(); });
-  for(const c of box.querySelectorAll('input')){ c.checked=on[c.dataset.k]!==false; c.addEventListener('change',()=>{ on[c.dataset.k]=c.checked; btn.textContent=on.master?'♪':'×'; apply(); }); }
+  for(const c of box.querySelectorAll('input')){ c.checked=on[c.dataset.k]!==false; c.addEventListener('change',()=>{ on[c.dataset.k]=c.checked; btn.textContent=on.master?'♪':'×'; apply(); loadMusic(); }); }
   btn.textContent=on.master?'♪':'×';
   return { prefetch, musicDrive:(d)=>{ musicLvl=d?0.3:0.13; },init,update,click,intro,driveStart,drive,driveStop,crash,shift};
 })();
@@ -2227,6 +2243,27 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
       const path=(pts,close)=>{ h.beginPath(); pts.forEach(([x,z],k)=>{ const [u,v]=MAP.f(x,z); k?h.lineTo(u,v):h.moveTo(u,v); }); if(close) h.closePath(); h.stroke(); };
       h.lineJoin=h.lineCap='round'; h.strokeStyle='rgba(255,255,255,.85)'; h.lineWidth=7; path(P,true); h.lineWidth=4; h.strokeStyle='rgba(255,255,255,.45)'; path(T.exit,false); path([[0,PWZ+6],[LANE_STOP,PWZ+6]],false);
       const [fx1,fz1]=MAP.f(LAP_X,T.Z0-W/2), [fx2,fz2]=MAP.f(LAP_X,T.Z0+W/2); h.strokeStyle='#e10600'; h.lineWidth=4; h.beginPath(); h.moveTo(fx1,fz1); h.lineTo(fx2,fz2); h.stroke(); }
+    // every project on a big board by the track, so a lap passes all of Abhist's work (one texture, three draws)
+    { const L=byId.fl.results, N=L.length, C=4, R=Math.ceil(N/C), cw=512, ch=400, cv=document.createElement('canvas'); cv.width=cw*C; cv.height=ch*R; const g=cv.getContext('2d'), tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=8;
+      const draw=(k,im)=>{ const x=(k%C)*cw, y=Math.floor(k/C)*ch; g.fillStyle='#101316'; g.fillRect(x,y,cw,ch); if(im) g.drawImage(im,x,y,cw,320); g.fillStyle='#f4f1ea'; g.fillRect(x,y+320,cw,80); g.fillStyle='#101316'; g.textAlign='center'; g.textBaseline='middle';
+        let fs=66; do{ g.font=`800 ${fs}px "Saira Condensed",sans-serif`; fs-=3; }while(g.measureText(L[k].name).width>cw-40); g.fillText(L[k].name,x+cw/2,y+363); tx.needsUpdate=true; };
+      L.forEach((q,k)=>{ draw(k); if(ART[q.name]){ const im=new Image(); im.onload=()=>draw(k,im); im.src='art/'+ART[q.name]+'.svg'; } });
+      const BW=11, BH=BW*ch/cw, free=(x,z)=>z>WALLZ+30&&P.every(([a,b])=>Math.hypot(a-x,b-z)>W/2+8.5), at=[];
+      const s0=nearest(LAP_X,T.Z0,0,true), usable=n-Math.round(205/3)-14;
+      for(let k=0;k<N;k++){ const want=(k+0.5)*usable/N+10; for(let d=0;d<usable/N/2;d++){ let hit=null; for(const o of d?[d,-d]:[0]){ const i=((s0+Math.round(want+o))%n+n)%n, [ux,uz]=frame(i);
+            for(const sd of (T.K[i]>0?[-1,1]:[1,-1])){ const off=sd*(W/2+10.5), x=P[i][0]-uz*off, z=P[i][1]+ux*off; if(free(x,z)){ hit=[x,z,Math.atan2(-ux,-uz)-sd*0.32,k]; break; } } if(hit) break; }   // facing the cars, turned a little towards the road
+          if(hit){ at.push(hit); break; } } }
+      // a layout can leave no room near a board's own slot: it then takes the free spot furthest from the others
+      for(let k=0;k<N;k++) if(!at.some(b=>b[3]===k)){ let far=0, pick=null; for(let w=10;w<usable;w+=2){ const i=(s0+w)%n, [ux,uz]=frame(i); for(const sd of [1,-1]){ const off=sd*(W/2+10.5), x=P[i][0]-uz*off, z=P[i][1]+ux*off; if(!free(x,z)) continue;
+            const d=Math.min(...at.map(b=>Math.hypot(b[0]-x,b[1]-z)),1e6); if(d>far){ far=d; pick=[x,z,Math.atan2(-ux,-uz)-sd*0.32,k]; } } } if(pick&&far>18) at.push(pick); }
+      T.boards=at;
+      const pos=[], uv=[], mm=new THREE.Matrix4(), v3=new THREE.Vector3();
+      for(const [x,z,ry,k] of at){ mm.makeRotationY(ry).setPosition(x,2.4+BH/2,z); const u0=(k%C)/C, u1=u0+1/C, v1=1-Math.floor(k/C)/R, v0=v1-1/R;
+        for(const [a,b,u,w] of [[-1,-1,u0,v0],[1,-1,u1,v0],[1,1,u1,v1],[-1,-1,u0,v0],[1,1,u1,v1],[-1,1,u0,v1]]){ v3.set(a*BW/2,b*BH/2,0.2).applyMatrix4(mm); pos.push(v3.x,v3.y,v3.z); uv.push(u,w); } }
+      const bg=new THREE.BufferGeometry(); bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); bg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); guides.add(new THREE.Mesh(bg,new THREE.MeshBasicMaterial({map:tx,color:new THREE.Color(0.9,0.9,0.9)})));
+      const dk=new THREE.MeshStandardMaterial({color:'#1b1e21',roughness:0.7}), back=new THREE.InstancedMesh(new THREE.BoxGeometry(BW+0.4,BH+0.4,0.3),dk,at.length), legs=new THREE.InstancedMesh(new THREE.BoxGeometry(0.35,2.6,0.35),dk,at.length*2);
+      at.forEach(([x,z,ry],i)=>{ back.setMatrixAt(i,mm.makeRotationY(ry).setPosition(x,2.4+BH/2,z)); [-1,1].forEach((q,j)=>legs.setMatrixAt(i*2+j,mm.makeRotationY(ry).setPosition(x+Math.cos(ry)*q*BW*0.36,1.3,z-Math.sin(ry)*q*BW*0.36))); });
+      back.castShadow=legs.castShadow=true; back.frustumCulled=legs.frustumCulled=false; guides.add(back,legs); }
     // start lights (Abhi, Dec 13): a beam over the line with five pods of two red lamps, lit one by one before the hot lap
     { const zc=T.Z0, half=W/2+3.6, gm=new THREE.MeshStandardMaterial({color:'#2b2f33',roughness:0.5,metalness:0.6}), hm=new THREE.MeshStandardMaterial({color:'#0d0f10',roughness:0.7});
       const beam=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.6,half*2+0.6),gm); beam.position.set(GRID_LX,7.4,zc); guides.add(beam);
@@ -2256,7 +2293,7 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
   async function exit(){ if(!on) return; on=false; $('dfin').className=''; $('dLights').className=''; $('dJump').className=''; LAMPS.on&&LAMPS.on(0); FLAME.hide(); S.boost=0; const f=$('dfade'); f.style.opacity=1; await new Promise(r=>setTimeout(r,380));
     S.x=0; S.z=CAR_Z; S.h=0; S.vx=S.vz=0; S.pitch=S.roll=0; place(); for(const w of WHEELS) if(w.id[0]==='f') w.pivot.rotation.y=0;
     guides.visible=false; camera.position.copy(HOME.pos); controls.target.copy(HOME.target); camera.fov=30; camera.updateProjectionMatrix();
-    controls.enabled=true; chasing=false; busy=false; document.body.classList.remove('drive'); SND.musicDrive&&SND.musicDrive(false); $('driveBtn').innerHTML='<span class="flag"></span><span class="lt"><b>Drive</b><i>Take it on track</i></span><span class="go">&#9658;</span>'; $('driveBtn').setAttribute('aria-label','Drive the car');
+    controls.enabled=true; chasing=false; busy=false; document.body.classList.remove('drive'); SND.musicDrive&&SND.musicDrive(false); $('driveBtn').innerHTML='<span class="flag"></span><span class="lt"><b>Drive</b><i>Pass all my projects</i></span><span class="go">&#9658;</span>'; $('driveBtn').setAttribute('aria-label','Drive the car');
     sun.target.position.set(-4,0,CAR_Z); applyLight(); SND.driveStop&&SND.driveStop(); controls.update(); f.style.opacity=0; }
   const fmt=t=>t==null?'-:--.---':Math.floor(t/60)+':'+(t%60).toFixed(3).padStart(6,'0');
   function update(dt){ if(!on) return; dt=Math.min(dt,0.1); const nsub=Math.ceil(dt/(1/120)); for(let i=0;i<nsub;i++) step(dt/nsub, i===nsub-1?dt:0); }
@@ -2273,7 +2310,7 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
     if(keys.e&&!S.fin&&!S.boost&&(S.boostCd||0)<=0&&vf>-0.5){ S.boost=1.6; S.boostCd=6; SND.shift&&SND.shift(); $('dBoost')&&$('dBoost').classList.add('on'); }   /* E: short boost, then a 6 s recharge */
     if(S.boost>0){ S.boost-=dt; vf+=(18*(1-Math.min(1,(vf/104)**2)))*dt; S.shake=Math.max(S.shake||0,0.12); if(S.boost<=0){ S.boost=0; $('dBoost')&&$('dBoost').classList.remove('on'); } }
     FLAME.update(S.boost>0&&on,S.t);
-    if(S.boostCd>0){ S.boostCd-=dt; const b=$('dBoost'); if(b) b.style.setProperty('--p',Math.max(0,1-S.boostCd/6)); }
+    if(S.boostCd>0){ S.boostCd-=dt; const b=$('dhud'); if(b) b.style.setProperty('--p',Math.max(0,1-S.boostCd/6)); }
     if(thr) vf+=(vf<-0.5?30:16*(1-Math.min(1,(vf/(S.boost>0?104:88))**2)))*dt;
     const rev=brk&&!thr&&vf<=0.8; if(brk&&!rev) vf-=32*dt; if(rev) vf=Math.max(vf-14*dt,-12);
     const drag=(0.35+0.0009*vf*vf+(!thr&&!brk&&vf>3?2.6:0)+(off&&!rev?7:off?1.5:0)+(hb?8:0)+(S.fin?14:0))*dt; vf-=Math.sign(vf)*Math.min(Math.abs(vf),drag);
@@ -2344,6 +2381,10 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
   const releaseAll=()=>{ for(const k in keys) keys[k]=false; };
   document.addEventListener('visibilitychange',releaseAll); canvas.addEventListener('lostpointercapture',()=>{ if(LOOK.drag){ LOOK.drag=null; LOOK.t=performance.now(); } });
   addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; });
+  // phones and tablets: each pad holds down the matching key while a finger is on it
+  document.querySelectorAll('#dhud .pads button').forEach(b=>{ const k=b.dataset.k, set=v=>{ keys[k]=v&&on&&!S.fin; b.classList.toggle('on',!!keys[k]); };
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(_){} set(true); });
+    for(const ev of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(ev,()=>set(false)); b.addEventListener('contextmenu',e=>e.preventDefault()); });
   $('driveBtn').addEventListener('click',()=>on?exit():enter());
   return {prepare,update,enter,exit,get on(){return on;},S,keys};
 })();
@@ -2534,7 +2575,7 @@ const SEAL=[];
 // The car is a .glb exported from Blender, stored base64 in car.json so the artifact host can serve it.
 const failed=err=>{ loadingEl.textContent='The car could not load. Sections: '+SECTIONS.map(s=>s.name).join(', '); console.error(err); };
 // Paint textures come in 4 bundles (instead of 145 requests), started right away, alongside car.json
-const TEXPACKS=Promise.all([0,1,2,3].map(async i=>{ for(let k=0;k<4;k++){ try{ const r=await fetch('texpack'+i+'.json'); if(r.ok) return await r.json(); }catch(e){} await new Promise(r=>setTimeout(r,500*(k+1))); } return {}; }));
+const TEXPACKS=Promise.all([0,1,2,3].map(async i=>{ for(let k=0;k<4;k++){ try{ const r=await fetch('carpack'+(window.LITE?'_s':'')+i+'.json'); if(r.ok) return await r.json(); }catch(e){} await new Promise(r=>setTimeout(r,500*(k+1))); } return {}; }));
 async function loadCar(){
   const res=await fetch('car.json'); if(!res.ok) throw new Error('HTTP '+res.status);
   const reader=res.body.getReader(), chunks=[]; let got=0;
@@ -2547,7 +2588,7 @@ async function loadCar(){
   const uris=[...new Set(new TextDecoder().decode(buf.subarray(0,Math.min(buf.length,4e6))).match(/tex\/t\d+\.jpg/g)||[])], blobs={}; let doneN=0;
   loadingEl.textContent='Painting the car…';
   for(const pk of await TEXPACKS) for(const [u,b64] of Object.entries(pk)){ const bs=atob(b64), a=new Uint8Array(bs.length); for(let i=0;i<bs.length;i++) a[i]=bs.charCodeAt(i);
-    blobs[u]=URL.createObjectURL(new Blob([a],{type:'image/jpeg'})); }
+    blobs[u]=URL.createObjectURL(new Blob([a],{type:a[0]===0xff?'image/jpeg':'image/webp'})); }
   const getTex=async u=>{ for(let k=0;k<5;k++){ try{ const r=await fetch(u,{cache:'force-cache'}); if(r.ok){ blobs[u]=URL.createObjectURL(await r.blob()); break; } }catch(e){} await new Promise(r=>setTimeout(r,400*(k+1))); }
     loadingEl.textContent='Painting the car… '+(++doneN)+' / '+uris.length; };
   { const q=uris.filter(u=>!blobs[u]); doneN=uris.length-q.length; await Promise.all(Array.from({length:6},async()=>{ while(q.length) await getTex(q.shift()); })); }
