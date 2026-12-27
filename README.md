@@ -7,6 +7,7 @@ Live: https://abhistcodes.live
 ## How it's built
 
 - Plain HTML + [three.js](https://threejs.org) 0.170 (bundled locally in `public/vendor/`, no CDN).
+- The car paint is code, not image files: `public/livery.js` draws the Abhist #17 livery from each point's position on the car.
 - Everything the site serves lives in `public/`. `index.html` holds the whole scene and the section content (`SECTIONS`).
 - Models, textures and sounds ship as `.json` files next to it.
 

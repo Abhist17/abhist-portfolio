@@ -155,7 +155,23 @@ body:has(#panel.open) .tag{pointer-events:none}
 #panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);padding:clamp(24px,4svh,44px) 28px;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);overflow-y:auto;backdrop-filter:blur(10px)}
 #panel.open{transform:none}
 .lb{position:fixed;left:0;right:0;height:0;background:#000;z-index:30;pointer-events:none;transition:height .7s cubic-bezier(.6,0,.2,1)}
-.lb.t{top:0}.lb.b{bottom:0} body.tv .lb{height:9svh}
+.lb.t{top:0}.lb.b{bottom:0} body.tv .lb,body.opening .lb{height:9svh}
+/* Opening shot: black, then the lane, with a title that wipes in while the car arrives and leaves as it stops */
+body.opening :is(.keys,#snd,#tod,#qlOpen,#driveBtn){opacity:0;pointer-events:none}
+.keys,#snd,#tod,#qlOpen{transition:opacity .5s}
+#opk{position:fixed;inset:0;z-index:29;background:#000;opacity:0;pointer-events:none}
+#op{position:fixed;left:max(5vw,22px);bottom:calc(9svh + max(4svh,22px));z-index:31;pointer-events:none;color:var(--ink);visibility:hidden}
+#op.on,#op.out{visibility:visible}
+#op .n,#op .r{clip-path:inset(0 100% 0 0)}
+#op .n{display:flex;gap:.22em;align-items:baseline;font:italic 800 clamp(54px,9vw,132px)/.95 "Saira Condensed",sans-serif;letter-spacing:.01em;text-transform:uppercase;padding-right:.12em;text-shadow:0 4px 40px rgba(var(--sh),.55)}
+#op .n b{color:var(--red-hi);font-weight:800}
+#op .r{margin-top:10px;padding:6px 16px 6px 14px;width:max-content;max-width:88vw;background:var(--red);color:#fff;font:600 clamp(13px,1.3vw,18px)/1.3 "Titillium Web",sans-serif;transform:skewX(-14deg)}
+#op .r span{display:block;transform:skewX(14deg)}
+#op.on .n{animation:opIn .7s .15s cubic-bezier(.2,.8,.2,1) both}
+#op.on .r{animation:opIn .55s .5s cubic-bezier(.2,.8,.2,1) both}
+#op.out .n,#op.out .r{animation:opOut .45s cubic-bezier(.6,0,.8,.3) both}
+@keyframes opIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+@keyframes opOut{from{clip-path:inset(-20% -5% -20% 0)}to{clip-path:inset(-20% -5% -20% 105%)}}
 #bc{position:fixed;left:clamp(20px,6vw,90px);bottom:calc(9svh + 5svh);z-index:31;pointer-events:none;display:flex;align-items:stretch;font-family:inherit;color:#fff;filter:drop-shadow(0 10px 30px rgba(var(--sh),.6))}
 #bc .num{background:var(--red);font-size:clamp(40px,6vw,76px);font-weight:800;padding:0 .28em;display:flex;align-items:center;font-style:italic;clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.7,0,.2,1)}
 #bc .info{background:rgba(12,14,18,.92);padding:.55em 1.2em .6em .9em;clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1) .25s;border-bottom:3px solid var(--red)}
@@ -505,6 +521,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {EXRLoader} from 'three/addons/loaders/EXRLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import sunsetHDR from './vendor/pmndrs/sunset.exr.js';   // Poly Haven HDRI (CC0), packed as a module
+import {paintCar,SWEEP} from './livery.js?v=1';   // the Abhist #17 paint
 await window.GO3D;   // phones wait until the visitor picks the pit lane (Dec 14)
 const LITE=!!window.LITE;   // phones: lower resolution, smaller shadows, no bloom (Dec 14, smoothness)
 {
@@ -824,6 +841,13 @@ world.add(flat(LEN,16,new THREE.MeshStandardMaterial({color:'#a39c90',roughness:
         if(/membrane/.test(mt.name)){ mt.side=THREE.DoubleSide; mt.emissive=new THREE.Color('#8a7a68'); mt.emissiveIntensity=0.55; } } });   // fabric glows a little from below, like real translucent membrane
     for(const [x,z,r] of spots){ const c=m.clone(); c.position.set(x,0,z); c.rotation.y=r; world.add(c); } }));
   window.sceneryReady.then(()=>applyLight());
+  // the blank end wall of the pit building carries the same graphic as the car (it fills the opening shot)
+  { const c=document.createElement('canvas'); c.width=1500; c.height=1100; const q=c.getContext('2d'), t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(15,11),new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:'#ffffff',emissiveIntensity:0.12,roughness:0.8})); m.rotation.y=Math.PI/2; m.position.set(-61.9,5.5,-35); m.receiveShadow=true; world.add(m);
+    const draw=()=>{ q.fillStyle='#f4efe6'; q.fillRect(0,0,1500,1100); const slant=(x,w,col)=>{ q.fillStyle=col; q.beginPath(); q.moveTo(x,1100); q.lineTo(x+w,1100); q.lineTo(x+w+420,0); q.lineTo(x+420,0); q.fill(); };
+      slant(620,2000,'#c80700'); slant(596,14,'#0d0e11'); for(let i=0;i<9;i++) slant(960+i*92,14+i*9,'#0d0e11');
+      q.fillStyle='#0d0e11'; q.font='italic 800 720px "Saira Condensed",sans-serif'; q.textBaseline='middle'; q.fillText('17',90,580); t.needsUpdate=true; };
+    draw(); document.fonts.load('italic 800 100px "Saira Condensed"').then(draw).catch(()=>{}); }
   // flags on short poles along the front of the stand
   const flagTex=FLAG_TEX;
   for(let x=GS_X0+8,i=0;x<X1;x+=16,i++){ cyl(0.06,0.06,4,M.steel,x,5.35,BZ-0.5);
@@ -1099,21 +1123,14 @@ const skyReady=fetch('sky.json').then(r=>{if(!r.ok)throw new Error('sky '+r.stat
 }).catch(e=>console.warn('sky fallback',e));
 
 // Materials: keep the model's own PBR maps (normal, roughness, metal) and upgrade them for gloss.
-// ORIGINAL_LIVERY: true = the model's own livery maps; false = your own paint (export in custom mode).
-const ORIGINAL_LIVERY=true;
-const LIVERY=/^(Govde|Kabin|Çamurluk|Spoiler$|Spoiler_Ana|Ayna$|Dikey_Kanat_001|Cylinder_001|Cylinder_008|Yatay_Kanat$|Izgaralar)/;
-const TYRE=/^Lastik(_001)?$/, GLASS=/Ayna_Camı/, METAL=/Jant|Bujon|Egzos|Toka|Kilit|Çubuk|Mili|Spoiler_DRS/;
+// The bodywork, wheels and tyres get the Abhist #17 paint from livery.js; upgrade() handles the bare parts that are left.
+const GLASS=/Ayna_Camı/, METAL=/Jant|Bujon|Egzos|Toka|Kilit|Çubuk|Mili|Spoiler_DRS/;
 const upgraded=new Map();
 function upgrade(m){
   if(upgraded.has(m)) return upgraded.get(m);
   const n=(m.name||'').normalize('NFC'), keep={normalMap:m.normalMap, normalScale:m.normalScale, envMap:carEnv};
   let out;
-  if(LIVERY.test(n)) out=new THREE.MeshPhysicalMaterial({...keep, map:ORIGINAL_LIVERY?m.map:null, color:ORIGINAL_LIVERY?m.color:paint.color, metalness:0.1, roughness:0.38, clearcoat:0.3, clearcoatRoughness:0.2, envMapIntensity:0.45});
-  else if(TYRE.test(n)) out=new THREE.MeshPhysicalMaterial({...keep, map:ORIGINAL_LIVERY?m.map:null, color:ORIGINAL_LIVERY?'#ffffff':'#18191b', roughness:0.85, metalness:0, sheen:0.15, sheenRoughness:0.8, sheenColor:new THREE.Color('#2a2a2a'), envMapIntensity:0.2});
-  if(out && TYRE.test(n)) out.onBeforeCompile=sh=>{   // contact AO: tyre darkens toward the road
-    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vWy;').replace('#include <project_vertex>','#include <project_vertex>\nvWy=(modelMatrix*vec4(transformed,1.)).y;');
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vWy;').replace('#include <dithering_fragment>','gl_FragColor.rgb*=mix(0.18,1.,smoothstep(0.,0.3,vWy));\n#include <dithering_fragment>'); };
-  else if(GLASS.test(n)) out=new THREE.MeshStandardMaterial({color:'#ffffff', metalness:1, roughness:0.02, envMap:carEnv});
+  if(GLASS.test(n)) out=new THREE.MeshStandardMaterial({color:'#ffffff', metalness:1, roughness:0.02, envMap:carEnv});
   else {
     const metal=METAL.test(n);
     out=new THREE.MeshPhysicalMaterial({...keep, map:m.map, color:m.color, roughnessMap:m.roughnessMap, metalnessMap:m.metalnessMap,
@@ -1123,8 +1140,13 @@ function upgrade(m){
   out.name=n; upgraded.set(m,out); return out;
 }
 
+const tyreAO=sh=>{   // contact AO: tyre darkens toward the road
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vWy;').replace('#include <project_vertex>','#include <project_vertex>\nvWy=(modelMatrix*vec4(transformed,1.)).y;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vWy;').replace('#include <dithering_fragment>','gl_FragColor.rgb*=mix(0.18,1.,smoothstep(0.,0.3,vWy));\n#include <dithering_fragment>'); };
+
 function buildCar(gltf){
   const root=gltf.scene; carRoot=root; root.position.y=-0.022; car.add(root);   // sink tyres ~2cm: flat contact patch, no hovering
+  for(const m of paintCar(THREE,root,{paint:{envMap:carEnv,envMapIntensity:0.8}, tyre:{envMap:carEnv,envMapIntensity:0.2}, tyreAO})){ m.envMapRotation.copy(skyRot); upgraded.set(m,m); }
   root.traverse(o=>{ if(!o.isMesh) return; o.castShadow=o.receiveShadow=true; o.material=Array.isArray(o.material)?o.material.map(upgrade):upgrade(o.material); });
   const bb=new THREE.Box3(), sz=new THREE.Vector3();
   for(const id of WHEEL_IDS){
@@ -1236,6 +1258,10 @@ const rays = new ShaderPass({uniforms:{tDiffuse:{value:null}, sunUv:{value:new T
             +ghost(sunUv+axis*1.45,.11,vec3(.45,.7,1.))*.6+ghost(sunUv+axis*1.75,.045,vec3(1.,.85,.6));
       float streak=exp(-abs(vUv.y-sunUv.y)*140.)*exp(-abs(vUv.x-sunUv.x)*2.2);
       col+=(f*.16+vec3(1.,.82,.6)*streak*.35)*vis;
+      // film grade: firmer contrast, cool shadows against warm highlights, and a soft vignette
+      col=max(col,0.); float l=dot(col,LUM); col=.18*pow(col/.18,vec3(1.1)); col=mix(vec3(dot(col,LUM)),col,1.1);
+      col*=mix(vec3(.9,.98,1.1),vec3(1.05,1.,.93),smoothstep(.02,.5,l));
+      col*=1.-.42*smoothstep(.42,1.02,length((vUv-.5)*vec2(1.,.92))*1.35);
       gl_FragColor=vec4(col,1.); }`});
 composer.addPass(rays);
 const bloom = new UnrealBloomPass(new THREE.Vector2(256,256), 0.04, 0.3, 5.0);
@@ -1300,6 +1326,18 @@ function placeCar(u){
   return head;
 }
 placeCar(0);
+// Sparks off the plank while the car is flat out, thrown back and bouncing on the road (opening only)
+const SPARKS=(()=>{ const N=260, pos=new Float32Array(N*6), col=new Float32Array(N*6), P=new Float32Array(N*3), V=new Float32Array(N*3), age=new Float32Array(N).fill(9), life=new Float32Array(N).fill(1);
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));
+  m.frustumCulled=false; m.raycast=()=>{}; m.visible=false; scene.add(m); let next=0;
+  return { emit(x,y,z,v){ const i=next; next=(next+1)%N; P.set([x,y,z],i*3); V.set([v*(0.35+Math.random()*0.5),0.6+Math.random()*3.4,(Math.random()-0.5)*5],i*3); age[i]=0; life[i]=0.25+Math.random()*0.55; m.visible=true; },
+    update(dt){ if(!m.visible) return; let live=false;
+      for(let i=0;i<N;i++){ const a=i*3, k=i*6; age[i]+=dt; const f=1-age[i]/life[i]; if(f<=0){ pos.fill(0,k,k+6); continue; } live=true;
+        V[a+1]-=9.8*dt; V[a]*=1-1.6*dt; for(let c=0;c<3;c++) P[a+c]+=V[a+c]*dt; if(P[a+1]<0.02){ P[a+1]=0.02; V[a+1]*=-0.4; }
+        for(let c=0;c<3;c++){ pos[k+c]=P[a+c]; pos[k+3+c]=P[a+c]-V[a+c]*0.022; }
+        col[k]=11*f; col[k+1]=5.2*f*f; col[k+2]=1.5*f*f*f; col[k+3]=3*f; col[k+4]=0.9*f*f; col[k+5]=0; }
+      g.attributes.position.needsUpdate=g.attributes.color.needsUpdate=true; m.visible=live; } }; })();
 // Intro: the car arrives at ~180 km/h, the camera turns to follow it, then it brakes hard over the last 25 m.
 // Braking is s = Dc + Db*(1-(1-tau)^3): full speed at the start of braking, deceleration easing to zero at the stop.
 function rollIn(){
@@ -1307,6 +1345,8 @@ function rollIn(){
   const look=new THREE.Vector3(), home=HOME.target, pos=HOME.pos, maxD=controls.maxDistance;
   const dh0=Math.hypot(home.x-pos.x,home.z-pos.z), yawHome=Math.atan2(home.z-pos.z,home.x-pos.x);
   controls.maxDistance=Infinity;   // else the orbit limit drags the camera after the far-away car
+  const opEl=document.getElementById('op'), opK=document.getElementById('opk'), lockP=new THREE.Vector3(), lockV=new THREE.Vector3(); let title=0;
+  if(!reduce) document.body.classList.add('opening');
   const TT=T+1.0; let pitch=0, pv=0, lastT=0; SND.intro(T);   // nose pitch is a damped spring chasing the braking load: eases in, rocks back after the stop
   return tween(TT,p=>{
     camera.position.copy(pos);       // camera stays put: it only turns
@@ -1314,13 +1354,20 @@ function rollIn(){
     if(t>=T) s=PLEN; else if(t<t1) s=v0*t; else { const tau=Math.min((t-t1)/tb,1); s=Dc+Db*(1-(1-tau)**3); a=6*Db*(1-tau)/(tb*tb); }
     placeCar(s/PLEN);
     const goal=-0.026*(a/aMax), dt=Math.min(t-lastT,0.05); lastT=t;
+    if(!reduce){
+      opK.style.opacity=1-THREE.MathUtils.smoothstep(t,0.05,0.9);
+      if(!title&&t>0.45){ title=1; opEl.className='on'; } else if(title===1&&t>T-0.35){ title=2; opEl.className='out'; setTimeout(()=>{ opEl.className=''; },600); }
+      if(t>0.5&&t<t1+0.25) for(let i=0;i<4;i++) if(Math.random()<dt*50) SPARKS.emit(car.position.x-1.9,0.05,CAR_Z+(Math.random()-0.5)*0.5,v0);
+      if(a>aMax*0.25&&t>t1+0.1) for(const w of WHEELS) if(w.id[0]==='f'&&Math.random()<dt*30){ w.pivot.getWorldPosition(lockP); lockP.y=0.1; lockP.x-=0.25; lockV.set(2+Math.random()*2,0.25+Math.random()*0.4,(Math.random()-0.5)*0.8); emitSmoke(lockP,lockV,0.9+Math.random()*0.8,0.4,0.35); }   // front tyres just locking
+    }
     for(let i=0;i<4;i++){ const h=dt/4; pv+=(55*(goal-pitch)-8.5*pv)*h; pitch+=pv*h; }
     car.rotation.z=pitch;
     // camera stays put and pans left/right only: same tilt throughout, yaw follows the car then settles on the home view
     const yawCar=Math.atan2(car.position.z-pos.z, car.position.x+1.5-pos.x), w=THREE.MathUtils.smoothstep(t,T-1.4,T+0.2);
     let dy=yawHome-yawCar; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); const yaw=yawCar+dy*w;
     controls.target.set(pos.x+Math.cos(yaw)*dh0, home.y, pos.z+Math.sin(yaw)*dh0);
-  },p=>p).then(()=>{ car.rotation.z=0; controls.target.copy(home); controls.maxDistance=maxD; busy=false; document.body.classList.remove('hide'); setTimeout(()=>DRIVE.prepare(),400); });
+  },p=>p).then(()=>{ car.rotation.z=0; controls.target.copy(home); controls.maxDistance=maxD; busy=false; opK.style.opacity=0; document.body.classList.remove('hide','opening'); setTimeout(()=>DRIVE.prepare(),400);
+    if(!reduce) tween(1.5,p=>{ SWEEP.value=p<1?3.4-7*p:99; },p=>p); });   // a glint runs down the paint once the car is parked
 }
 
 // ---- Tyre smoke: soft sprites that billow, rise and drift, lit by the low sun
@@ -1999,7 +2046,7 @@ function frame(){ guardFps(); drvClip.constant=-(car.position.y+(carRoot?carRoot
   { const u=cloudSky.material.uniforms; u.t.value=CLOUD.t; u.cover.value=CLOUD.cover; u.n.value=nightLevel; u.dim.value=1-0.95*dimLevel;
     const sh=cloudShade.material.uniforms; sh.t.value=CLOUD.t; sh.cover.value=CLOUD.cover; sh.k.value=(1-nightLevel)*(1-0.9*dimLevel)*(1-0.6*rainLevel);
     const cs=cloudAt(car.position.x,car.position.z)*(1-nightLevel)*(1-0.6*rainLevel); sun.intensity=(sun.userData.base??sun.intensity)*(1-0.42*cs); }
-  sky.position.copy(camera.position); nightSky.position.copy(camera.position); nightSky.material.uniforms.time.value=clock.elapsedTime; NIGHTFX.update(dt); updateSmoke(dt); RAIN.update(dt);
+  sky.position.copy(camera.position); nightSky.position.copy(camera.position); nightSky.material.uniforms.time.value=clock.elapsedTime; NIGHTFX.update(dt); SPARKS.update(dt); updateSmoke(dt); RAIN.update(dt);
   dustMat.uniforms.time.value+=dt; dustMat.uniforms.k.value=(1-dimLevel)*(1-nightLevel);
   waveFlags(dt);
   if(!chasing) controls.update();
@@ -2093,7 +2140,7 @@ function buildPitKit(){
   const kit=world.children.slice(n0).filter(o=>!(o.material&&o.material.map&&o.material.transparent)); kit.forEach(o=>PITKIT.add(o)); world.add(PITKIT); setDim(dimLevel);   // ground decals stay; props hide in close-ups
 }
 async function loadDriver(){
-  try{ const j=await (await fetch('driver.json')).json(); const bin=atob(j.glb), buf=new Uint8Array(bin.length);
+  try{ const j=await (await fetch('driver.json?v=2')).json(); const bin=atob(j.glb), buf=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++) buf[i]=bin.charCodeAt(i);
     return await new Promise((res,rej)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf.buffer,'./',g=>res(g.scene),rej));
   }catch(e){ console.warn('driver fallback',e); return null; } }
@@ -2129,7 +2176,7 @@ const SEAL=[];
 // The car is a .glb exported from Blender, stored base64 in car.json so the artifact host can serve it.
 const failed=err=>{ loadingEl.textContent='The car could not load. Sections: '+SECTIONS.map(s=>s.name).join(', '); console.error(err); };
 // Paint textures come in 4 bundles (instead of 145 requests), started right away, alongside car.json
-const TEXPACKS=Promise.all([0,1,2,3].map(async i=>{ for(let k=0;k<4;k++){ try{ const r=await fetch('texpack'+i+'.json'); if(r.ok) return await r.json(); }catch(e){} await new Promise(r=>setTimeout(r,500*(k+1))); } return {}; }));
+const TEXPACKS=Promise.all([0,1,2,3].map(async i=>{ for(let k=0;k<4;k++){ try{ const r=await fetch('texpack'+i+'.json?v=2'); if(r.ok) return await r.json(); }catch(e){} await new Promise(r=>setTimeout(r,500*(k+1))); } return {}; }));
 async function loadCar(){
   const res=await fetch('car.json'); if(!res.ok) throw new Error('HTTP '+res.status);
   const reader=res.body.getReader(), chunks=[]; let got=0;
@@ -2147,6 +2194,7 @@ async function loadCar(){
     loadingEl.textContent='Painting the car… '+(++doneN)+' / '+uris.length; };
   { const q=uris.filter(u=>!blobs[u]); doneN=uris.length-q.length; await Promise.all(Array.from({length:6},async()=>{ while(q.length) await getTex(q.shift()); })); }
   const mgr=new THREE.LoadingManager(); mgr.setURLModifier(u=>{ const k=Object.keys(blobs).find(x=>u.endsWith(x)); return k?blobs[k]:u; });
+  await document.fonts.load('800 100px "Saira Condensed"').catch(()=>{});   // the car's lettering is drawn with it
   await skyReady; const [drv,coneM]=await extrasReady;
   new GLTFLoader(mgr).setMeshoptDecoder(MeshoptDecoder).parse(buf.buffer,'./',gltf=>{
     buildCar(gltf); sealCar(); if(drv) seatDriver(drv); placeProps(coneM); bakeContactShadow(); buildTags(); captureEnv(); window.sceneryReady.then(()=>captureEnv());   // again once the stands and buildings are in
@@ -2174,6 +2222,8 @@ loadCar().catch(failed);
 }
 </script>
 <div class="lb t"></div><div class="lb b"></div>
+<div id="opk" aria-hidden="true"></div>
+<div id="op" aria-hidden="true"><div class="n">Abhist <b>#17</b></div><div class="r"><span>Software engineer, Web3</span></div></div>
 <div id="bc" aria-hidden="true"><span class="sweep"></span><div class="num"></div><div class="info"><div class="nm"></div><div class="sub"><svg class="flag" viewBox="0 0 30 20" aria-label="India"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF671F"/><rect y="13.33" width="30" height="6.67" fill="#046A38"/><g transform="translate(15 10) scale(.4464)" fill="#06038D"><circle r="5.6" fill="none" stroke="#06038D" stroke-width=".45"/><circle r="1.1"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(0)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(15)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(30)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(45)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(60)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(75)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(90)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(105)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(120)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(135)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(150)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(165)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(180)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(195)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(210)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(225)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(240)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(255)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(270)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(285)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(300)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(315)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(330)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(345)"/></g></svg><span class="nat"></span><span>·</span><span class="role"></span></div></div></div>
 </body>
 </html>
