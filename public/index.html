@@ -50,9 +50,9 @@ canvas#c:focus:not(:focus-visible){outline:none}
 .hint{flex-basis:100%;margin:0 0 4px;text-align:center;font:600 14px "Titillium Web",sans-serif;letter-spacing:.02em;color:#f3f5f6;text-shadow:0 1px 3px rgba(var(--sh),.85),0 2px 14px rgba(var(--sh),.7);pointer-events:none;transition:opacity .3s}
 body:has(#panel.open) .hint{opacity:0}
 @media(max-width:600px){.hint{font-size:12.5px;font-weight:500}}
-#loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--dim);font-size:17px;background:var(--bg);transition:opacity .6s;z-index:5}
+#loading{position:fixed;inset:0;display:grid;align-items:end;justify-items:start;padding:0 max(5vw,20px) max(9vh,40px);font:800 clamp(32px,4.6vw,64px)/1.02 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums;color:#f4f1ea;background:linear-gradient(0deg,rgba(14,17,19,.92),rgba(14,17,19,.2) 55%),#0e1113 url(img/pit-night.webp) 42% 50%/cover;transition:opacity .6s;z-index:5}
 #loading.gone{opacity:0;pointer-events:none}
-#loading button{min-height:48px;padding:10px 26px;border-radius:24px;border:1px solid var(--ink);background:rgba(15,18,20,.8);color:var(--ink);font:600 17px "Titillium Web",sans-serif;cursor:pointer;letter-spacing:.04em}
+#loading button{min-height:54px;padding:12px 28px;border-radius:4px;border:0;background:var(--red);color:#fff;font:700 22px "Saira Condensed",sans-serif;cursor:pointer}
 #loading button:hover,#loading button:focus-visible{background:var(--ink);color:var(--on-light)}
 #snd{position:fixed;left:max(2vw,12px);bottom:max(3svh,14px);z-index:4;font:600 14px "Titillium Web",sans-serif}
 #snd>button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:rgba(15,18,20,.72);color:var(--ink);cursor:pointer;font-size:18px}
@@ -63,62 +63,61 @@ body:has(#panel.open) .hint{opacity:0}
 #driveBtn{position:fixed;right:max(2vw,12px);bottom:max(3svh,14px);background:var(--red)!important;border-color:var(--red)!important;z-index:6;height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:rgba(15,18,20,.72);color:var(--ink);font:700 13px/1 "Titillium Web",sans-serif;letter-spacing:.14em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
 #driveBtn.ready{opacity:1;pointer-events:auto}
 /* Dec 11 (Abhi: "make the drive button look cooler"): a slanted F1-style launch button with a chequered strip, a light sweep and a red glow */
-body:not(.drive) #driveBtn{height:56px;padding:0 16px 0 0;border:0!important;border-radius:0;transform:skewX(-14deg);display:flex;align-items:center;gap:12px;overflow:hidden;
-  background:linear-gradient(100deg,#ff2a1a 0%,var(--red) 45%,#9e0400 100%)!important;box-shadow:0 8px 26px rgba(225,6,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:opacity .6s,transform .2s,box-shadow .2s;animation:dbGlow 2.4s ease-in-out infinite}
+body:not(.drive) #driveBtn{height:58px;padding:0 20px 0 0;border:0!important;border-radius:0;transform:skewX(-14deg);display:flex;align-items:center;gap:14px;overflow:hidden;transition:opacity .6s,transform .18s,background .15s}
 body:not(.drive) #driveBtn>*{transform:skewX(14deg)}
 body:not(.drive) #driveBtn .flag{width:22px;height:56px;transform:none;background:conic-gradient(var(--on-light) 25%,#fff 0 50%,var(--on-light) 0 75%,#fff 0) 0 0/11px 11px;box-shadow:inset -3px 0 0 #ffd21a}
 body:not(.drive) #driveBtn .lt{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
-body:not(.drive) #driveBtn .lt b{font:italic 800 24px/1 "Saira Condensed",sans-serif;letter-spacing:.08em;color:#fff}
-body:not(.drive) #driveBtn .lt i{font:600 9.5px/1 "Titillium Web",sans-serif;letter-spacing:.24em;color:rgba(255,255,255,.75);font-style:normal;margin-top:4px}
+body:not(.drive) #driveBtn .lt b{font:800 27px/1 "Saira Condensed",sans-serif;letter-spacing:0;color:#fff}
+body:not(.drive) #driveBtn .lt i{font:400 14px/1.15 "Titillium Web",sans-serif;letter-spacing:0;color:#fff;font-style:normal;margin-top:2px}
 body:not(.drive) #driveBtn .go{font-size:16px;color:#fff;margin-left:4px;transition:transform .2s}
-body:not(.drive) #driveBtn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0.000) 30%,rgba(255,255,255,0.033) 34%,rgba(255,255,255,0.121) 38%,rgba(255,255,255,0.229) 42%,rgba(255,255,255,0.317) 46%,rgba(255,255,255,0.350) 50%,255,255,0.350) 50%,rgba(255,255,255,0.317) 54%,rgba(255,255,255,0.229) 58%,rgba(255,255,255,0.121) 62%,rgba(255,255,255,0.033) 66%,rgba(255,255,255,0.000) 70%);transform:translateX(-120%);animation:dbSweep 3.2s ease-in-out infinite}
-body:not(.drive) #driveBtn:hover{transform:skewX(-14deg) translateY(-2px);box-shadow:0 12px 34px rgba(225,6,0,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+body:not(.drive) #driveBtn:hover{transform:skewX(-14deg) translateY(-2px);background:var(--red-hi)!important}
 body:not(.drive) #driveBtn:hover .go{transform:skewX(14deg) translateX(4px)}
 @keyframes dbSweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @keyframes dbGlow{0%,100%{box-shadow:0 8px 26px rgba(225,6,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}50%{box-shadow:0 8px 34px rgba(225,6,0,.7),inset 0 1px 0 rgba(255,255,255,.35)}}
 body:has(#panel.open) #driveBtn{opacity:0;pointer-events:none}
-body.drive #driveBtn{right:auto;left:max(2vw,12px);top:max(3svh,14px);bottom:auto;background:rgba(15,18,20,.72)!important;border-color:var(--line)!important}
+body.drive #driveBtn{font:700 18px/1 "Saira Condensed",sans-serif;letter-spacing:0;border-radius:4px;right:auto;left:max(2vw,12px);top:max(3svh,14px);bottom:auto;background:rgba(15,18,20,.72)!important;border-color:var(--line)!important}
 #dhud{display:none;position:fixed;inset:0;z-index:5;font-family:"Titillium Web",sans-serif;color:#fff;pointer-events:none}
 body.drive #dhud{display:block}
 body.drive #callouts,body.drive #keys{opacity:0!important;pointer-events:none!important}
 body.drive .tag{pointer-events:none!important}
-#dhud .spd{position:fixed;right:max(3vw,16px);bottom:max(3svh,14px);text-align:right;text-shadow:0 2px 10px rgba(var(--sh),.65)}
-#dhud .spd b{font-size:56px;font-weight:700;line-height:1}#dhud .spd span{display:block;font-size:12px;letter-spacing:.2em;opacity:.8}
-#dhud .spd i{position:absolute;right:0;top:-34px;font:700 22px/1 "Titillium Web",sans-serif;font-style:normal;color:#2bff88}
-#dhud .lap{position:fixed;right:max(3vw,16px);top:max(3svh,14px);text-align:right;background:rgba(15,18,20,.68);padding:10px 16px;border-radius:12px;border-left:3px solid var(--red)}
-#dhud .lap .lt{font-size:12px;font-weight:700;letter-spacing:.2em;opacity:.75}
-#dhud .lap b{display:block;font:700 34px/1.15 ui-monospace,Menlo,monospace}
-#dhud .lap .lr{font:600 12px/1.6 ui-monospace,Menlo,monospace}#dhud .lap .lr span{opacity:.6}#dhud .lap i{font-style:normal}
-#dhud #dMap{position:fixed;left:max(3vw,16px);top:calc(max(3svh,14px) + 56px);width:220px;height:150px;background:rgba(15,18,20,.6);border-radius:12px}
-@media (max-width:760px){#dhud #dMap{width:150px;height:102px}}
+#dhud .spd{position:fixed;right:max(2vw,12px);bottom:max(3svh,14px);display:grid;grid-template-columns:auto auto;align-items:end;gap:0 12px;padding:12px 18px;border-radius:4px;background:rgba(14,17,19,.92)}
+#dhud .spd b{grid-column:2;font-size:84px;font-weight:800;line-height:.8;min-width:1.35em;text-align:right;font-variant-numeric:tabular-nums}#dhud .spd span{grid-column:2;text-align:right;font-size:15px;color:#c3c9cb;margin-top:6px}
+#dhud .spd i{grid-column:1;grid-row:2;font:800 52px/.8 "Saira Condensed",sans-serif;font-style:normal;color:#ffd200;min-width:.7em;text-align:center}
+#dhud .lap{position:fixed;right:max(2vw,12px);top:max(3svh,14px);text-align:left;background:rgba(14,17,19,.92);padding:12px 18px 11px;border-radius:4px;min-width:190px}
+#dhud .lap .lt{font-size:15px;color:#c3c9cb}
+#dhud .lap b{display:block;font:800 46px/1 "Saira Condensed",sans-serif}
+#dhud .lap .lr{margin-top:4px;font-size:15px;color:#c3c9cb}#dhud .lap i{font-style:normal;color:#ffd200;font-weight:600}
+#dhud #dMap{position:fixed;left:max(2vw,12px);top:calc(max(3svh,14px) + 56px);width:220px;height:150px;background:rgba(14,17,19,.92);border-radius:4px}
+@media (max-width:760px){#dhud #dMap{width:150px;height:102px}#dhud .spd b{font-size:60px}#dhud .spd i{font-size:38px}}
 #dhud .arrow{position:fixed;left:50%;top:max(4svh,18px);width:52px;height:52px;margin-left:-26px;filter:drop-shadow(0 2px 6px rgba(var(--sh),.65))}
-#dhud .wrong{position:fixed;left:50%;top:15svh;transform:translateX(-50%);color:#ff3b3b;font-weight:800;font-size:24px;letter-spacing:.22em;display:none;text-shadow:0 2px 10px rgba(var(--sh),.75)}
-#dhud .help{position:fixed;left:50%;bottom:max(3svh,14px);transform:translateX(-50%);font-size:12px;color:rgba(255,255,255,.8);background:rgba(15,18,20,.6);padding:8px 14px;border-radius:16px;white-space:nowrap}
+#dhud .wrong{position:fixed;left:50%;top:18svh;transform:translateX(-50%);background:var(--red);color:#fff;padding:8px 22px;border-radius:4px;font:800 40px/1 "Saira Condensed",sans-serif;display:none}
+#dhud .help{position:fixed;left:50%;bottom:max(3svh,14px);transform:translateX(-50%);font-size:15px;color:#f4f1ea;background:rgba(14,17,19,.92);padding:8px 16px;border-radius:4px;white-space:nowrap}
+@media (max-width:1100px){#dhud .help{bottom:auto;top:max(3svh,14px);display:none}}
 @media (max-width:760px){#dhud .help{display:none}}
-#dLights{position:absolute;left:50%;top:max(3svh,14px);transform:translateX(-50%);display:none;gap:10px;padding:10px 14px;background:rgba(10,12,14,.82);border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+#dLights{position:absolute;left:50%;top:max(3svh,14px);transform:translateX(-50%);display:none;gap:10px;padding:10px 14px;background:rgba(14,17,19,.92);border-radius:4px}
 #dLights.on{display:flex} #dLights.out{opacity:0;transition:opacity .6s .5s}
 #dLights i{display:grid;gap:6px;padding:6px;background:var(--on-light);border-radius:8px}
 #dLights i::before,#dLights i::after{content:"";width:clamp(18px,3vw,28px);aspect-ratio:1;border-radius:50%;background:#2a0b0b;box-shadow:inset 0 2px 4px rgba(0,0,0,.7)}
 #dLights i.r::before,#dLights i.r::after{background:radial-gradient(circle at 40% 35%,#ff8a80,#ff1a1a 45%,#b00000);box-shadow:0 0 14px #ff2020,0 0 30px rgba(255,30,30,.55)}
-#dJump{position:absolute;left:50%;top:calc(max(3svh,14px) + 92px);transform:translateX(-50%) skewX(-10deg);display:none;padding:5px 12px;background:#ffd21a;color:var(--on-light);font:800 15px/1 "Saira Condensed",sans-serif;letter-spacing:.12em}
+#dJump{position:absolute;left:50%;top:calc(max(3svh,14px) + 92px);transform:translateX(-50%);display:none;padding:7px 16px;border-radius:4px;background:#ffd200;color:var(--on-light);font:800 24px/1 "Saira Condensed",sans-serif}
 #dJump.on{display:block}
 #dfin{display:none;position:fixed;inset:0;z-index:7;pointer-events:none;font-family:"Titillium Web",sans-serif;color:#fff}
 body.drive #dfin.on{display:block}
 #dfin .chq{position:absolute;left:0;right:0;top:calc(50% - 32px);height:64px;background:conic-gradient(var(--on-light) 25%,#fff 0 50%,var(--on-light) 0 75%,#fff 0) 0 0/32px 32px;transform:skewY(-3deg) scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1);box-shadow:0 8px 30px rgba(var(--sh),.55)}
 #dfin.on .chq{transform:skewY(-3deg) scaleX(1);animation:chqWave .9s ease-in-out .5s infinite alternate}
 @keyframes chqWave{to{transform:skewY(2deg) scaleX(1)}}
-#dfin .res{position:absolute;left:50%;top:50%;width:min(420px,90vw);transform:translate(-50%,-40%);opacity:0;transition:opacity .4s,transform .4s;background:rgba(14,17,19,.9);border:1px solid rgba(255,255,255,.14);border-top:4px solid var(--red);border-radius:12px;padding:22px 24px 20px;text-align:center;pointer-events:none;backdrop-filter:blur(6px)}
+#dfin .res{position:absolute;left:50%;top:50%;width:min(460px,92vw);transform:translate(-50%,-40%);opacity:0;transition:opacity .4s,transform .4s;background:#f4f1ea;color:#0e1113;border-radius:4px;padding:28px 30px 26px;text-align:left;pointer-events:none}
 #dfin.res-on .res{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
-#dfin .res h4{margin:0;font:italic 800 30px/1 "Saira Condensed",sans-serif;letter-spacing:.06em}
-#dfin .res .k{margin-top:16px;font:600 11px/1 "Titillium Web",sans-serif;letter-spacing:.24em;opacity:.65}
-#dfin .res .t{font:700 46px/1.1 ui-monospace,Menlo,monospace;margin-top:4px}
-#dfin .res .fpb{margin-top:10px;font:600 14px ui-monospace,Menlo,monospace;opacity:.85}
-#dfin .res .nb{display:none;margin:12px auto 0;width:max-content;padding:4px 10px;border-radius:4px;background:#a020f0;font:700 12px/1 "Titillium Web",sans-serif;letter-spacing:.18em;transform:skewX(-10deg)}
+#dfin .res h4{margin:0;font:800 34px/1 "Saira Condensed",sans-serif}
+#dfin .res .k{margin-top:18px;font-size:16px}
+#dfin .res .t{font:800 96px/.95 "Saira Condensed",sans-serif;letter-spacing:-.01em}
+#dfin .res .fpb{margin-top:8px;font-size:17px}
+#dfin .res .nb{display:none;margin-top:12px;width:max-content;padding:6px 12px;border-radius:4px;background:#5a34c0;color:#fff;font:700 19px/1 "Saira Condensed",sans-serif}
 #dfin .res.new .nb{display:block}
-#dfin .res .b{display:flex;gap:10px;justify-content:center;margin-top:20px}
-#dfin .res button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 14px "Saira Condensed",sans-serif;letter-spacing:.12em;cursor:pointer}
-#dfin .res button.pri{background:var(--red);border-color:var(--red)}
-#dfin .res button:hover,#dfin .res button:focus-visible{filter:brightness(1.15);outline:2px solid #fff;outline-offset:2px}
+#dfin .res .b{display:flex;gap:10px;margin-top:24px}
+#dfin .res button{min-height:48px;padding:0 20px;border-radius:4px;border:1px solid #0e1113;background:transparent;color:#0e1113;font:700 19px "Saira Condensed",sans-serif;cursor:pointer}
+#dfin .res button.pri{background:var(--red);border-color:var(--red);color:#fff}
+#dfin .res button:hover{background:#0e1113;border-color:#0e1113;color:#fff}#dfin .res button:focus-visible{outline:2px solid #0e1113;outline-offset:2px}
 #dfade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:9}
 #snd .menu{display:none;position:absolute;left:0;bottom:52px;min-width:230px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(15,18,20,.9);color:var(--ink)}
 #snd.open .menu{display:block}
@@ -131,31 +130,43 @@ body.drive #dfin.on{display:block}
 @media (max-width:1000px){.keys{padding:0 12px;bottom:calc(max(3svh,14px) + 66px)}}
 @media (min-width:601px){body:has(#panel.open) .keys{right:min(440px,100%)}}
 .keys button{position:relative;min-height:42px;padding:8px 20px 8px 16px;border:0;border-radius:0;transform:skewX(-14deg);overflow:hidden;
-  background:linear-gradient(180deg,rgba(28,31,36,.9),rgba(10,12,15,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px rgba(var(--sh),.4);
-  color:var(--ink);font:italic 700 15px "Titillium Web",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:10px;backdrop-filter:blur(6px);transition:transform .18s,background .18s}
+  background:rgba(14,17,19,.92);
+  color:var(--ink);font:700 18px "Saira Condensed",sans-serif;letter-spacing:.01em;cursor:pointer;display:flex;align-items:center;gap:10px;backdrop-filter:blur(6px);transition:transform .18s,background .18s}
 .keys button>*{transform:skewX(14deg)}
 .keys button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#fff)}
 .keys button::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--c,#fff);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .keys button:hover::after,.keys button:focus-visible::after{transform:scaleX(1)}
-.keys button:hover,.keys button:focus-visible{transform:skewX(-14deg) translateY(-2px);background:linear-gradient(180deg,rgba(40,44,50,.95),rgba(14,16,20,.95))}
-.keys i{width:8px;height:8px;border-radius:0;display:inline-block;transform:skewX(14deg) rotate(45deg)!important;box-shadow:0 0 8px currentColor}
+.keys button:hover,.keys button:focus-visible{transform:skewX(-14deg) translateY(-2px);background:#2a3035}
 #lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .3s}
 #lines polyline{fill:none;stroke-width:1.4;stroke-linejoin:round;opacity:.85}
 #lines circle{fill:none;stroke-width:1.6}#lines circle.c{stroke:none;opacity:1}
-.tag{position:fixed;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;padding:5px 16px 6px 10px;border-left:3px solid var(--c);
-  background:linear-gradient(90deg,rgba(8,10,14,.9),rgba(8,10,14,.62));clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);
-  font:700 12px/1.15 "Titillium Web",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.tag small{display:block;margin-top:2px;font:500 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:rgba(235,238,242,.62);text-transform:none}
-.tag small b{color:var(--c);font-weight:600}
+.tag{position:fixed;left:0;top:0;opacity:0;pointer-events:none;white-space:nowrap;padding:7px 14px 8px;border-radius:4px;background:rgba(14,17,19,.93);font:700 21px/1.05 "Saira Condensed",sans-serif;color:#f4f1ea}
+.tag small{display:block;margin-top:2px;font:400 14px/1.2 "Titillium Web",sans-serif;color:#c3c9cb}
 body:not(.hide) .tag{animation:tagIn .45s both;animation-delay:calc(var(--k)*110ms + .15s);pointer-events:auto;cursor:pointer}
-.tag{transition:filter .15s,background .15s}.tag:hover{filter:brightness(1.25);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 35%,rgba(8,10,14,.92)),rgba(8,10,14,.7))}
+.tag{transition:filter .15s,background .15s}.tag:hover{background:#f4f1ea;color:#0e1113}.tag:hover small{color:#3a4248}
 body:has(#panel.open) .tag{pointer-events:none}
 @keyframes tagIn{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
 #callouts{transition:opacity .3s}.hide #callouts{opacity:0}.hide .tag{opacity:1}
 #panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);padding:clamp(24px,4svh,44px) 28px;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);overflow-y:auto;backdrop-filter:blur(10px)}
 #panel.open{transform:none}
 .lb{position:fixed;left:0;right:0;height:0;background:#000;z-index:30;pointer-events:none;transition:height .7s cubic-bezier(.6,0,.2,1)}
-.lb.t{top:0}.lb.b{bottom:0} body.tv .lb{height:9svh}
+.lb.t{top:0}.lb.b{bottom:0} body.tv .lb,body.opening .lb{height:9svh}
+/* Opening shot: black, then the lane, with a title that wipes in while the car arrives and leaves as it stops */
+body.opening :is(.keys,#snd,#tod,#qlOpen,#driveBtn){opacity:0;pointer-events:none}
+.keys,#snd,#tod,#qlOpen{transition:opacity .5s}
+#opk{position:fixed;inset:0;z-index:29;background:#000;opacity:0;pointer-events:none}
+#op{position:fixed;left:max(5vw,22px);bottom:calc(9svh + max(4svh,22px));z-index:31;pointer-events:none;color:var(--ink);visibility:hidden}
+#op.on,#op.out{visibility:visible}
+#op .n,#op .r{clip-path:inset(0 100% 0 0)}
+#op .n{display:flex;gap:.22em;align-items:baseline;font:italic 800 clamp(54px,9vw,132px)/.95 "Saira Condensed",sans-serif;letter-spacing:.01em;text-transform:uppercase;padding-right:.12em;text-shadow:0 4px 40px rgba(var(--sh),.55)}
+#op .n b{color:var(--red-hi);font-weight:800}
+#op .r{margin-top:10px;padding:6px 16px 6px 14px;width:max-content;max-width:88vw;background:var(--red);color:#fff;font:600 clamp(13px,1.3vw,18px)/1.3 "Titillium Web",sans-serif;transform:skewX(-14deg)}
+#op .r span{display:block;transform:skewX(14deg)}
+#op.on .n{animation:opIn .7s .15s cubic-bezier(.2,.8,.2,1) both}
+#op.on .r{animation:opIn .55s .5s cubic-bezier(.2,.8,.2,1) both}
+#op.out .n,#op.out .r{animation:opOut .45s cubic-bezier(.6,0,.8,.3) both}
+@keyframes opIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+@keyframes opOut{from{clip-path:inset(-20% -5% -20% 0)}to{clip-path:inset(-20% -5% -20% 105%)}}
 #bc{position:fixed;left:clamp(20px,6vw,90px);bottom:calc(9svh + 5svh);z-index:31;pointer-events:none;display:flex;align-items:stretch;font-family:inherit;color:#fff;filter:drop-shadow(0 10px 30px rgba(var(--sh),.6))}
 #bc .num{background:var(--red);font-size:clamp(40px,6vw,76px);font-weight:800;padding:0 .28em;display:flex;align-items:center;font-style:italic;clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.7,0,.2,1)}
 #bc .info{background:rgba(12,14,18,.92);padding:.55em 1.2em .6em .9em;clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1) .25s;border-bottom:3px solid var(--red)}
@@ -272,128 +283,145 @@ h1,#bc .nm,#bc .num,.card .num,.card .nm,#dhud .spd b,#dhud .spd i,#driveBtn,.ke
 @media(max-width:600px){#panel{top:auto;height:62svh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}.keys{bottom:10px}.keys button{padding:6px 12px;font-size:14px}.tag,#lines{display:none}}
 @media(max-width:600px){body:has(#panel.open) :is(#snd,#tod,#rainBtn){opacity:0;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#panel{transition:none}}
-#dBoost{display:block;font:700 11px/1 'Titillium Web',sans-serif;letter-spacing:.14em;font-style:normal;color:#fff;padding:5px 8px;border-radius:4px;margin-bottom:6px;text-align:center;background:linear-gradient(90deg,rgba(40,170,255,.85) calc(var(--p,1)*100%),rgba(255,255,255,.12) 0)}
-#dBoost.on{background:#28aaff;box-shadow:0 0 14px #28aaff}
+#dBoost{grid-column:1/-1;display:block;font:700 17px/1 'Saira Condensed',sans-serif;font-style:normal;color:#fff;padding:7px 10px;border-radius:4px;margin-bottom:14px;text-align:left;background:linear-gradient(90deg,var(--red) calc(var(--p,1)*100%),rgba(255,255,255,.16) 0)}
+#dBoost.on{background:#ffd200;color:#0e1113}
 #speedfx{position:fixed;inset:-10%;pointer-events:none;z-index:2;opacity:0;display:none;
   background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.35) 0deg .18deg,transparent .18deg 3.3deg,rgba(255,255,255,.18) 3.3deg 3.42deg,transparent 3.42deg 7.9deg,rgba(255,255,255,.25) 7.9deg 8.0deg,transparent 8.0deg 11.3deg);
   -webkit-mask:radial-gradient(ellipse 50% 46% at 50% 46%,transparent 55%,rgba(0,0,0,.2) 75%,#000 100%);mask:radial-gradient(ellipse 50% 46% at 50% 46%,transparent 55%,rgba(0,0,0,.2) 75%,#000 100%)}
 body.drive #speedfx{display:block}
-#dBoost kbd{display:inline-block;font:700 10px/1 'Titillium Web',sans-serif;padding:2px 5px;margin-right:4px;border-radius:3px;background:#fff;color:#0b1a26}
-@media (max-width:600px){.keys{bottom:72px}}
+#dBoost kbd{display:inline-block;font:700 14px/1 'Titillium Web',sans-serif;padding:2px 6px;margin-right:4px;border-radius:3px;background:#fff;color:#0b1a26}
+@media (max-width:600px){.keys{bottom:92px}}
 /* QUICK LOOK (Dec 13, Abhi picked look A): a full content page shown instantly while the 3D pit lane loads behind it */
-#ql{position:fixed;inset:0;z-index:50;overflow-y:auto;background:radial-gradient(ellipse at 15% 0,color-mix(in srgb,#0f1214 0%,#26190f) 0%,color-mix(in srgb,#0f1214 3%,#26190f) 6%,color-mix(in srgb,#0f1214 12%,#26190f) 12%,color-mix(in srgb,#0f1214 25%,#26190f) 18%,color-mix(in srgb,#0f1214 41%,#26190f) 24%,color-mix(in srgb,#0f1214 59%,#26190f) 31%,color-mix(in srgb,#0f1214 75%,#26190f) 37%,color-mix(in srgb,#0f1214 88%,#26190f) 43%,color-mix(in srgb,#0f1214 97%,#26190f) 49%,color-mix(in srgb,#0f1214 100%,#26190f) 55%) fixed,#0f1214;color:var(--ink);font:16px/1.6 "Titillium Web",system-ui,sans-serif;transition:opacity .5s,visibility .5s;scroll-behavior:smooth}
-body.ql-off #ql{opacity:0;visibility:hidden;pointer-events:none}
-#ql [hidden]{display:none!important}#ql a{color:inherit}#ql h1,#ql h2,#ql h3,.ql-btn,.ql-k,.ql-brand,.ql-nav{font-family:"Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em}
-#ql h1,#ql h2,#ql h3,#ql p{margin:0}
-.ql-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:22px;padding:12px max(4vw,16px);background:rgba(13,16,18,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--red)}
-.ql-brand{font-weight:700;font-size:24px;text-decoration:none;white-space:nowrap}.ql-brand span,#ql h1 span{color:var(--red)}
-.ql-nav{display:flex;flex:none;gap:18px;font-weight:600;font-size:15px;letter-spacing:.08em}.ql-nav a{text-decoration:none;color:var(--dim);white-space:nowrap}.ql-nav a:hover{color:#fff}
-.ql-load{margin-left:auto;display:flex;align-items:center;gap:12px;font:600 12px "Saira Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
-.ql-prog{width:min(180px,11vw);height:4px;background:#2a2f33;border-radius:2px;overflow:hidden}.ql-prog i{display:block;height:100%;width:3%;background:linear-gradient(90deg,var(--red),var(--amber));transition:width .6s}
-#ql:not(.loading3d) .ql-load,#ql.ready .ql-load{display:none}#ql:not(.loading3d) #qlGo,#ql.ready #qlGo{margin-left:auto}
-.ql-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);color:var(--ink);font-weight:700;font-size:15px;letter-spacing:.06em;text-decoration:none;cursor:pointer;white-space:nowrap}
-.ql-btn:hover,.ql-btn:focus-visible{border-color:#fff}.ql-btn.ql-r{background:var(--red);border-color:var(--red);color:#fff}.ql-btn.ql-r:hover{background:var(--red-hi)}
-.ql-btn:disabled{opacity:.45;cursor:default;background:var(--surface-2);border-color:var(--line)}
-.ql-btn.ql-s{min-height:36px;padding:5px 12px;font-size:13.5px}
-.ql-main{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.ql-hero{display:grid;grid-template-columns:170px 1fr;gap:36px;align-items:start;padding:64px 0 40px}
-.ql-hero img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:3px solid var(--red)}
-.ql-k{font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--dim)}
-#ql h1{font-size:clamp(52px,8vw,92px);line-height:.95;font-weight:800;margin:6px 0 12px}
-.ql-lead{font-size:19px;max-width:680px;color:#e3e8ea}
-.ql-stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin:22px 0}.ql-stats b{display:block;font:800 30px/1 "Saira Condensed",sans-serif}.ql-stats span{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
-.ql-cta{display:flex;flex-wrap:wrap;gap:10px}
-.ql-sec{padding:40px 0;border-top:1px solid var(--line)}
-#ql h2{font-size:32px;font-weight:800;margin-bottom:22px;display:flex;align-items:center;gap:12px}#ql h2:before{content:"";width:22px;height:4px;background:var(--red);transform:skewX(-20deg)}
-.ql-about{columns:2 340px;column-gap:40px}#ql .ql-about p{margin:0 0 14px;color:#dfe4e6;break-inside:avoid}
-.ql-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px}
-.ql-card{display:flex;flex-direction:column;gap:8px;padding:20px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #3a4146;border-radius:6px}
-.ql-card.ql-p1{border-left-color:#e8c25a}.ql-card.ql-p2{border-left-color:#c9d1d6}.ql-card.ql-p3{border-left-color:#c8814b}
-.ql-ch{display:flex;align-items:baseline;gap:10px}.ql-pos{font:800 15px "Saira Condensed",sans-serif;color:var(--dim)}#ql .ql-card h3{font-size:22px;font-weight:700}
-.ql-stack{font:600 13px "Saira Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}.ql-card p:not(.ql-stack){color:#cfd6da;font-size:15px;flex:1}
-.ql-links{display:flex;gap:8px;margin-top:6px}
-.ql-xp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:14px}
-.ql-x{display:flex;gap:16px;padding:18px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--o);border-radius:6px}
-.ql-x img,.ql-ini{flex:none;width:44px;height:44px;border-radius:8px;object-fit:contain;background:#fff}.ql-ini{display:grid;place-items:center;background:var(--o);color:var(--on-light);font:800 17px "Saira Condensed",sans-serif}
-#ql .ql-x h3{font-size:20px}#ql .ql-x h3 a{text-decoration:none}#ql .ql-x h3 a:hover{text-decoration:underline}
-.ql-role{color:var(--dim);font-size:14px;margin:2px 0 6px!important}.ql-x p:not(.ql-role){color:#cfd6da;font-size:15px}
-.ql-sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:24px}#ql .ql-sk h3{font-size:16px;color:var(--dim);letter-spacing:.1em;margin-bottom:10px}
-.ql-chips{display:flex;flex-wrap:wrap;gap:7px}.ql-chips span{padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);font-size:14px}
-.ql-art{display:block;max-width:720px;padding:20px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;text-decoration:none}.ql-art b{display:block;font-size:19px}.ql-art span{color:#cfd6da;font-size:15px}
-.ql-more{display:inline-block;margin-top:12px!important;color:var(--dim)!important}
-.ql-ct{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
-.ql-ct a{display:flex;flex-direction:column;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;text-decoration:none}.ql-ct a:hover{border-color:#fff}
-.ql-ct b{font-size:17px;word-break:break-word}.ql-ct small{color:var(--dim);font-size:13.5px}
-.ql-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 0 50px;border-top:1px solid var(--line);color:var(--dim)}
-#qlOpen{position:fixed;top:max(3svh,14px);right:max(2vw,12px);z-index:6;min-height:40px;padding:6px 14px;border-radius:4px;border:1px solid var(--line);background:rgba(15,18,20,.72);color:var(--ink);font:700 14px "Saira Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-/* START CHOICE (Dec 14, Abhi): pick the classic portfolio page or the 3D pit lane */
-#gate{position:fixed;inset:0;z-index:60;overflow-y:auto;display:grid;place-items:center;padding:28px 18px 40px;background:radial-gradient(ellipse at 50% -10%,color-mix(in srgb,#0f1214 0%,#2a1a10) 0%,color-mix(in srgb,#0f1214 3%,#2a1a10) 7%,color-mix(in srgb,#0f1214 12%,#2a1a10) 13%,color-mix(in srgb,#0f1214 25%,#2a1a10) 20%,color-mix(in srgb,#0f1214 41%,#2a1a10) 27%,color-mix(in srgb,#0f1214 59%,#2a1a10) 33%,color-mix(in srgb,#0f1214 75%,#2a1a10) 40%,color-mix(in srgb,#0f1214 88%,#2a1a10) 47%,color-mix(in srgb,#0f1214 97%,#2a1a10) 53%,color-mix(in srgb,#0f1214 100%,#2a1a10) 60%),#0f1214;color:var(--ink);font:16px/1.55 "Titillium Web",system-ui,sans-serif;transition:opacity .45s,visibility .45s}
-#gate:after{content:"";position:fixed;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 36px,#f3f5f6 36px 72px);opacity:.85}
+#qlOpen{position:fixed;top:max(3svh,14px);right:max(2vw,12px);z-index:6;min-height:42px;padding:7px 16px;border-radius:4px;border:0;background:rgba(14,17,19,.92);color:#f4f1ea;font:700 17px "Saira Condensed",sans-serif;cursor:pointer}
+/* START SCREEN and CLASSIC PAGE (rebuilt Dec 27): stills of the real pit lane, big plain type, ruled lists instead of boxes */
+#gate,#ql{--bgd:#0e1113;--rule:rgba(244,241,234,.16);--soft:#c3c9cb;background:var(--bgd);color:#f4f1ea;overflow-x:clip;overflow-y:auto}
+#gate h1,#ql :is(h1,h2,h3){margin:0;font-family:"Saira Condensed",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1;text-wrap:balance}
+#gate p,#ql p{margin:0}#gate a,#ql a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:rgba(244,241,234,.45)}#gate a:hover,#ql a:hover{text-decoration-color:currentColor}
+.ql-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border:1px solid rgba(244,241,234,.42);border-radius:4px;background:transparent;color:#f4f1ea;font:700 18px/1.1 "Saira Condensed",sans-serif;letter-spacing:.01em;text-decoration:none!important;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ql-btn:hover{background:#f4f1ea;border-color:#f4f1ea;color:#0e1113!important}.ql-btn:active{transform:translateY(1px)}
+.ql-btn.ql-r{background:var(--red);border-color:var(--red);color:#fff}.ql-btn.ql-r:hover{background:#f4f1ea;border-color:#f4f1ea}
+.ql-btn.ql-s{min-height:40px;padding:7px 16px;font-size:16.5px}
+.ql-cta,.ql-links{display:flex;flex-wrap:wrap;gap:10px}
+
+#gate{position:fixed;inset:0;z-index:60;display:grid;align-items:end}
 body:not(.gate) #gate{opacity:0;visibility:hidden;pointer-events:none}
-.g-in{width:min(980px,100%);text-align:center}
-.g-ph{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--red);display:block;margin:0 auto 14px}
-#gate .ql-k{font:600 13px "Saira Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0}
-.g-h{margin:4px 0 6px;font:800 clamp(48px,8vw,84px)/.95 "Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}.g-h span{color:var(--red)}
-.g-q{margin:0 0 26px;color:#dfe4e6;font-size:18px}
-.g-opts{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
-.g-opt{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 0 22px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
-.g-opt:hover,.g-opt:focus-visible{transform:translateY(-3px);border-color:#fff;box-shadow:0 14px 40px rgba(var(--sh),.5)}
-.g-opt:active{transform:scale(.985)}
-.g-art{height:118px;display:block;border-bottom:1px solid var(--line)}
-.g-classic .g-art{background:
- linear-gradient(var(--red),var(--red)) 24px 26px/34px 34px no-repeat,
- linear-gradient(#f3f5f6,#f3f5f6) 72px 28px/38% 10px no-repeat,
- linear-gradient(#5b656b,#5b656b) 72px 46px/26% 7px no-repeat,
- linear-gradient(#2c3438,#2c3438) 24px 76px/calc(33% - 26px) 24px no-repeat,
- linear-gradient(#2c3438,#2c3438) 50% 76px/calc(33% - 26px) 24px no-repeat,
- linear-gradient(#2c3438,#2c3438) calc(100% - 24px) 76px/calc(33% - 26px) 24px no-repeat,#1b2124}
-.g-pit .g-art{background:
- linear-gradient(170deg,transparent 0 58%,#2b2f33 58% 100%),
- repeating-linear-gradient(90deg,var(--red) 0 22px,#f3f5f6 22px 44px) 0 100%/100% 9px no-repeat,
- radial-gradient(circle at 80% 38%,#ffcf8a 0 6%,rgba(255,170,90,.55) 7%,transparent 32%),
- linear-gradient(#3a2414,#c9773a 75%,#e6a25b)}
-.g-tag,.g-opt b,.g-go{font-family:"Saira Condensed",sans-serif;text-transform:uppercase}
-.g-tag{margin:14px 22px 0;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--amber)}
-.g-opt b{margin:0 22px;font-size:32px;line-height:1;font-weight:800;letter-spacing:.02em}
-.g-d{margin:0 22px;color:#cfd6da;font-size:15.5px;flex:1}
-.g-go{align-self:flex-start;margin:6px 22px 0;padding:9px 16px;border-radius:4px;background:var(--red);color:#fff;font-weight:700;font-size:15px;letter-spacing:.06em}
-.g-classic .g-go{background:#f3f5f6;color:var(--on-light)}
-.g-foot{margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font:600 14px "Saira Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.g-foot a{color:var(--dim);text-decoration:none;padding:6px 2px}.g-foot a:hover{color:#fff}
-@media(max-width:700px){#gate{place-items:start center;padding:20px 14px 24px}#gate:after{display:none}.g-ph{width:60px;height:60px;margin-bottom:6px}#gate .ql-k{font-size:11.5px}.g-h{font-size:46px}.g-q{margin-bottom:14px;font-size:15.5px}.g-opts{grid-template-columns:1fr;gap:12px}.g-art{height:10px}.g-pit .g-art{background:repeating-linear-gradient(90deg,var(--red) 0 18px,#f3f5f6 18px 36px)}.g-classic .g-art{background:#f3f5f6}.g-tag{margin-top:12px}.g-opt b{font-size:26px}.g-d{font-size:14.5px}.g-opt{padding-bottom:16px;gap:6px}.g-go{padding:8px 14px;font-size:14px}.g-foot{margin-top:14px}}
-/* classic page: What I do + Resume */
-.ql-do{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
-.ql-do div{display:flex;flex-direction:column;padding:20px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:6px}
-#ql .ql-do h3{font-size:21px;font-weight:700;margin-bottom:6px}.ql-do p{color:#cfd6da;font-size:15px}.ql-do p:not(.ql-stack){flex:1}#ql .ql-do .ql-stack{margin-top:10px}
-.ql-cv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px}
-.ql-cv b{display:block;font:700 22px "Saira Condensed",sans-serif;text-transform:uppercase}.ql-cv span{color:#cfd6da;font-size:15px}
-.ql-sec{scroll-margin-top:74px}
-#ql .ql-about p{margin:0 0 14px}
+.g-bg{position:absolute;inset:0;overflow:hidden}.g-bg img{width:100%;height:100%;object-fit:cover;object-position:72% 60%;display:block}
+.g-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,17,19,.94) 0,rgba(14,17,19,.86) 30%,rgba(14,17,19,.45) 48%,rgba(14,17,19,0) 66%)}
+.g-in{position:relative;width:min(560px,46vw);margin:0 0 max(6vh,28px) max(5vw,24px);padding-top:28px}
+#gate h1{font-size:clamp(76px,10.5vw,168px);line-height:.86;margin-left:-.03em}
+.g-lead{margin-top:16px!important;font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:42ch}
+.g-opts{display:grid;gap:10px;margin:28px 0 22px}
+.g-opt{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:18px;width:100%;padding:16px 20px;border:0;border-radius:4px;text-align:left;cursor:pointer;font:inherit;color:#0e1113;background:#f4f1ea;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .15s;-webkit-tap-highlight-color:transparent}
+.g-opt.g-pit{background:var(--red);color:#fff}
+.g-opt b{font:800 28px/1.05 "Saira Condensed",sans-serif}.g-opt .g-d{grid-column:1;font-size:15.5px;line-height:1.4;margin-top:4px}
+.g-opt svg{grid-column:2;grid-row:1/3;width:30px;height:30px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.g-opt:hover svg,.g-opt:focus-visible svg{transform:translateX(6px)}.g-opt:hover{background:#fff}.g-opt.g-pit:hover{background:var(--red-hi)}.g-opt:active{transform:scale(.99)}
+.g-foot{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}.g-foot a{padding:6px 0}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ #gate{display:block}.g-bg{position:relative;height:min(46svh,520px)}.g-bg img{object-position:50% 78%}
+ .g-bg:after{background:linear-gradient(180deg,rgba(14,17,19,0) 62%,rgba(14,17,19,.75) 88%,#0e1113 100%)}
+ .g-in{width:auto;max-width:620px;margin:-54px auto 0;padding:0 18px 26px}#gate h1{font-size:clamp(76px,23vw,132px)}
+ .g-lead{margin-top:10px!important;font-size:16.5px;line-height:1.45}.g-opts{margin:18px 0 12px}.g-opt{padding:13px 16px}.g-opt b{font-size:25px}.g-opt .g-d{font-size:15px}
+}
+@media(max-height:720px) and (min-width:821px){#gate h1{font-size:88px}.g-opts{margin:18px 0 12px}.g-opt{padding:12px 18px}.g-in{margin-bottom:20px}}
+
+#ql{position:fixed;inset:0;z-index:50;scroll-behavior:smooth;font-size:17px;line-height:1.6;transition:opacity .3s}
+body.ql-off #ql{opacity:0;visibility:hidden;pointer-events:none}#ql [hidden]{display:none!important}
+.ql-in{width:min(1240px,100%);margin:0 auto;padding:0 max(4vw,18px)}
+.ql-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:26px;min-height:64px;padding:8px max(4vw,18px,calc((100vw - 1240px)/2 + 50px));background:#0e1113;border-bottom:1px solid var(--rule)}
+#ql .ql-brand{font:800 28px/1 "Saira Condensed",sans-serif;text-decoration:none}
+.ql-nav{display:flex;gap:22px;font-size:16.5px}#ql .ql-nav a{flex:none;text-decoration:none;white-space:nowrap;padding:8px 0;color:var(--soft)}#ql .ql-nav a:hover{color:#fff}
+.ql-bar #qlGo{margin-left:auto;min-height:42px;padding:7px 18px}
+.ql-load{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft);white-space:nowrap}.ql-load~#qlGo{margin-left:0}
+.ql-prog{width:min(120px,9vw);height:4px;background:#2b3135;border-radius:2px;overflow:hidden}.ql-prog i{display:block;height:100%;width:3%;background:var(--red);transition:width .6s}
+#ql:not(.loading3d) .ql-load,#ql.ready .ql-load{display:none}#ql:not(.loading3d) #qlGo,#ql.ready #qlGo{margin-left:auto}
+
+.ql-hero{position:relative;display:grid;align-items:end;min-height:min(calc(100svh - 64px),860px);isolation:isolate}
+.ql-shot{position:absolute;inset:0;z-index:-1;overflow:hidden}.ql-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.ql-hero .ql-shot img{object-position:0 60%}
+.ql-hero .ql-shot:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(14,17,19,.93) 0,rgba(14,17,19,.84) 30%,rgba(14,17,19,.3) 50%,rgba(14,17,19,0) 62%),linear-gradient(0deg,#0e1113 0,rgba(14,17,19,0) 14%)}
+.ql-hero .ql-in{padding-top:64px;padding-bottom:max(7vh,44px)}
+.ql-hero .ql-in>div{margin-left:auto;width:min(480px,42vw)}
+.ql-hero h1{font-size:clamp(84px,11vw,176px)!important;line-height:.84!important;margin-left:-.03em!important}
+.ql-lead{font-size:clamp(18px,1.55vw,21px);line-height:1.5;margin:20px 0 10px!important}.ql-at{color:var(--soft);margin-bottom:26px!important}
+
+.ql-sec{padding:clamp(64px,9vw,120px) 0 0;scroll-margin-top:0}
+.ql-band{margin-top:clamp(64px,9vw,120px);padding:clamp(56px,7.5vw,100px) 0;--rule:rgba(14,17,19,.3);--soft:#23292d;color:#0e1113}
+.ql-band{background:var(--b);box-shadow:0 0 0 100vmax var(--b);clip-path:inset(0 -100vmax)}   /* paints to the screen edges without adding width */
+#ql .ql-band .ql-stack,#ql .ql-band .ql-ct small{color:#23292d!important}
+.ql-red{--b:var(--red);--rule:rgba(255,255,255,.45);--soft:#fff;color:#fff}
+.ql-ivory{--b:#f4f1ea}.ql-yellow{--b:#ffd200}#ql .ql-yellow a{text-decoration-color:#0e1113}
+#ql h2{font-size:clamp(48px,6.2vw,88px);line-height:.94;margin-bottom:clamp(24px,3.4vw,44px)}
+#ql h3{font-size:30px;line-height:1.05}
+.ql-about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ql-about img{width:100%;height:auto;max-width:400px;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+.ql-about p{max-width:62ch;color:var(--soft)}#ql .ql-about p+p{margin-top:18px}.ql-about p:first-of-type{font-size:clamp(20px,1.9vw,25px);line-height:1.42;color:#f4f1ea}
+.ql-do{border-top:1px solid var(--rule)}.ql-do>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:8px 36px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.ql-do p{color:var(--soft);max-width:54ch}.ql-stack{font-size:15.5px;color:#9fa8ab!important}
+
+.ql-pj{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(36px,4.6vw,60px) clamp(18px,2.4vw,32px)}
+.ql-pj article{grid-column:span 2;display:flex;flex-direction:column}.ql-pj .w3{grid-column:span 3}
+.ql-pj .w6{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.4vw,48px);align-items:center}
+.ql-pj article>img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.ql-pj article:hover>img{transform:scale(1.015)}
+.ql-pj img{width:100%;height:auto;aspect-ratio:8/5;border-radius:4px;display:block}
+.ql-pt{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding-top:18px}.w6 .ql-pt{padding:0}
+.ql-pt p{color:var(--soft);max-width:58ch;margin:8px 0 6px!important}.ql-pt .ql-links{margin-top:auto;padding-top:12px}
+#ql .w6 h3{font-size:clamp(48px,5.6vw,78px)}#ql .w6 .ql-pt p:not(.ql-stack){font-size:19px;line-height:1.5}#ql .w3 h3{font-size:38px}
+.ql-more-pj{margin-top:clamp(44px,5vw,68px);border-top:1px solid var(--rule)}
+.ql-more-pj img{width:100%;height:auto;aspect-ratio:8/5;border-radius:4px;display:block}
+.ql-more-pj article{display:grid;grid-template-columns:176px minmax(0,4fr) minmax(0,7fr) auto;gap:6px 36px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
+#ql .ql-more-pj h3{font-size:26px}.ql-more-pj p:not(.ql-stack){color:var(--soft);max-width:66ch;font-size:16px;line-height:1.5}
+
+.ql-xp{border-top:1px solid var(--rule)}.ql-x{display:grid;grid-template-columns:52px minmax(0,4fr) minmax(0,6fr) minmax(130px,auto);gap:6px 24px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:start}
+.ql-x img,.ql-ini{width:52px;height:52px;border-radius:4px;object-fit:contain;background:#fff}.ql-ini{display:grid;place-items:center;background:var(--o);color:#0b0f11;font:800 21px "Saira Condensed",sans-serif}
+#ql .ql-x h3{font-size:26px}#ql .ql-x h3 a{text-decoration-color:transparent}#ql .ql-x h3 a:hover{text-decoration-color:currentColor}.ql-role{color:var(--soft);font-size:16px}.ql-x>p{color:var(--soft);max-width:58ch}.ql-x time,.ql-when{white-space:nowrap;text-align:right;font:700 19px/1.4 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ql-sk{margin:0;border-top:1px solid var(--rule)}.ql-sk>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:4px 36px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.ql-sk dt{color:var(--soft)}.ql-sk dd{margin:0;font:700 clamp(23px,2.4vw,33px)/1.25 "Saira Condensed",sans-serif;text-wrap:pretty}
+.ql-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,88px)}
+#ql .ql-two h2{font-size:clamp(44px,4.6vw,64px);margin-bottom:20px}.ql-two p{color:var(--soft);max-width:48ch;margin-bottom:20px!important}
+#ql .ql-art{display:block;font:700 28px/1.15 "Saira Condensed",sans-serif;margin-bottom:10px;max-width:24ch}
+#ql .ql-mail{display:inline-block;font:800 clamp(30px,6vw,84px)/1 "Saira Condensed",sans-serif;letter-spacing:-.01em;text-decoration-thickness:.05em;text-decoration-color:var(--red);overflow-wrap:anywhere}
+.ql-ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);margin-top:44px;border-top:1px solid var(--rule)}
+#ql .ql-ct a{display:grid;grid-template-columns:110px 1fr;gap:0 16px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;align-items:baseline}#ql .ql-ct a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.ql-ct span{color:var(--soft)}.ql-ct b{font:700 23px/1.2 "Saira Condensed",sans-serif}.ql-ct small{grid-column:2;font-size:15px;color:#9fa8ab}
+.ql-end{position:relative;isolation:isolate;margin-top:0;min-height:min(74vh,640px);display:grid;align-items:end}
+.ql-end .ql-shot:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,17,19,.95) 0,rgba(14,17,19,.55) 32%,rgba(14,17,19,0) 60%),linear-gradient(180deg,rgba(14,17,19,0),rgba(14,17,19,0))}
+.ql-end .ql-in{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;padding-bottom:44px}#ql .ql-end h2{margin:0;font-size:clamp(44px,5.4vw,76px)}
+.ql-end p{color:var(--soft);margin-top:10px!important;max-width:46ch}
+@media(max-width:1080px){.ql-load span{display:none}}
+@media(max-width:900px){
+ .ql-bar{flex-wrap:wrap;gap:0 14px;padding-top:9px;padding-bottom:0}.ql-nav{order:5;width:100%;overflow-x:auto;gap:22px;scrollbar-width:none}.ql-nav::-webkit-scrollbar{display:none}#ql .ql-nav a{padding:9px 0 11px}
+ .ql-sec{scroll-margin-top:50px}
+ .ql-hero{display:block;min-height:0}.ql-hero .ql-shot{position:relative;height:min(52svh,460px)}.ql-hero .ql-shot img{object-position:50% 72%}
+ .ql-hero .ql-shot:after{background:linear-gradient(180deg,rgba(14,17,19,0) 60%,rgba(14,17,19,.75) 88%,#0e1113 100%)}
+ .ql-hero .ql-in{padding-top:0;padding-bottom:0;margin-top:-52px;position:relative}.ql-hero .ql-in>div{width:auto;margin:0}.ql-hero h1{font-size:clamp(84px,25vw,150px)!important}
+ .ql-do>div,.ql-sk>div{grid-template-columns:1fr}.ql-more-pj article{grid-template-columns:112px 1fr;align-items:start;gap:8px 16px}.ql-more-pj article>p,.ql-more-pj .ql-links{grid-column:2}
+ .ql-pj article,.ql-pj .w3{grid-column:1/-1}.ql-pj .w6{display:flex;align-items:stretch;gap:0}.w6 .ql-pt{padding-top:18px}#ql .ql-pj h3{font-size:36px}#ql .w6 h3{font-size:54px}
+ .ql-x{grid-template-columns:52px 1fr;gap:8px 16px}.ql-x>p,.ql-when{grid-column:2;text-align:left}.ql-when{order:3}.ql-x>p{order:4}
+ .ql-two,.ql-ct{grid-template-columns:1fr}.ql-end{min-height:520px}.ql-end .ql-shot{bottom:150px}.ql-end .ql-shot img{object-position:42% 50%}.ql-end .ql-shot:after{background:linear-gradient(0deg,#0e1113 0,rgba(14,17,19,0) 30%)}
+}
+@media(max-width:700px){.ql-hero .ql-btn{padding:9px 15px}.ql-hero .ql-cta{gap:8px}.ql-about{grid-template-columns:1fr}.ql-about img{max-width:220px}#ql{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){#ql{scroll-behavior:auto}.g-opt,.g-opt svg{transition:none}}
 /* the close button stays pinned at the top of a section panel while its content scrolls (Dec 14, Abhi) */
 #close{position:sticky!important;top:0;display:block;z-index:3;margin:calc(14px - clamp(24px,4svh,44px)) -14px -44px auto;background:rgba(15,18,20,.88);font-size:24px;line-height:1}
 #close:hover{background:#f3f5f6;color:var(--on-light)}
 /* phones: lighter page effects so scrolling stays smooth (Dec 14) */
-body.lite #ql{background:radial-gradient(ellipse at 15% 0,color-mix(in srgb,#0f1214 0%,#26190f) 0%,color-mix(in srgb,#0f1214 3%,#26190f) 6%,color-mix(in srgb,#0f1214 12%,#26190f) 12%,color-mix(in srgb,#0f1214 25%,#26190f) 18%,color-mix(in srgb,#0f1214 41%,#26190f) 24%,color-mix(in srgb,#0f1214 59%,#26190f) 31%,color-mix(in srgb,#0f1214 75%,#26190f) 37%,color-mix(in srgb,#0f1214 88%,#26190f) 43%,color-mix(in srgb,#0f1214 97%,#26190f) 49%,color-mix(in srgb,#0f1214 100%,#26190f) 55%) no-repeat,#0f1214;scroll-behavior:auto}
-body.lite .ql-bar{backdrop-filter:none;background:#0d1012}
 body.lite #panel{backdrop-filter:none;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 3px,#11161a}
-@media(max-width:900px){.ql-bar{flex-wrap:wrap;row-gap:6px}.ql-nav{display:flex;order:5;width:100%;overflow-x:auto;gap:20px;padding:2px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ql-nav::-webkit-scrollbar{display:none}.ql-nav a{flex:none;padding:4px 0;white-space:nowrap}.ql-sec{scroll-margin-top:104px}}
 #qlOpen:hover,#qlOpen:focus-visible{background:#f3f5f6;color:var(--on-light)}
 body.drive #qlOpen,body:not(.ql-off) #qlOpen,body:has(#panel.open) #qlOpen{display:none}
-@media(max-width:900px){.ql-xp{grid-template-columns:1fr}}
-@media(max-width:600px){.ql-bar{gap:10px;padding:10px 14px}.ql-brand{font-size:20px}.ql-load span{display:none}.ql-prog{width:60px}.ql-hero{grid-template-columns:1fr;gap:18px;padding:36px 0 28px}.ql-hero img{width:110px;height:110px}.ql-lead{font-size:17px}.ql-stats{gap:10px 20px}.ql-grid{grid-template-columns:1fr}#ql .ql-bar .ql-btn{min-height:38px;padding:6px 12px;font-size:14px}}
 
 /* ---- polish pass (Dec 21) ---- */
 /* focus ring: always visible for keyboard users */
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 canvas#c:focus-visible{outline-offset:-4px}
-.g-opt:focus-visible,.ql-ct a:focus-visible,.contact a:focus-visible{outline-offset:2px}
+.contact a:focus-visible{outline-offset:2px}
 /* button labels never wrap */
-#loading button,#dfin .res button,.cta,.pb span,.g-go,#qlOpen,.ql-btn,.keys button,#driveBtn,.tt .lk a{white-space:nowrap}
+#loading button,#dfin .res button,.cta,.pb span,#qlOpen,.ql-btn,.keys button,#driveBtn,.tt .lk a{white-space:nowrap}
 /* slashed zeros (and steady digit widths) wherever code / mono numbers show */
 #dhud .lap b,#dhud .lap .lr,#dfin .res .t,#dfin .res .fpb,#panel .mono,#panel .tt,#panel .setup,#panel .season,#panel .card dl,#panel .hud,#panel h3 small,
-.tag small,.xb-y,.xb-a,.pch .p,.pch .t,.pst span,.pb small,.chips span,.season .yr,.contact a span,code,kbd,pre{font-variant-numeric:slashed-zero tabular-nums;font-feature-settings:"zero" 1,"tnum" 1}
+.xb-y,.xb-a,.pch .p,.pch .t,.pst span,.pb small,.chips span,.season .yr,.contact a span,code,kbd,pre{font-variant-numeric:slashed-zero tabular-nums;font-feature-settings:"zero" 1,"tnum" 1}
 /* small text (12.5px and under) uses the built-in system font, which is drawn for those sizes */
-#driveBtn .lt i,body:not(.drive) #driveBtn .lt i,.tag,#dhud .spd span,#dhud .lap .lt,#dhud .help,#dfin .res .k,#dfin .res .nb,#dBoost,#dBoost kbd,.ql-load,.stats span,.contact a b small,.ski span,.g-tag,#gate .ql-k{font-family:var(--ui)}
+.stats span,.contact a b small,.ski span{font-family:var(--ui)}
 @media(max-width:600px){.hint{font-family:var(--ui)}}
 /* quote marks hang outside the text edge */
 html{hanging-punctuation:first allow-end last}
@@ -402,44 +430,159 @@ blockquote p:first-child,.q{text-indent:-.42em}
 /* text highlights reach a little past the words they mark */
 mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:inherit;padding:.06em .22em;margin:0 -.22em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* nothing scrolls sideways */
-#ql,#gate,#panel{overflow-x:clip}
-.ql-load{font-size:11.5px;letter-spacing:.08em;min-width:0}.ql-load span{overflow:hidden;text-overflow:ellipsis}
-@media(max-width:1180px) and (min-width:901px){.ql-load span{display:none}}
+/* ---- In-scene sections: one plain panel over the scene, the same type as the classic page ---- */
+#stg{--p:rgba(14,17,19,.93);--soft:#c3c9cb;--rule:rgba(244,241,234,.16);--head:"Saira Condensed",sans-serif;position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .45s;font:16px/1.55 "Titillium Web",sans-serif;color:#f4f1ea}
+#stg.on{opacity:1}
+#stg>*{pointer-events:auto}
+#stg p{margin:0}#stg a{color:inherit}
+#stg .sx{position:absolute;top:max(2.5vh,14px);right:max(2vw,14px);width:46px;height:46px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:18px;cursor:pointer;z-index:3}
+#stg .sx:hover{background:#f4f1ea;color:#0e1113}
+#stg .b{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 17px;border:1px solid rgba(244,241,234,.42);border-radius:4px;background:transparent;color:#f4f1ea;font:700 17px/1.1 var(--head);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+#stg .b svg{width:17px;height:17px}#stg .b.r{background:var(--red);border-color:var(--red);color:#fff}
+#stg .b:hover:not(:disabled){background:#f4f1ea;border-color:#f4f1ea;color:#0e1113}#stg .b:disabled{opacity:.4;cursor:default}
+#stg :is(.xp-nav,.pj-nav) .b:not(.r){background:var(--p);border-color:transparent}
+body.stage #driveBtn,body.stage #qlOpen,body.stage .hint{opacity:0;pointer-events:none}
+@media(max-width:600px){body.stage :is(#snd,#tod,#rainBtn,.keys){opacity:0;pointer-events:none}}   /* phones: the sheet gets the whole bottom, the X goes back */
+@keyframes stIn{from{opacity:0;transform:translateY(10px)}}
+
+/* About: beside the driver */
+.s-drv .dv{position:absolute;left:clamp(16px,4vw,64px);top:max(4vh,20px);width:min(470px,calc(100vw - 32px));max-height:calc(100vh - max(4vh,20px) - 96px);display:flex;flex-direction:column;padding:22px 24px 20px;border-radius:4px;background:var(--p);animation:stIn .5s .1s backwards}
+.dv-top{display:flex;align-items:center;gap:18px;margin-bottom:16px}.dv-top img{width:104px;height:104px;object-fit:cover;border-radius:4px;flex:none}
+.dv-top b{display:block;font:800 58px/.9 var(--head)}.dv-top p{color:var(--soft);line-height:1.45;margin-top:8px!important}
+.dv-r{overflow:auto;scrollbar-width:thin}.dv-r p{font-size:15.5px;line-height:1.52;color:var(--soft)}.dv-r p+p{margin-top:11px!important}.dv-r p:first-child{color:#f4f1ea}
+.dv-cta{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px}
+
+/* Experience: career lap */
+.s-xp .xp-seg{position:absolute;left:clamp(16px,4vw,64px);top:max(2.5vh,14px);display:flex;border-radius:4px;overflow:hidden;background:var(--p)}
+.xp-seg button{border:0;background:none;color:var(--soft);cursor:pointer;padding:0 15px;min-height:42px;font:700 18px/1 var(--head);font-variant-numeric:tabular-nums}
+.xp-seg button:hover{color:#fff}.xp-seg .on{background:#f4f1ea;color:#0e1113!important}
+.s-xp .xp-card{position:absolute;left:clamp(16px,4vw,64px);bottom:calc(max(3vh,14px) + 122px);width:min(430px,calc(100vw - 32px));padding:20px 22px;border-radius:4px;background:var(--p);opacity:0;transform:translateX(-20px);transition:opacity .35s,transform .35s}
+.s-xp .xp-card.in{opacity:1;transform:none}
+.xp-h{display:flex;gap:16px;align-items:center}.xp-h img,.xp-l{width:56px;height:56px;border-radius:4px;object-fit:contain;background:#fff;flex:none}.xp-l{display:grid;place-items:center;background:var(--o);color:#111;font:800 23px var(--head)}
+.xp-h b{display:block;font:800 29px/1.02 var(--head)}.xp-h span:not(.xp-l){color:var(--soft)}
+.xp-y{margin:14px 0 4px;font:700 20px/1.3 var(--head)}#stg .xp-card p{margin-bottom:8px;color:var(--soft)}.xp-card a{text-underline-offset:.2em}
+.s-xp .xp-nav{position:absolute;left:clamp(16px,4vw,64px);bottom:calc(max(3vh,14px) + 66px);display:flex;gap:8px}
+
+/* Projects: pit garages */
+.s-pj .pj-ch{position:absolute;left:max(2vw,14px);max-width:calc(100% - max(4vw,28px) - 60px);top:max(2.5vh,14px);display:flex;overflow-x:auto;scrollbar-width:none;border-radius:4px;background:var(--p)}
+.pj-ch button{flex:none;min-height:42px;padding:0 14px;border:0;background:none;color:var(--soft);cursor:pointer;font:700 17px/1 var(--head)}.pj-ch button:hover{color:#fff}.pj-ch button.on{background:#f4f1ea;color:#0e1113}
+.s-pj .pj-card{position:absolute;right:max(2vw,14px);top:calc(max(2.5vh,14px) + 64px);width:min(400px,calc(100vw - 28px));padding:22px 24px;border-radius:4px;background:var(--p);opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s}
+.s-pj .pj-card.in{opacity:1;transform:none}
+.pj-card>b{display:block;font:800 44px/.95 var(--head);margin-bottom:12px;text-wrap:balance}#stg .pj-card p{color:var(--soft)}#stg .pj-card .st{margin:8px 0 18px;font-size:15px;color:#9fa8ab}
+.pj-card .pl{display:flex;flex-wrap:wrap;gap:10px}
+.s-pj .pj-nav{position:absolute;right:max(2vw,14px);bottom:calc(max(3vh,14px) + 66px);display:flex;gap:8px}
+.pj-nav .b span{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+
+/* Skills: the car from above, one group per corner */
+.s-sk .sk-l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sk-l polyline{fill:none;stroke:#f4f1ea;stroke-opacity:.55;stroke-width:1.5}.sk-l circle{fill:none;stroke:#f4f1ea;stroke-width:1.5}.sk-l circle.d{fill:#f4f1ea;stroke:none}
+.s-sk .sk-c{position:absolute;width:min(330px,27vw);padding:16px 16px 14px;border-radius:4px;background:var(--p);animation:stIn .5s calc(var(--j)*.1s + .1s) backwards}
+.sk-rear{left:max(2vw,14px);top:max(2.5vh,14px)}.sk-pu{left:max(2vw,14px);bottom:calc(max(3vh,14px) + 66px)}
+.sk-aero{right:calc(max(2vw,14px) + 58px);top:max(2.5vh,14px)}.sk-floor{right:max(2vw,14px);bottom:calc(max(3vh,14px) + 66px)}
+.sk-c h4{margin:0;font:800 25px/1.05 var(--head)}.sk-c small{display:block;margin:2px 0 12px;color:var(--soft);font-size:14.5px}
+.sk-t{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px 4px}
+.s-sk .ski{padding:0;gap:5px;border:0;background:none;box-shadow:none;animation:none}.s-sk .ski::before,.s-sk .ski::after{display:none}.s-sk .ski svg{width:26px;height:26px}.s-sk .ski span{font-size:12.5px;font-weight:500;color:var(--soft)}
+
+/* Contact: radio */
+.s-rd .rd{position:absolute;right:max(2vw,14px);top:calc(max(2.5vh,14px) + 58px);width:min(430px,calc(100vw - 28px));max-height:calc(100vh - 160px);overflow:auto;scrollbar-width:thin;padding:20px 22px;border-radius:4px;background:var(--p);animation:stIn .5s .2s backwards}
+.rd-tag{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.rd-tag b{font:800 38px/1 var(--head)}.rd-tag canvas{width:150px;height:28px}
+.rd-log p{color:var(--soft);font-size:15px;line-height:1.45}.rd-log p+p{margin-top:5px!important;color:#f4f1ea}.rd-log b{font-weight:700}
+.rd-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}.rd-f label{display:grid;gap:3px}.rd-f .w{grid-column:1/-1}.rd-f label span{font-size:14.5px;color:var(--soft)}
+.rd-f input,.rd-f textarea{width:100%;padding:9px 11px;border:1px solid rgba(244,241,234,.3);border-radius:4px;background:rgba(0,0,0,.35);color:#fff;font:16px "Titillium Web",sans-serif;resize:vertical}.rd-f ::placeholder{color:#8f989b}
+.rd-f input:focus,.rd-f textarea:focus{outline:2px solid #f4f1ea;outline-offset:0;border-color:transparent}
+.rd-f .b{justify-self:start}#stg .rd-s{grid-column:1/-1;font-size:14.5px}.rd-s:empty{display:none}
+.rd-ch{margin-top:16px;border-top:1px solid var(--rule)}.rd-ch a{display:grid;grid-template-columns:92px 1fr;padding:7px 0;border-bottom:1px solid var(--rule);text-decoration:none}.rd-ch a:last-child{border:0;padding-bottom:0}.rd-ch a:hover span{text-decoration:underline;text-underline-offset:.2em}
+.rd-ch b{font-weight:400;color:var(--soft)}.rd-ch span{font-weight:600}
+#stg .sk-l{pointer-events:none}.s-sk .sk-wrap{display:contents}
+
+/* Phones: every section becomes a bottom sheet over the scene */
+@media(max-width:600px){
+  #stg .sx{top:10px;right:10px;width:44px;height:44px}
+  .s-drv .dv,.s-xp .xp-card,.s-pj .pj-card,.s-rd .rd{left:8px;right:8px;width:auto;top:auto;bottom:62px;max-height:50vh;overflow:auto;padding:16px}
+  .s-drv .dv{bottom:8px;max-height:58vh}.dv-top{margin-bottom:12px;gap:14px}.dv-top img{width:76px;height:76px}.dv-top b{font-size:44px}.dv-r{overflow:visible}.dv-top p{font-size:15px;margin-top:4px!important}
+  .s-xp .xp-seg{left:8px;top:10px}.xp-seg button{padding:0 8px;font-size:16px;min-height:44px}
+  .s-xp .xp-nav,.s-pj .pj-nav{left:8px;right:8px;bottom:8px;justify-content:space-between}
+  .s-pj .pj-ch{left:8px;top:10px;max-width:calc(100% - 70px)}.pj-ch button{min-height:44px}.pj-nav .b span{max-width:112px}.pj-card>b{font-size:36px}
+  .s-sk .sk-wrap{display:block;position:absolute;left:8px;right:8px;bottom:8px;max-height:54vh;overflow:auto;border-radius:4px;background:var(--p)}
+  .s-sk .sk-c{position:static;width:auto;background:none;animation:none;border-radius:0}.sk-c+.sk-c{border-top:1px solid var(--rule)}
+  .s-rd .rd{max-height:58vh;bottom:8px}.rd-f{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#stg *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="gate">
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gH"><div class="g-in">
-<img class="g-ph" src="photo.jpg" alt="" width="96" height="96">
-<p class="ql-k">Software Engineer · Web3 · Nagpur, India</p><h1 class="g-h" id="gH">Abhist <span>#17</span></h1>
-<p class="g-q">How do you want to look around?</p>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gH">
+<div class="g-bg"><picture><source media="(max-width:820px),(max-aspect-ratio:1/1)" srcset="img/pit-tall.webp"><img src="img/pit-wide.webp" alt="" fetchpriority="high"></picture></div>
+<div class="g-in"><h1 id="gH">Abhist</h1>
+<p class="g-lead">I write smart contracts in Rust and Solidity, and build the products around them. Take the 3D pit lane, or read the whole thing on one page.</p>
 <div class="g-opts">
-<button class="g-opt g-classic" id="gClassic"><span class="g-art" aria-hidden="true"></span><span class="g-tag">Instant · Easy to read</span><b>Classic portfolio</b><span class="g-d">About me, what I do, projects, experience, skills, resume and contact, all on one clean page.</span><span class="g-go">Open portfolio &#9658;</span></button>
-<button class="g-opt g-pit" id="gPit"><span class="g-art" aria-hidden="true"></span><span class="g-tag" id="gPitTag">Interactive 3D · Best on a computer</span><b>Pit lane 3D</b><span class="g-d" id="gPitD">An F1 pit box in your browser. Click the driver or a tyre to open each section, then take the car out on track.</span><span class="g-go">Start engine &#9658;</span></button>
+<button class="g-opt g-pit" id="gPit"><b id="gPitTag">Enter the pit lane</b><span class="g-d" id="gPitD">Interactive 3D. Open a section from the car, then drive it.</span><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 15h23M17 6l9 9-9 9"/></svg></button>
+<button class="g-opt g-classic" id="gClassic"><b>Read the portfolio</b><span class="g-d">One plain page. Opens instantly.</span><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 15h23M17 6l9 9-9 9"/></svg></button>
 </div>
-<p class="g-foot"><a href="resume.pdf" target="_blank" rel="noopener">Resume PDF</a><a href="https://github.com/Abhist17" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:abhistcodes17@gmail.com">Email</a></p>
+<p class="g-foot"><a href="resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Abhist17" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:abhistcodes17@gmail.com">Email</a></p>
 </div></div>
-<div id="ql" role="region" aria-label="Classic portfolio"><header class="ql-bar"><a class="ql-brand" href="#ql-top">Abhist <span>#17</span></a>
+<div id="ql" role="region" aria-label="Classic portfolio"><header class="ql-bar"><a class="ql-brand" href="#ql-top">Abhist</a>
 <nav class="ql-nav" aria-label="Portfolio sections"><a href="#ql-about">About</a><a href="#ql-do">What I do</a><a href="#ql-projects">Projects</a><a href="#ql-exp">Experience</a><a href="#ql-skills">Skills</a><a href="#ql-resume">Resume</a><a href="#ql-contact">Contact</a></nav>
-<div class="ql-load"><span id="qlStat">3D pit lane loading</span><div class="ql-prog"><i id="qlBar"></i></div></div>
-<button id="qlGo" class="ql-btn ql-r">Pit lane 3D &#9658;</button></header>
-<main class="ql-main" id="ql-top">
-<section class="ql-hero"><img src="photo.jpg" alt="Abhist" width="150" height="150">
-<div><p class="ql-k">Software Engineer · Web3 · Nagpur, India · Open to Buidl</p><h1>Abhist <span>#17</span></h1>
+<div class="ql-load"><span id="qlStat">Pit lane loading</span><div class="ql-prog"><i id="qlBar"></i></div></div>
+<button id="qlGo" class="ql-btn ql-r">Pit lane 3D</button></header>
+<main id="ql-top">
+<section class="ql-hero"><div class="ql-shot"><picture><source media="(max-width:900px)" srcset="img/pit-tall.webp"><img src="img/pit-front.webp" alt="Abhist's race car parked in its pit box at sunset"></picture></div>
+<div class="ql-in"><div><h1>Abhist</h1>
 <p class="ql-lead">Web3 engineer shipping smart contracts and dApps on Solana and the EVM, in Rust and Solidity. Accelerated Builder at Turbin3, B.Tech CS at IIIT Nagpur.</p>
-<div class="ql-stats"><div><b>2+ YRS</b><span>Web3</span></div><div><b>11</b><span>Projects</span></div><div><b>3+</b><span>Communities</span></div></div>
-<div class="ql-cta"><a class="ql-btn ql-r" href="resume.pdf" target="_blank" rel="noopener">Resume</a><a class="ql-btn" href="mailto:abhistcodes17@gmail.com">Email</a><a class="ql-btn" href="https://github.com/Abhist17" target="_blank" rel="noopener">GitHub</a><a class="ql-btn" href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener">LinkedIn</a><a class="ql-btn" href="https://x.com/_abhist_" target="_blank" rel="noopener">X</a></div></div></section>
-<section class="ql-sec" id="ql-about"><h2>About</h2><div class="ql-about"><p>I'm a Web3 engineer based in Nagpur, India, with two-plus years of shipping smart contracts and dApps across the EVM and Solana. Started with competitive programming, fell into blockchain, haven't looked back. B.Tech in CS at IIIT Nagpur, class of 2028.</p><p>I write Solidity and Rust. Most of my time goes into protocol work: Anchor programs, DeFi primitives, and the infrastructure underneath them. I care about security, gas, and contracts that hold up under pressure, and I'll happily go full-stack to put a real product on top.</p><p>Right now: Accelerated Builder at Turbin3, where I built stealthX, a private, gasless machine-to-machine payment protocol on MagicBlock's ephemeral rollups and x402. Off-chain I run Web3 at Elevate IIITN and help onboard builders with Bhaisaaab DAO.</p></div></section>
-<section class="ql-sec" id="ql-do"><h2>What I do</h2><div class="ql-do">
-<div><h3>Solana programs</h3><p>Production Anchor programs in Rust: payments, vaults, escrows and on-chain risk engines, wired across multiple programs.</p><p class="ql-stack">Rust · Anchor · MagicBlock · LiteSVM</p></div>
-<div><h3>EVM smart contracts</h3><p>Solidity contracts built to be secure and gas efficient, from DeFi primitives to recovery infrastructure for real-world assets.</p><p class="ql-stack">Solidity · Foundry · Hardhat</p></div>
-<div><h3>Full-stack dApps</h3><p>Front ends and services that turn a protocol into a real product people can actually use.</p><p class="ql-stack">React · Next.js · Node.js · TypeScript</p></div>
-<div><h3>Community</h3><p>Running Web3 at Elevate IIITN with seminars and workshops, and onboarding new builders with Bhaisaaab DAO.</p><p class="ql-stack">Teaching · Mentoring</p></div>
+<p class="ql-at">Nagpur, India. Open to buidl.</p>
+<div class="ql-cta"><a class="ql-btn ql-r" href="resume.pdf" target="_blank" rel="noopener">Resume</a><a class="ql-btn" href="mailto:abhistcodes17@gmail.com">Email</a><a class="ql-btn" href="https://github.com/Abhist17" target="_blank" rel="noopener">GitHub</a><a class="ql-btn" href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener">LinkedIn</a></div></div></div></section>
+<div class="ql-in">
+<section class="ql-sec" id="ql-about"><h2>About</h2><div class="ql-about"><img src="photo.jpg" alt="Abhist" width="400" height="400" loading="lazy"><div><p>I'm a Web3 engineer based in Nagpur, India, with two-plus years of shipping smart contracts and dApps across the EVM and Solana. Started with competitive programming, fell into blockchain, haven't looked back. B.Tech in CS at IIIT Nagpur, class of 2028.</p><p>I write Solidity and Rust. Most of my time goes into protocol work: Anchor programs, DeFi primitives, and the infrastructure underneath them. I care about security, gas, and contracts that hold up under pressure, and I'll happily go full-stack to put a real product on top.</p><p>Right now: Accelerated Builder at Turbin3, where I built stealthX, a private, gasless machine-to-machine payment protocol on MagicBlock's ephemeral rollups and x402. Off-chain I run Web3 at Elevate IIITN and help onboard builders with Bhaisaaab DAO.</p></div></div></section>
+<section class="ql-sec ql-band ql-ivory" id="ql-do"><h2>What I do</h2><div class="ql-do">
+<div><h3>Solana programs</h3><p>Production Anchor programs in Rust: payments, vaults, escrows and on-chain risk engines, wired across multiple programs.</p><p class="ql-stack">Rust, Anchor, MagicBlock, LiteSVM</p></div>
+<div><h3>EVM smart contracts</h3><p>Solidity contracts built to be secure and gas efficient, from DeFi primitives to recovery infrastructure for real-world assets.</p><p class="ql-stack">Solidity, Foundry, Hardhat</p></div>
+<div><h3>Full-stack dApps</h3><p>Front ends and services that turn a protocol into a real product people can actually use.</p><p class="ql-stack">React, Next.js, Node.js, TypeScript</p></div>
+<div><h3>Community</h3><p>Running Web3 at Elevate IIITN with seminars and workshops, and onboarding new builders with Bhaisaaab DAO.</p><p class="ql-stack">Teaching, Mentoring</p></div>
 </div></section>
-<section class="ql-sec" id="ql-projects"><h2>Projects</h2><div class="ql-grid"><article class="ql-card ql-p1"><div class="ql-ch"><span class="ql-pos">P1</span><h3>stealthX</h3></div><p class="ql-stack">Rust · Anchor · MagicBlock</p><p>Private, gasless machine-to-machine payments for AI agents on Solana, settled through MagicBlock ephemeral rollups and x402.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Turbin3/accel-StealthX" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card ql-p2"><div class="ql-ch"><span class="ql-pos">P2</span><h3>Sentra</h3></div><p class="ql-stack">Rust · Solana · TypeScript</p><p>On-chain portfolio risk engine for Solana. Computes Value at Risk in real time and writes the risk data on-chain for continuous monitoring.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/sentra" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card ql-p3"><div class="ql-ch"><span class="ql-pos">P3</span><h3>Rebind</h3></div><p class="ql-stack">Solidity</p><p>Recovery infrastructure for compliance-restricted real-world assets: rebinds holdings to an existing verified identity after key loss.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/ReBind" target="_blank" rel="noopener">Code</a><a class="ql-btn ql-s ql-r" href="https://re-bind.vercel.app" target="_blank" rel="noopener">Visit site</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P4</span><h3>Verityne</h3></div><p class="ql-stack">Python · Next.js</p><p>Deepfake-aware KYC verification. Independent detectors fuse into one explainable verdict, with an auditable trail behind every decision.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/verityne" target="_blank" rel="noopener">Code</a><a class="ql-btn ql-s ql-r" href="https://verityne.onrender.com/" target="_blank" rel="noopener">Visit site</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P5</span><h3>DigiPramaan</h3></div><p class="ql-stack">TypeScript · Node.js</p><p>Document processing engine for Indian identity documents. It extracts structured data, optimises the images for storage, and reports field-level confidence.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/iitr" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P6</span><h3>Kairos</h3></div><p class="ql-stack">Python</p><p>Real-time options trade timing engine. Scores contracts on timing, volatility, liquidity and market conditions to surface efficient entries.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/kairos" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P7</span><h3>Web3 Attendance System</h3></div><p class="ql-stack">Solana · TypeScript</p><p>Decentralized attendance tracking on Solana: transparent, auditable, trustless record keeping.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/web3-attendance-system" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P8</span><h3>JD-CV Match AI</h3></div><p class="ql-stack">TypeScript · Python</p><p>Embedding + NER-based matching engine that aligns resumes with job descriptions using semantic similarity scoring.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/JD-CV-Matching" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P9</span><h3>Web3 Todo</h3></div><p class="ql-stack">Solidity · JS · HTML</p><p>Fully on-chain task manager with immutable state. Built to explore decentralized state persistence and user-owned data.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/todo-web3" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">P10</span><h3>Sadak Sathi</h3></div><p class="ql-stack">HTML · CSS · JS · Python</p><p>Real-world problem solving via tech-driven systems focused on road safety, reporting, and actionable civic insights.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/sadak-sathi-" target="_blank" rel="noopener">Code</a></div></article><article class="ql-card"><div class="ql-ch"><span class="ql-pos">WIP</span><h3>Trade Journal</h3></div><p class="ql-stack">TypeScript · JS</p><p>Performance tracking system for traders that logs trades, analyzes patterns, and enforces disciplined decision-making. Still in the garage: work in progress.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/trade-journal" target="_blank" rel="noopener">Code</a></div></article></div></section><section class="ql-sec" id="ql-exp"><h2>Experience</h2><div class="ql-xp"><article class="ql-x" style="--o:#14f195"><img src="logos/turbin3.png" alt="" width="40" height="40" loading="lazy"><div><h3><a href="https://x.com/solanaturbine" target="_blank" rel="noopener">Turbin3</a></h3><p class="ql-role">Accelerated Builder · Apr to Jun 2026</p><p>Built stealthX, a private gasless M2M payment protocol on Solana. Production Anchor programs; MagicBlock and TukTuk wired into multi-program systems.</p></div></article><article class="ql-x" style="--o:#14f195"><img src="logos/turbin3.png" alt="" width="40" height="40" loading="lazy"><div><h3><a href="https://x.com/solanaturbine" target="_blank" rel="noopener">Turbin3</a></h3><p class="ql-role">Builder · Graduated · Jan to Mar 2026</p><p>Built Sentra, a real-time Solana portfolio risk engine. Token, vault and escrow programs across DeFi and NFT primitives.</p></div></article><article class="ql-x" style="--o:#f2c14e"><img src="logos/elevate.png" alt="" width="40" height="40" loading="lazy"><div><h3>Elevate IIITN</h3><p class="ql-role">Blockchain Lead · 2025 to now</p><p>Running Web3 at the university club: seminars, workshops, and mentoring members through Solidity, Rust and DeFi.</p></div></article><article class="ql-x" style="--o:#ff7a45"><span class="ql-ini">BD</span><div><h3><a href="https://x.com/Bhaisaaab_" target="_blank" rel="noopener">Bhaisaaab DAO</a></h3><p class="ql-role">Core Member · 2024 to now</p><p>Indian Web3 community: education, collaboration, onboarding builders.</p></div></article><article class="ql-x" style="--o:#4f8fd8"><img src="logos/iiitn.png" alt="" width="40" height="40" loading="lazy"><div><h3><a href="https://iiitn.ac.in/" target="_blank" rel="noopener">IIIT Nagpur</a></h3><p class="ql-role">B.Tech, Computer Science &amp; Engineering · 2024 to 2028</p><p>Competitive programming on the side.</p></div></article><article class="ql-x" style="--o:#cfd6da"><span class="ql-ini">DP</span><div><h3>Delhi Public School, Jankipuram, Lucknow</h3><p class="ql-role">Class XII (CBSE) 76.6% · Class X (CBSE) 91.2% · 2013 to 2023</p></div></article></div></section><section class="ql-sec" id="ql-skills"><h2>Skills</h2><div class="ql-sk"><div><h3>Languages</h3><div class="ql-chips"><span>Rust</span><span>Solidity</span><span>C++</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span></div></div><div><h3>Blockchain</h3><div class="ql-chips"><span>Solana</span><span>Anchor</span><span>Ethereum</span><span>Foundry</span><span>Hardhat</span><span>MagicBlock</span><span>LiteSVM</span><span>Ethers.js</span><span>Web3.js</span></div></div><div><h3>Web</h3><div class="ql-chips"><span>React</span><span>Next.js</span><span>Node.js</span><span>Tailwind</span><span>HTML</span><span>CSS</span></div></div><div><h3>Cloud, DevOps &amp; ML</h3><div class="ql-chips"><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>Git</span><span>GitHub Actions</span><span>Linux</span><span>Redis</span><span>Vercel</span><span>Render</span><span>PyTorch</span></div></div></div></section><section class="ql-sec"><h2>Writing</h2><a class="ql-art" href="https://medium.com/@abhistcodes17/what-crypto-trading-in-india-actually-looks-like-b447aeb11c54" target="_blank" rel="noopener"><b>What Crypto Trading in India actually looks like</b><span>A grounded look at the rules, risks, and real numbers behind India's most misunderstood asset class. Medium, 10 min read.</span></a><p><a class="ql-more" href="https://medium.com/@abhistcodes17" target="_blank" rel="noopener">All posts on Medium</a></p></section>
-<section class="ql-sec" id="ql-resume"><h2>Resume</h2><div class="ql-cv"><div><b>Abhist · Resume</b><span>One page PDF with my experience, projects, skills and education.</span></div><div class="ql-cta"><a class="ql-btn ql-r" href="resume.pdf" target="_blank" rel="noopener">View resume</a><a class="ql-btn" href="resume.pdf" download>Download PDF</a></div></div></section>
-<section class="ql-sec" id="ql-contact"><h2>Contact</h2><div class="ql-ct"><a href="mailto:abhistcodes17@gmail.com"><span class="ql-k">Email</span><b>abhistcodes17@gmail.com</b><small>Best for work. I read everything.</small></a><a href="https://t.me/abhistcodes" target="_blank" rel="noopener"><span class="ql-k">Telegram</span><b>@abhistcodes</b><small>Fastest reply. DMs open.</small></a><a href="tel:+919569925963"><span class="ql-k">Phone</span><b>+91 95699 25963</b></a><a href="https://x.com/_abhist_" target="_blank" rel="noopener"><span class="ql-k">X</span><b>@_abhist_</b><small>Shipping logs, Web3 takes, threads.</small></a><a href="https://github.com/Abhist17" target="_blank" rel="noopener"><span class="ql-k">GitHub</span><b>Abhist17</b><small>Contracts, tools, everything public.</small></a><a href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener"><span class="ql-k">LinkedIn</span><b>abhist-k</b><small>Resume stuff and formal intros.</small></a><a href="https://instagram.com/oyeabhist" target="_blank" rel="noopener"><span class="ql-k">Instagram</span><b>@oyeabhist</b><small>The off-chain life.</small></a></div></section><footer class="ql-foot"><span>Abhist · abhistcodes.live</span><button id="qlGo2" class="ql-btn ql-r">Pit lane 3D &#9658;</button></footer></main></div>
+<section class="ql-sec" id="ql-projects"><h2>Projects</h2>
+<div class="ql-pj">
+<article class="w6"><img src="art/stealthx.svg" alt="Two robots paying each other through a dark tunnel" width="800" height="500"><div class="ql-pt"><h3>stealthX</h3><p>Private, gasless machine-to-machine payments for AI agents on Solana, settled through MagicBlock ephemeral rollups and x402.</p><p class="ql-stack">Rust, Anchor, MagicBlock</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Turbin3/accel-StealthX" target="_blank" rel="noopener">Code</a></div></div></article>
+<article class="w3"><img src="art/sentra.svg" alt="A bell curve of losses with the Value at Risk line marked" width="800" height="500" loading="lazy"><div class="ql-pt"><h3>Sentra</h3><p>On-chain portfolio risk engine for Solana. Computes Value at Risk in real time and writes the risk data on-chain for continuous monitoring.</p><p class="ql-stack">Rust, Solana, TypeScript</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/sentra" target="_blank" rel="noopener">Code</a></div></div></article>
+<article class="w3"><img src="art/rebind.svg" alt="A broken key on one side, holdings tied to a new key on the other" width="800" height="500" loading="lazy"><div class="ql-pt"><h3>Rebind</h3><p>Recovery infrastructure for compliance-restricted real-world assets: rebinds holdings to an existing verified identity after key loss.</p><p class="ql-stack">Solidity</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/ReBind" target="_blank" rel="noopener">Code</a><a class="ql-btn ql-s" href="https://re-bind.vercel.app" target="_blank" rel="noopener">Visit site</a></div></div></article>
+<article><img src="art/verityne.svg" alt="A face split between a real half and a glitched half" width="800" height="500" loading="lazy"><div class="ql-pt"><h3>Verityne</h3><p>Deepfake-aware KYC verification. Independent detectors fuse into one explainable verdict, with an auditable trail behind every decision.</p><p class="ql-stack">Python, Next.js</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/verityne" target="_blank" rel="noopener">Code</a><a class="ql-btn ql-s" href="https://verityne.onrender.com/" target="_blank" rel="noopener">Visit site</a></div></div></article>
+<article><img src="art/digipramaan.svg" alt="An identity card with its fields pulled out into rows" width="800" height="500" loading="lazy"><div class="ql-pt"><h3>DigiPramaan</h3><p>Document processing engine for Indian identity documents. It extracts structured data, optimises the images for storage, and reports field-level confidence.</p><p class="ql-stack">TypeScript, Node.js</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/iitr" target="_blank" rel="noopener">Code</a></div></div></article>
+<article><img src="art/kairos.svg" alt="Price candles with a stopwatch over the right moment" width="800" height="500" loading="lazy"><div class="ql-pt"><h3>Kairos</h3><p>Real-time options trade timing engine. Scores contracts on timing, volatility, liquidity and market conditions to surface efficient entries.</p><p class="ql-stack">Python</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/kairos" target="_blank" rel="noopener">Code</a></div></div></article>
+</div>
+<div class="ql-more-pj">
+<article><img src="art/attendance.svg" alt="" width="800" height="500" loading="lazy"><div><h3>Web3 Attendance System</h3><p class="ql-stack">Solana, TypeScript</p></div><p>Decentralized attendance tracking on Solana: transparent, auditable, trustless record keeping.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/web3-attendance-system" target="_blank" rel="noopener">Code</a></div></article>
+<article><img src="art/jdcv.svg" alt="" width="800" height="500" loading="lazy"><div><h3>JD-CV Match AI</h3><p class="ql-stack">TypeScript, Python</p></div><p>Embedding + NER-based matching engine that aligns resumes with job descriptions using semantic similarity scoring.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/JD-CV-Matching" target="_blank" rel="noopener">Code</a></div></article>
+<article><img src="art/todo.svg" alt="" width="800" height="500" loading="lazy"><div><h3>Web3 Todo</h3><p class="ql-stack">Solidity, JS, HTML</p></div><p>Fully on-chain task manager with immutable state. Built to explore decentralized state persistence and user-owned data.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/todo-web3" target="_blank" rel="noopener">Code</a></div></article>
+<article><img src="art/sadak.svg" alt="" width="800" height="500" loading="lazy"><div><h3>Sadak Sathi</h3><p class="ql-stack">HTML, CSS, JS, Python</p></div><p>Real-world problem solving via tech-driven systems focused on road safety, reporting, and actionable civic insights.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/sadak-sathi-" target="_blank" rel="noopener">Code</a></div></article>
+<article><img src="art/journal.svg" alt="" width="800" height="500" loading="lazy"><div><h3>Trade Journal</h3><p class="ql-stack">TypeScript, JS</p></div><p>Performance tracking system for traders that logs trades, analyzes patterns, and enforces disciplined decision-making. Still in the garage: work in progress.</p><div class="ql-links"><a class="ql-btn ql-s" href="https://github.com/Abhist17/trade-journal" target="_blank" rel="noopener">Code</a></div></article>
+</div></section>
+<section class="ql-sec" id="ql-exp"><h2>Experience</h2><div class="ql-xp">
+<article class="ql-x" style="--o:#14f195"><img src="logos/turbin3.png" alt="" width="40" height="40" loading="lazy"><div><h3><a href="https://x.com/solanaturbine" target="_blank" rel="noopener">Turbin3</a></h3><p class="ql-role">Accelerated Builder</p></div><p>Built stealthX, a private gasless M2M payment protocol on Solana. Production Anchor programs; MagicBlock and TukTuk wired into multi-program systems.</p><span class="ql-when">Apr to Jun 2026</span></article>
+<article class="ql-x" style="--o:#14f195"><img src="logos/turbin3.png" alt="" width="40" height="40" loading="lazy"><div><h3><a href="https://x.com/solanaturbine" target="_blank" rel="noopener">Turbin3</a></h3><p class="ql-role">Builder, Graduated</p></div><p>Built Sentra, a real-time Solana portfolio risk engine. Token, vault and escrow programs across DeFi and NFT primitives.</p><span class="ql-when">Jan to Mar 2026</span></article>
+<article class="ql-x" style="--o:#f2c14e"><img src="logos/elevate.png" alt="" width="40" height="40" loading="lazy"><div><h3>Elevate IIITN</h3><p class="ql-role">Blockchain Lead</p></div><p>Running Web3 at the university club: seminars, workshops, and mentoring members through Solidity, Rust and DeFi.</p><span class="ql-when">2025 to now</span></article>
+<article class="ql-x" style="--o:#ff7a45"><span class="ql-ini">BD</span><div><h3><a href="https://x.com/Bhaisaaab_" target="_blank" rel="noopener">Bhaisaaab DAO</a></h3><p class="ql-role">Core Member</p></div><p>Indian Web3 community: education, collaboration, onboarding builders.</p><span class="ql-when">2024 to now</span></article>
+<article class="ql-x" style="--o:#4f8fd8"><img src="logos/iiitn.png" alt="" width="40" height="40" loading="lazy"><div><h3><a href="https://iiitn.ac.in/" target="_blank" rel="noopener">IIIT Nagpur</a></h3><p class="ql-role">B.Tech, Computer Science &amp; Engineering</p></div><p>Competitive programming on the side.</p><span class="ql-when">2024 to 2028</span></article>
+<article class="ql-x" style="--o:#cfd6da"><span class="ql-ini">DP</span><div><h3>Delhi Public School, Jankipuram, Lucknow</h3><p class="ql-role">Class XII (CBSE) 76.6%, Class X (CBSE) 91.2%</p></div><p></p><span class="ql-when">2013 to 2023</span></article>
+</div></section>
+<section class="ql-sec ql-band ql-red" id="ql-skills"><h2>Skills</h2><dl class="ql-sk">
+<div><dt>Languages</dt><dd>Rust, Solidity, C++, Python, TypeScript, JavaScript, SQL</dd></div>
+<div><dt>Blockchain</dt><dd>Solana, Anchor, Ethereum, Foundry, Hardhat, MagicBlock, LiteSVM, Ethers.js, Web3.js</dd></div>
+<div><dt>Web</dt><dd>React, Next.js, Node.js, Tailwind, HTML, CSS</dd></div>
+<div><dt>Cloud, DevOps &amp; ML</dt><dd>AWS, Docker, Kubernetes, Git, GitHub Actions, Linux, Redis, Vercel, Render, PyTorch</dd></div>
+</dl></section>
+<div class="ql-sec ql-two"><section><h2>Writing</h2><a class="ql-art" href="https://medium.com/@abhistcodes17/what-crypto-trading-in-india-actually-looks-like-b447aeb11c54" target="_blank" rel="noopener">What Crypto Trading in India actually looks like</a><p>A grounded look at the rules, risks, and real numbers behind India's most misunderstood asset class. Ten minutes on Medium.</p><a class="ql-btn" href="https://medium.com/@abhistcodes17" target="_blank" rel="noopener">All posts</a></section>
+<section id="ql-resume"><h2>Resume</h2><p>One page PDF with my experience, projects, skills and education.</p><div class="ql-cta"><a class="ql-btn ql-r" href="resume.pdf" target="_blank" rel="noopener">View resume</a><a class="ql-btn" href="resume.pdf" download>Download</a></div></section></div>
+<section class="ql-sec ql-band ql-yellow" id="ql-contact"><h2>Contact</h2><a class="ql-mail" href="mailto:abhistcodes17@gmail.com">abhistcodes17@gmail.com</a><div class="ql-ct">
+<a href="https://t.me/abhistcodes" target="_blank" rel="noopener"><span>Telegram</span><b>@abhistcodes</b><small>Fastest reply. DMs open.</small></a>
+<a href="tel:+919569925963"><span>Phone</span><b>+91 95699 25963</b></a>
+<a href="https://x.com/_abhist_" target="_blank" rel="noopener"><span>X</span><b>@_abhist_</b><small>Shipping logs, Web3 takes, threads.</small></a>
+<a href="https://github.com/Abhist17" target="_blank" rel="noopener"><span>GitHub</span><b>Abhist17</b><small>Contracts, tools, everything public.</small></a>
+<a href="https://www.linkedin.com/in/abhist-k-845079323/" target="_blank" rel="noopener"><span>LinkedIn</span><b>abhist-k</b><small>Resume stuff and formal intros.</small></a>
+<a href="https://instagram.com/oyeabhist" target="_blank" rel="noopener"><span>Instagram</span><b>@oyeabhist</b><small>The off-chain life.</small></a>
+</div></section>
+</div>
+<footer class="ql-end"><div class="ql-shot"><img src="img/pit-night.webp" alt="" loading="lazy"></div><div class="ql-in"><div><h2>Now see it in 3D</h2><p>The same portfolio, parked in a pit lane you can drive out of.</p></div><button id="qlGo2" class="ql-btn ql-r">Pit lane 3D</button></div></footer></main></div>
 <div id="loading">Warming up the tyres…</div>
-<button id="qlOpen" aria-label="Open the classic portfolio page">Classic view</button>
+<button id="qlOpen" aria-label="Open the classic portfolio page">Read as a page</button>
 <script>
 /* Start choice + classic page loader (Dec 14). Phones only download the 3D pit lane once it is picked; computers preload it behind the choice.
    The 3D render loop pauses while the choice or the classic page covers it, so scrolling stays smooth. */
@@ -452,11 +595,11 @@ window.COVERED=function(){return B.classList.contains('gate')||!B.classList.cont
 var ld=document.getElementById('loading'),bar=document.getElementById('qlBar'),ql=document.getElementById('ql'),gos=[document.getElementById('qlGo'),document.getElementById('qlGo2')],p=3,creep=null,ready=false,entered=false;
 if(q.has('fast')||q.has('noql')){B.classList.remove('gate');B.classList.add('ql-off');start3D();return;}
 if(q.has('classic'))B.classList.remove('gate');
-if(LITE){document.getElementById('gPitTag').textContent='Interactive 3D · Heavier on phones';document.getElementById('gPitD').textContent='An F1 pit box in your browser. Tap the driver or a tyre to open each section. Works best on a computer.';}
+if(LITE)document.getElementById('gPitD').textContent='Interactive 3D. Heavier on phones, best on a computer.';
 else start3D();
 function set(v){p=Math.max(p,Math.min(v,99));bar.style.width=p+'%';}
 function label(t){gos.forEach(function(b){b.textContent=t;});}
-function done(){if(ready)return;ready=true;clearInterval(creep);bar.style.width='100%';ql.classList.add('ready');if(!entered)label('Enter 3D site ►');}
+function done(){if(ready)return;ready=true;clearInterval(creep);bar.style.width='100%';ql.classList.add('ready');if(!entered)label('Enter the pit lane');}
 function read(){var t=ld.textContent||'',m;if(ld.querySelector('#enterBtn'))return done();
  if(/cannot|could not/i.test(t)){clearInterval(creep);ql.classList.add('ready');gos.forEach(function(b){b.hidden=true;});document.getElementById('gPit').hidden=true;return;}
  if((m=t.match(/car.*?([\d.]+) MB/)))set(5+Math.min(33,m[1]/2.9*33));
@@ -465,20 +608,20 @@ function read(){var t=ld.textContent||'',m;if(ld.querySelector('#enterBtn'))retu
 new MutationObserver(read).observe(ld,{childList:true,characterData:true,subtree:true});read();
 /* go to the 3D site: enter straight away if it is ready, otherwise show its loading screen (with "Click to enter" once done) */
 function go(){start3D();B.classList.remove('gate');var eb=document.getElementById('enterBtn');if(!entered&&eb){entered=true;eb.click();}
- B.classList.add('ql-off');if(entered)label('Back to 3D site ►');var c=document.getElementById('c');c&&c.focus({preventScroll:true});}
+ B.classList.add('ql-off');if(entered)label('Back to the pit lane');var c=document.getElementById('c');c&&c.focus({preventScroll:true});}
 gos.forEach(function(b){b.addEventListener('click',go);});
 document.getElementById('gPit').addEventListener('click',go);
 document.getElementById('gClassic').addEventListener('click',function(){B.classList.remove('gate','ql-off');ql.scrollTop=0;gos[0].focus({preventScroll:true});});
 document.getElementById('qlOpen').addEventListener('click',function(){B.classList.remove('ql-off');ql.scrollTop=0;gos[0].focus({preventScroll:true});});
 })();
 </script>
-<button id="driveBtn" aria-label="Drive the car"><span class="flag"></span><span class="lt"><b>DRIVE</b><i>TAKE IT ON TRACK</i></span><span class="go">&#9658;</span></button><div id="dfade"></div>
-<div id="dfin" aria-live="polite"><div class="chq"></div><div class="res" role="dialog" aria-label="Lap result"><h4>CHEQUERED FLAG</h4><div class="k">HOT LAP</div><div class="t" id="fTime">0:00.000</div><div class="fpb">PERSONAL BEST <span id="fPb">-:--.---</span></div><div class="nb">NEW PERSONAL BEST</div><div class="b"><button class="pri" id="fAgain">RACE AGAIN</button><button id="fPit">BACK TO PIT</button></div></div></div>
+<button id="driveBtn" aria-label="Drive the car"><span class="flag"></span><span class="lt"><b>Drive</b><i>Take it on track</i></span><span class="go">&#9658;</span></button><div id="dfade"></div>
+<div id="dfin" aria-live="polite"><div class="chq"></div><div class="res" role="dialog" aria-label="Lap result"><h4>Chequered flag</h4><div class="k">Your lap</div><div class="t" id="fTime">0:00.000</div><div class="fpb">Personal best <span id="fPb">-:--.---</span></div><div class="nb">New personal best</div><div class="b"><button class="pri" id="fAgain">Race again</button><button id="fPit">Back to pit</button></div></div></div>
 <div id="speedfx" aria-hidden="true"></div><div id="dhud"><canvas id="dMap" width="440" height="300" aria-hidden="true"></canvas><svg class="arrow" id="dArrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L35 31 L20 24 L5 31 Z" fill="#2bff88" stroke="#0b3" stroke-width="1"/></svg>
-<div class="wrong" id="dWrong">WRONG WAY</div><div id="dLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="dJump">JUMP START +5 S</div>
-<div class="lap"><div class="lt"><span id="dLapN">OUT LAP</span></div><b id="dLap">0:00.000</b><div class="lr"><span>BEST</span> <i id="dBest">-:--.---</i></div></div>
-<div class="spd"><em id="dBoost" title="Boost (E)"><kbd>E</kbd> BOOST</em><i id="dGear">N</i><b id="dSpd">0</b><span>KM/H</span></div>
-<div class="help">W / S throttle, brake &nbsp;·&nbsp; A / D steer &nbsp;·&nbsp; Space handbrake &nbsp;·&nbsp; E boost &nbsp;·&nbsp; R reset &nbsp;·&nbsp; Esc back to pit</div></div>
+<div class="wrong" id="dWrong">Wrong way</div><div id="dLights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="dJump">Jump start, +5 s</div>
+<div class="lap"><div class="lt"><span id="dLapN">Lap time</span></div><b id="dLap">0:00.000</b><div class="lr"><span>Best</span> <i id="dBest">-:--.---</i></div></div>
+<div class="spd"><em id="dBoost" title="Boost (E)"><kbd>E</kbd> Boost</em><i id="dGear">N</i><b id="dSpd">0</b><span>km/h</span></div>
+<div class="help">W / S throttle, brake &nbsp;&nbsp; A / D steer &nbsp;&nbsp; Space handbrake &nbsp;&nbsp; E boost &nbsp;&nbsp; R reset &nbsp;&nbsp; Esc back to pit</div></div>
 <div id="tod"><button id="todBtn" aria-label="Switch to night" title="Night mode">☾</button> <button id="rainBtn" aria-label="Turn rain on" title="Rain">☂</button></div>
 <div id="snd"><button id="sndBtn" aria-label="Sound settings" aria-expanded="false">♪</button><div class="menu" role="group" aria-label="Sounds">
 <label><input type="checkbox" data-k="master" checked>Sound on</label><label><input type="checkbox" data-k="engine" checked>Engine</label><label><input type="checkbox" data-k="amb" checked>Wind &amp; rain</label>
@@ -803,7 +946,7 @@ world.add(flat(LEN,0.15,M.white,XC,2.8,0.009));
 // ---------- Behind the box: pit wall, the track, open sky (garages removed, Dec 8) ----------
 const dm=new THREE.Matrix4(), PWZ=GZ-0.4;
 box(LEN,1.1,0.5,M.white,XC,0.55,PWZ); box(LEN,0.25,0.52,M.red,XC,0.95,PWZ);
-world.add(flat(LEN,16,new THREE.MeshStandardMaterial({color:'#a39c90',roughness:0.8}),XC,PWZ-8.2,-0.005));     // paved fan concourse in front of the stand
+world.add(flat(LEN,20,new THREE.MeshStandardMaterial({color:'#a39c90',roughness:0.8}),XC,PWZ-10.2,-0.005));     // paved fan concourse in front of the stand
 { const BZ=PWZ-16.5;
   // ---- Scenery modelled in Blender from Abhi's references (Dec 9): grandstand behind the box, pit building to the left,
   //      pit wall with catch fence along the track, team booths, start gantry over the track, marshal tower in the infield.
@@ -824,6 +967,19 @@ world.add(flat(LEN,16,new THREE.MeshStandardMaterial({color:'#a39c90',roughness:
         if(/membrane/.test(mt.name)){ mt.side=THREE.DoubleSide; mt.emissive=new THREE.Color('#8a7a68'); mt.emissiveIntensity=0.55; } } });   // fabric glows a little from below, like real translucent membrane
     for(const [x,z,r] of spots){ const c=m.clone(); c.position.set(x,0,z); c.rotation.y=r; world.add(c); } }));
   window.sceneryReady.then(()=>applyLight());
+  // boards along the foot of the stand: the tools Abhist builds with, where sponsors would be (one texture, one mesh)
+  { const names=['SOLANA','RUST','ANCHOR','ABHIST #17','SOLIDITY','ETHEREUM','FOUNDRY','MAGICBLOCK'], B=[['#101316','#f4f1ea'],['#d90d02','#ffffff'],['#f4f1ea','#101316'],['#ffd200','#101316']];
+    const c=document.createElement('canvas'); c.width=4096; c.height=128; const q=c.getContext('2d'), t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.anisotropy=16;
+    const draw=()=>{ names.forEach((n,i)=>{ const [bg,fg]=B[i%4]; q.fillStyle=bg; q.fillRect(i*512,0,512,128); q.fillStyle=fg; q.font='italic 800 92px "Saira Condensed",sans-serif'; q.textAlign='center'; q.textBaseline='middle'; q.fillText(n,i*512+256,70,470); }); t.needsUpdate=true; };
+    draw(); document.fonts.load('italic 800 92px "Saira Condensed"').then(draw).catch(()=>{});
+    const L=138, m=new THREE.Mesh(new THREE.PlaneGeometry(L,1.35),new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:'#ffffff',emissiveIntensity:0.1,roughness:0.7})); t.repeat.set(L/(8*5.4),1); m.position.set(GS_X0+L/2,1.95,BZ+0.16); m.receiveShadow=true; world.add(m); }
+  // the blank end wall of the pit building carries a graphic in the car's colours (it fills the opening shot)
+  { const c=document.createElement('canvas'); c.width=1500; c.height=1100; const q=c.getContext('2d'), t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(15,11),new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:'#ffffff',emissiveIntensity:0.12,roughness:0.8})); m.rotation.y=Math.PI/2; m.position.set(-61.9,5.5,-35); m.receiveShadow=true; world.add(m);
+    const draw=()=>{ q.fillStyle='#232f52'; q.fillRect(0,0,1500,1100); const slant=(x,w,col)=>{ q.fillStyle=col; q.beginPath(); q.moveTo(x,1100); q.lineTo(x+w,1100); q.lineTo(x+w+420,0); q.lineTo(x+420,0); q.fill(); };
+      slant(620,2000,'#c80700'); slant(596,26,'#ffc906'); for(let i=0;i<9;i++) slant(960+i*92,14+i*9,'#232f52');
+      q.fillStyle='#f4efe6'; q.font='italic 800 720px "Saira Condensed",sans-serif'; q.textBaseline='middle'; q.fillText('17',90,580); t.needsUpdate=true; };
+    draw(); document.fonts.load('italic 800 100px "Saira Condensed"').then(draw).catch(()=>{}); }
   // flags on short poles along the front of the stand
   const flagTex=FLAG_TEX;
   for(let x=GS_X0+8,i=0;x<X1;x+=16,i++){ cyl(0.06,0.06,4,M.steel,x,5.35,BZ-0.5);
@@ -1104,11 +1260,15 @@ const ORIGINAL_LIVERY=true;
 const LIVERY=/^(Govde|Kabin|Çamurluk|Spoiler$|Spoiler_Ana|Ayna$|Dikey_Kanat_001|Cylinder_001|Cylinder_008|Yatay_Kanat$|Izgaralar)/;
 const TYRE=/^Lastik(_001)?$/, GLASS=/Ayna_Camı/, METAL=/Jant|Bujon|Egzos|Toka|Kilit|Çubuk|Mili|Spoiler_DRS/;
 const upgraded=new Map();
+const SWEEP={value:99};   // where the glint is along the car, in metres (99 = off); it runs once after the car has parked
+const glint=sh=>{ sh.uniforms.sweep=SWEEP;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vGx;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 gw=modelMatrix*vec4(transformed,1.); vGx=gw.x-gw.y*.6;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float sweep; varying float vGx;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{ float gl=(vGx-sweep)*5.; totalEmissiveRadiance+=vec3(1.,.93,.82)*(.32*exp(-gl*gl)); }'); };
 function upgrade(m){
   if(upgraded.has(m)) return upgraded.get(m);
   const n=(m.name||'').normalize('NFC'), keep={normalMap:m.normalMap, normalScale:m.normalScale, envMap:carEnv};
   let out;
-  if(LIVERY.test(n)) out=new THREE.MeshPhysicalMaterial({...keep, map:ORIGINAL_LIVERY?m.map:null, color:ORIGINAL_LIVERY?m.color:paint.color, metalness:0.1, roughness:0.38, clearcoat:0.3, clearcoatRoughness:0.2, envMapIntensity:0.45});
+  if(LIVERY.test(n)) out=new THREE.MeshPhysicalMaterial({...keep, map:ORIGINAL_LIVERY?m.map:null, color:ORIGINAL_LIVERY?m.color:paint.color, metalness:0.1, roughness:0.38, clearcoat:0.3, clearcoatRoughness:0.2, envMapIntensity:0.65}), out.onBeforeCompile=glint;
   else if(TYRE.test(n)) out=new THREE.MeshPhysicalMaterial({...keep, map:ORIGINAL_LIVERY?m.map:null, color:ORIGINAL_LIVERY?'#ffffff':'#18191b', roughness:0.85, metalness:0, sheen:0.15, sheenRoughness:0.8, sheenColor:new THREE.Color('#2a2a2a'), envMapIntensity:0.2});
   if(out && TYRE.test(n)) out.onBeforeCompile=sh=>{   // contact AO: tyre darkens toward the road
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vWy;').replace('#include <project_vertex>','#include <project_vertex>\nvWy=(modelMatrix*vec4(transformed,1.)).y;');
@@ -1236,6 +1396,10 @@ const rays = new ShaderPass({uniforms:{tDiffuse:{value:null}, sunUv:{value:new T
             +ghost(sunUv+axis*1.45,.11,vec3(.45,.7,1.))*.6+ghost(sunUv+axis*1.75,.045,vec3(1.,.85,.6));
       float streak=exp(-abs(vUv.y-sunUv.y)*140.)*exp(-abs(vUv.x-sunUv.x)*2.2);
       col+=(f*.16+vec3(1.,.82,.6)*streak*.35)*vis;
+      // film grade: firmer contrast, cool shadows against warm highlights, and a soft vignette
+      col=max(col,0.); float l=dot(col,LUM); col=.18*pow(col/.18,vec3(1.1)); col=mix(vec3(dot(col,LUM)),col,1.1);
+      col*=mix(vec3(.9,.98,1.1),vec3(1.05,1.,.93),smoothstep(.02,.5,l));
+      col*=1.-.42*smoothstep(.42,1.02,length((vUv-.5)*vec2(1.,.92))*1.35);
       gl_FragColor=vec4(col,1.); }`});
 composer.addPass(rays);
 const bloom = new UnrealBloomPass(new THREE.Vector2(256,256), 0.04, 0.3, 5.0);
@@ -1300,6 +1464,18 @@ function placeCar(u){
   return head;
 }
 placeCar(0);
+// Sparks off the plank while the car is flat out, thrown back and bouncing on the road (opening only)
+const SPARKS=(()=>{ const N=260, pos=new Float32Array(N*6), col=new Float32Array(N*6), P=new Float32Array(N*3), V=new Float32Array(N*3), age=new Float32Array(N).fill(9), life=new Float32Array(N).fill(1);
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const m=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));
+  m.frustumCulled=false; m.raycast=()=>{}; m.visible=false; scene.add(m); let next=0;
+  return { emit(x,y,z,v){ const i=next; next=(next+1)%N; P.set([x,y,z],i*3); V.set([v*(0.35+Math.random()*0.5),0.6+Math.random()*3.4,(Math.random()-0.5)*5],i*3); age[i]=0; life[i]=0.25+Math.random()*0.55; m.visible=true; },
+    update(dt){ if(!m.visible) return; let live=false;
+      for(let i=0;i<N;i++){ const a=i*3, k=i*6; age[i]+=dt; const f=1-age[i]/life[i]; if(f<=0){ pos.fill(0,k,k+6); continue; } live=true;
+        V[a+1]-=9.8*dt; V[a]*=1-1.6*dt; for(let c=0;c<3;c++) P[a+c]+=V[a+c]*dt; if(P[a+1]<0.02){ P[a+1]=0.02; V[a+1]*=-0.4; }
+        for(let c=0;c<3;c++){ pos[k+c]=P[a+c]; pos[k+3+c]=P[a+c]-V[a+c]*0.022; }
+        col[k]=11*f; col[k+1]=5.2*f*f; col[k+2]=1.5*f*f*f; col[k+3]=3*f; col[k+4]=0.9*f*f; col[k+5]=0; }
+      g.attributes.position.needsUpdate=g.attributes.color.needsUpdate=true; m.visible=live; } }; })();
 // Intro: the car arrives at ~180 km/h, the camera turns to follow it, then it brakes hard over the last 25 m.
 // Braking is s = Dc + Db*(1-(1-tau)^3): full speed at the start of braking, deceleration easing to zero at the stop.
 function rollIn(){
@@ -1307,6 +1483,8 @@ function rollIn(){
   const look=new THREE.Vector3(), home=HOME.target, pos=HOME.pos, maxD=controls.maxDistance;
   const dh0=Math.hypot(home.x-pos.x,home.z-pos.z), yawHome=Math.atan2(home.z-pos.z,home.x-pos.x);
   controls.maxDistance=Infinity;   // else the orbit limit drags the camera after the far-away car
+  const opEl=document.getElementById('op'), opK=document.getElementById('opk'), lockP=new THREE.Vector3(), lockV=new THREE.Vector3(); let title=0;
+  if(!reduce) document.body.classList.add('opening');
   const TT=T+1.0; let pitch=0, pv=0, lastT=0; SND.intro(T);   // nose pitch is a damped spring chasing the braking load: eases in, rocks back after the stop
   return tween(TT,p=>{
     camera.position.copy(pos);       // camera stays put: it only turns
@@ -1314,13 +1492,20 @@ function rollIn(){
     if(t>=T) s=PLEN; else if(t<t1) s=v0*t; else { const tau=Math.min((t-t1)/tb,1); s=Dc+Db*(1-(1-tau)**3); a=6*Db*(1-tau)/(tb*tb); }
     placeCar(s/PLEN);
     const goal=-0.026*(a/aMax), dt=Math.min(t-lastT,0.05); lastT=t;
+    if(!reduce){
+      opK.style.opacity=1-THREE.MathUtils.smoothstep(t,0.05,0.9);
+      if(!title&&t>0.45){ title=1; opEl.className='on'; } else if(title===1&&t>T-0.35){ title=2; opEl.className='out'; setTimeout(()=>{ opEl.className=''; },600); }
+      if(t>0.5&&t<t1+0.25) for(let i=0;i<4;i++) if(Math.random()<dt*50) SPARKS.emit(car.position.x-1.9,0.05,CAR_Z+(Math.random()-0.5)*0.5,v0);
+      if(a>aMax*0.25&&t>t1+0.1) for(const w of WHEELS) if(w.id[0]==='f'&&Math.random()<dt*30){ w.pivot.getWorldPosition(lockP); lockP.y=0.1; lockP.x-=0.25; lockV.set(2+Math.random()*2,0.25+Math.random()*0.4,(Math.random()-0.5)*0.8); emitSmoke(lockP,lockV,0.9+Math.random()*0.8,0.4,0.35); }   // front tyres just locking
+    }
     for(let i=0;i<4;i++){ const h=dt/4; pv+=(55*(goal-pitch)-8.5*pv)*h; pitch+=pv*h; }
     car.rotation.z=pitch;
     // camera stays put and pans left/right only: same tilt throughout, yaw follows the car then settles on the home view
     const yawCar=Math.atan2(car.position.z-pos.z, car.position.x+1.5-pos.x), w=THREE.MathUtils.smoothstep(t,T-1.4,T+0.2);
     let dy=yawHome-yawCar; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); const yaw=yawCar+dy*w;
     controls.target.set(pos.x+Math.cos(yaw)*dh0, home.y, pos.z+Math.sin(yaw)*dh0);
-  },p=>p).then(()=>{ car.rotation.z=0; controls.target.copy(home); controls.maxDistance=maxD; busy=false; document.body.classList.remove('hide'); setTimeout(()=>DRIVE.prepare(),400); });
+  },p=>p).then(()=>{ car.rotation.z=0; controls.target.copy(home); controls.maxDistance=maxD; busy=false; opK.style.opacity=0; document.body.classList.remove('hide','opening'); setTimeout(()=>DRIVE.prepare(),400);
+    if(!reduce) tween(1.5,p=>{ SWEEP.value=p<1?3.4-7*p:99; },p=>p); });   // a glint runs down the paint once the car is parked
 }
 
 // ---- Tyre smoke: soft sprites that billow, rise and drift, lit by the low sun
@@ -1549,6 +1734,7 @@ async function openTire(w){
 }
 async function close(){
   if(!open||busy) return;
+  if(isStage(open)) return closeStage();   // in-scene sections put themselves away
   busy=true; panel.classList.remove('open'); hideTitle(); typeRun++; if(bcEl.classList.contains('show')) bcHide();
   const id=open; open=null; const w=WHEELS.find(x=>x.id===id);
   await Promise.all([
@@ -1594,6 +1780,7 @@ function orbitTo(pos,target,d=1.5){
 }
 // Go straight from one open section to another, without returning to the start view.
 async function switchTo(id){
+  if(isStage(open)||isStage(id)){ await close(); return activate(id); }   // in-scene sections: back to the box first, then on to the next one
   busy=true; panel.classList.remove('open');
   const from=WHEELS.find(x=>x.id===open), to=WHEELS.find(x=>x.id===id); open=id;
   const sh=to?tireShot(to):driverShot(), D=1.5, jobs=[orbitTo(sh.pos,sh.target,D), dimTo(1,D*0.8)];
@@ -1609,19 +1796,236 @@ function activate(id){
   if(busy||!WHEELS.length) return;
   if(id==='car'){ if(!open) burnout(2.0); return; }   // click the car body: burnout
   if(open){ if(open!==id) switchTo(id); return; }
+  if(isStage(id)) return openStage(id);
   id==='driver'?openDriver():openTire(WHEELS.find(w=>w.id===id));
 }
 document.getElementById('close').addEventListener('click',close);
+if(location.search.includes('dbg')) window.__PL={ready:()=>!busy&&WHEELS.length>0&&!open, activate, close, get STG(){return STG;}, camera, controls, car, byId, get open(){return open;}, get busy(){return busy;}};   // test hook only
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!DRIVE.on)close();});
-document.getElementById('keys').innerHTML='<p class="hint">Click the driver or any tire to open a section. Click the car for a burnout.</p>'+SECTIONS.map(s=>`<button data-id="${s.id}" style="--c:${s.colour}"><i style="background:${s.colour};color:${s.colour}"></i><span>${esc(s.name)}</span></button>`).join('');
+document.getElementById('keys').innerHTML=`<p class="hint">${window.LITE?'Tap':'Click'} the driver or any tire to open a section. ${window.LITE?'Tap':'Click'} the car for a burnout.</p>`+SECTIONS.map(s=>`<button data-id="${s.id}" style="--c:${s.colour}"><span>${esc(s.name)}</span></button>`).join('');
 document.getElementById('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)activate(b.dataset.id);});
+
+// ---------- In-scene sections (Dec 14 preview): each section plays out inside the pit lane instead of the side panel ----------
+//  About = camera pushes in on the driver, TV driver profile beside him. Experience = career lap past one marker board per role.
+//  Projects = garage doors in the pit building that roll up. Skills = overhead car setup screen. Contact = team radio from the T-cam.
+//  ?old=driver,fl,fr,rl,rr brings back the previous side panel for any of them, so each one can be kept or dropped.
+const OLD=new Set((new URLSearchParams(location.search).get('old')||'').split(',').filter(Boolean));
+const STG={}, stgEl=document.getElementById('stg');
+const isStage=id=>!!STG[id]&&!OLD.has(id);
+let STAGE_TICK=null;
+const toScr=p=>{ const q=p.clone().project(camera); return [(q.x+1)/2*innerWidth,(1-q.y)/2*innerHeight,q.z<1]; };
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const XORG={'Turbin3':'#14f195','Elevate IIITN':'#f2c14e','Bhaisaaab DAO':'#ff7a45','IIIT Nagpur':'#4f8fd8'}, XLOGO={'Turbin3':'logos/turbin3.png','Elevate IIITN':'logos/elevate.png','IIIT Nagpur':'logos/iiitn.png'};
+const hostOf=u=>u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+const GH_SVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+function fly(pos,target,d=1.6,lift=0){ const p0=camera.position.clone(), t0=controls.target.clone();
+  return tween(d,p=>{ camera.position.lerpVectors(p0,pos,p); camera.position.y+=Math.sin(p*Math.PI)*lift; controls.target.lerpVectors(t0,target,p); }); }
+const spotTo=(k,d=1)=>{ const s0=spot.intensity, b0=beamMat.uniforms.o.value; return tween(d,p=>{ spot.intensity=lerp(s0,35*k,p); beamMat.uniforms.o.value=lerp(b0,k,p); }); };
+function stgShow(cls,html){ stgEl.className='s '+cls; stgEl.innerHTML=`<button class="sx" aria-label="Close section">&#10005;</button>`+html;
+  stgEl.querySelector('.sx').addEventListener('click',close);
+  stgEl.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.go)));
+  void stgEl.offsetWidth; stgEl.classList.add('on'); }
+function stgHide(){ stgEl.classList.remove('on'); STAGE_TICK=null; }
+const homeBack=(d=1.3)=>Promise.all([orbitTo(HOME.pos,HOME.target,d), dimTo(0,d*0.8), shiftTo(0,d), spotTo(0,d*0.7)]).then(()=>{ beam.visible=false; });
+async function cutHome(fn){ const f=document.getElementById('dfade'); f.style.opacity=1; await wait(380); fn&&fn();   // a quick fade to black, then everything is back in the box
+  camera.position.copy(HOME.pos); controls.target.copy(HOME.target); setDim(0); shiftLevel=0; camera.filmOffset=0; camera.updateProjectionMatrix();
+  spot.intensity=0; beamMat.uniforms.o.value=0; beam.visible=false; await wait(60); f.style.opacity=0; }
+async function openStage(id){ busy=true; open=id; hover=null; document.body.classList.add('hide','stage'); SND.click();
+  controls.enabled=false; controls.minDistance=0.3; controls.maxDistance=Infinity;
+  try{ await STG[id].enter(); } catch(e){ console.error(e); } busy=false; }
+async function closeStage(){ busy=true; const id=open; stgHide(); typeRun++;
+  try{ await STG[id].leave(); } catch(e){ console.error(e); }
+  open=null; controls.enabled=true; controls.minDistance=3; controls.maxDistance=22; busy=false; document.body.classList.remove('hide','stage'); }
+addEventListener('keydown',e=>{ if(open&&isStage(open)&&!busy&&STG[open].key) STG[open].key(e); });
+
+// ---- About: the camera pushes in on the driver, the scene goes dark under a spotlight, and a TV driver profile builds up beside him
+STG.driver={
+  async enter(){ const sh=driverShot(); aimSpot(sh); driver.getWorldPosition(v); const h=v.clone(), n=narrow();
+    const pos=h.clone().add(n?new THREE.Vector3(3.4,1.1,3.2):new THREE.Vector3(2.75,0.5,2.35)), tgt=h.clone().add(new THREE.Vector3(0,n?-0.55:-0.08,0));
+    await Promise.all([orbitTo(pos,tgt,1.5), dimTo(1,1.1), shiftTo(n?0:-1.15,1.4), spotTo(1,1.1)]);
+    // visor glint: a quick highlight sweeps over the helmet, like the light catching it as he looks up
+    await tween(0.5,p=>{ const k=Math.sin(p*Math.PI); for(const m of driverMats) m.emissiveIntensity=0.22*k; helmetMat.emissiveIntensity=0.4*k; });
+    const c=byId.driver.card, d=byId.driver;
+    stgShow('s-drv',`<div class="dv"><div class="dv-top"><img src="${esc(c.photo)}" alt="Abhist" width="104" height="104"><div><b>Abhist</b><p>Software engineer, Web3<br>${esc(c.base)}. ${esc(c.status)}.</p></div></div>
+      <div class="dv-r">${d.radio.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+      <div class="dv-cta"><a class="b r" href="${esc(c.resume)}" target="_blank" rel="noopener">Resume</a><button class="b" data-go="fl">Projects</button><button class="b" data-go="rr">Contact</button></div></div>`);
+    const p0=camera.position.clone(), dir=h.clone().sub(p0).multiplyScalar(0.12); let t=0;   // a slow TV push-in while the profile is up
+    STAGE_TICK=dt=>{ t=Math.min(t+dt/9,1); camera.position.copy(p0).addScaledVector(dir,easeOut(t)); };
+  },
+  async leave(){ await homeBack(); }
+};
+
+// ---- Experience: a career lap. The car pulls out of the box and stops beside one marker board per role, oldest first.
+const XP=(()=>{ const G=new THREE.Group(); G.visible=false; world.add(G);
+  const list=[...byId.rl.season].reverse(), BX=i=>17+i*14, BZ=-6.2;
+  const drawBoard=(g,w,h,e,i,logo)=>{ const [,y,team,role]=e;
+    g.fillStyle='#f4f1ea'; g.fillRect(0,0,w,h); g.fillStyle='#101316'; g.textBaseline='middle'; g.textAlign='left';   // a plain painted sign, dark on ivory
+    let x=56; if(logo){ g.save(); g.beginPath(); g.roundRect(56,64,180,180,8); g.clip(); g.drawImage(logo,56,64,180,180); g.restore(); x=272; }
+    g.font='700 64px "Saira Condensed",sans-serif'; g.fillText(y,x,98);
+    let fs=132; const F=()=>{ g.font=`800 ${fs}px "Saira Condensed",sans-serif`; }; F(); while(g.measureText(team).width>w-x-48&&fs>52){ fs-=4; F(); } g.fillText(team,x,192);
+    g.fillStyle='#3a4248'; g.font='600 56px "Titillium Web",sans-serif'; let line='', yy=344, lines=0;
+    for(const wd of role.replaceAll(' · ',', ').split(' ')){ const t=line?line+' '+wd:wd; if(g.measureText(t).width>w-104&&line){ g.fillText(line,56,yy); yy+=70; line=wd; if(++lines>=2) break; } else line=t; }
+    if(lines<2) g.fillText(line,56,yy);
+    g.fillStyle='#e10600'; g.fillRect(0,h-26,w,26); };
+  const boards=list.map((e,i)=>{ const c=document.createElement('canvas'); c.width=1024; c.height=560; const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+    let logo=null; const redraw=()=>{ drawBoard(c.getContext('2d'),1024,560,e,i,logo); tex.needsUpdate=true; }; redraw();
+    const src=XLOGO[e[2]]; if(src){ const im=new Image(); im.onload=()=>{ logo=im; redraw(); }; im.src=src; }
+    document.fonts&&document.fonts.ready.then(redraw);
+    const b=new THREE.Group(); b.position.set(BX(i),0,BZ); G.add(b);
+    const face=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.41),new THREE.MeshBasicMaterial({map:tex,color:new THREE.Color(0.95,0.95,0.95)})); face.position.set(0,2.45,0.06); b.add(face);
+    box(4.58,2.6,0.1,M.dark,0,2.45,0,b); box(0.14,1.3,0.14,M.steel,-1.7,0.65,0,b); box(0.14,1.3,0.14,M.steel,1.7,0.65,0,b); box(0.8,0.06,0.5,M.dark,-1.7,0.03,0,b); box(0.8,0.06,0.5,M.dark,1.7,0.03,0,b);
+    return b; });
+  G.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
+  return {G, list, BX};
+})();
+function carX(x){ const dx=x-car.position.x; car.position.x=x; for(const w of WHEELS) w.spin.rotation.z-=dx/w.r;
+  sun.target.position.x=x-4; applyLight(); }   // the sun's shadow box follows the car down the lane
+STG.rl={ i:-1, moving:false,
+  pose(x){ const n=narrow(); return [new THREE.Vector3(x+(n?1.2:-0.6),n?3.6:2.0,CAR_Z+(n?13:9.2)), new THREE.Vector3(x+(n?0.2:-2.6),n?1.7:1.45,-4.4)]; },
+  async enter(){ const L=XP.list; XP.G.visible=true; this.i=-1; carX(0);
+    stgShow('s-xp',`<div class="xp-seg">${L.map((e,k)=>`<button data-k="${k}" aria-label="${esc(e[2])}">${esc(e[1].match(/\d{4}/)?.[0]||'')}</button>`).join('')}</div>
+      <div class="xp-card" aria-live="polite"></div>
+      <div class="xp-nav"><button class="b" data-d="-1">Back</button><button class="b r" data-d="1">Next stop</button></div>`);
+    stgEl.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>this.go(this.i+ +b.dataset.d)));
+    stgEl.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>this.go(+b.dataset.k)));
+    const [p,t]=this.pose(0); await Promise.all([fly(p,t,1.4,0.6), dimTo(0.2,1), shiftTo(0,1)]);
+    STAGE_TICK=()=>{ const [p,t]=this.pose(car.position.x); camera.position.copy(p); controls.target.copy(t); };
+    await this.go(0); },
+  async go(k){ const L=XP.list; if(this.moving||k<0||k>=L.length||k===this.i) return; this.moving=true; const card=stgEl.querySelector('.xp-card'); card.classList.remove('in');
+    stgEl.querySelectorAll('.xp-seg button').forEach((b,j)=>{ b.classList.toggle('done',j<k); b.classList.toggle('on',j===k); });
+    const x0=car.position.x, x1=XP.BX(k), d=Math.abs(x1-x0); await tween(Math.max(1.3,Math.sqrt(d)*0.5),p=>carX(lerp(x0,x1,p)));
+    this.i=k; const [, y, team, role, res, link]=L[k];
+    card.innerHTML=`<div class="xp-h">${XLOGO[team]?`<img src="${XLOGO[team]}" alt="" width="54" height="54">`:`<span class="xp-l" style="--o:${XORG[team]||'#cfd6da'}">${esc(team.replace(/[^A-Za-z ]/g,'').split(' ').slice(0,2).map(w=>w[0]).join(''))}</span>`}
+      <div><b data-type>${esc(team)}</b><span>${esc(role.replaceAll(" · ",", "))}</span></div></div>
+      <div class="xp-y">${esc(y)}</div>${res?`<p>${esc(res)}</p>`:''}${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(hostOf(link))} &#8599;</a>`:''}`;
+    stgEl.querySelector('[data-d="-1"]').disabled=k===0; const nx=stgEl.querySelector('[data-d="1"]'); nx.disabled=k===L.length-1; nx.textContent=k===L.length-1?'End of the lap':'Next stop';
+    void card.offsetWidth; card.classList.add('in'); SND.click(); typeIn(card); this.moving=false; },
+  key(e){ if(e.key==='ArrowRight') this.go(this.i+1); if(e.key==='ArrowLeft') this.go(this.i-1); },
+  async leave(){ await cutHome(()=>{ carX(0); car.position.set(0,0,CAR_Z); XP.G.visible=false; }); }
+};
+
+// ---- Projects: the pit building's garages. Each project has a roller door with its name; the door rolls up and the garage screen shows it.
+const ART={stealthX:'stealthx',Sentra:'sentra',Rebind:'rebind',Verityne:'verityne',DigiPramaan:'digipramaan',Kairos:'kairos','Web3 Attendance System':'attendance','JD-CV Match AI':'jdcv','Web3 Todo':'todo','Sadak Sathi':'sadak','Trade Journal':'journal'};   // public/art
+const GAR=(()=>{ const G=new THREE.Group(); world.add(G);
+  const L=byId.fl.results, FZ=PWZ-16.5-2.5;                          // the pit building's front line (see SCENERY)
+  const bayX=i=>i<10?-72-i*8:-164-(i-10)*8;                           // P1 is the garage nearest the box; the 11th is in the next building
+  const doors=L.map((r,i)=>{ const x=bayX(i), pos=r.pit?'PIT':'P'+(i+1);
+    const dc=document.createElement('canvas'); dc.width=512; dc.height=208; const dg=dc.getContext('2d');
+    const drawDoor=()=>{ const g=dg, w=512, h=208; const gr=g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#c9ced3'); gr.addColorStop(1,'#9aa1a8'); g.fillStyle=gr; g.fillRect(0,0,w,h);
+      for(let y=0;y<h;y+=8){ g.fillStyle='rgba(0,0,0,.16)'; g.fillRect(0,y+6,w,2); g.fillStyle='rgba(255,255,255,.22)'; g.fillRect(0,y,w,1); }
+      g.fillStyle=i<3&&!r.pit?['#d4af37','#c0c6cc','#cd7f32'][i]:r.pit?'#e10600':'#1b2228'; g.fillRect(28,56,112,96);
+      g.fillStyle=i<3&&!r.pit?'#111':'#fff'; g.font='800 64px "Saira Condensed",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(pos,84,106);
+      g.textAlign='left'; g.fillStyle='#1b2228'; let fs=60; g.font=`800 ${fs}px "Saira Condensed",sans-serif`; while(g.measureText(r.name.toUpperCase()).width>330&&fs>26){ fs-=3; g.font=`800 ${fs}px "Saira Condensed",sans-serif`; }
+      g.fillText(r.name.toUpperCase(),160,92); g.fillStyle='#3b454d'; g.font='600 24px "Titillium Web",sans-serif'; g.fillText(r.stack.toUpperCase(),162,134);
+      g.fillStyle='rgba(0,0,0,.25)'; g.fillRect(0,h-6,w,6); dTex.needsUpdate=true; };
+    const dTex=new THREE.CanvasTexture(dc); dTex.colorSpace=THREE.SRGBColorSpace; dTex.anisotropy=4; drawDoor(); document.fonts&&document.fonts.ready.then(drawDoor);
+    const door=new THREE.Mesh(new THREE.PlaneGeometry(7.0,2.84).translate(0,-1.42,0),new THREE.MeshStandardMaterial({map:dTex,roughness:0.45,metalness:0.35,envMapIntensity:0.6}));
+    door.position.set(x,2.84,FZ-0.42); door.castShadow=door.receiveShadow=true; G.add(door);
+    // the screen on the garage's back wall
+    const sc=document.createElement('canvas'); sc.width=1024; sc.height=512; const sTex=new THREE.CanvasTexture(sc); sTex.colorSpace=THREE.SRGBColorSpace;
+    const art=ART[r.name]&&new Image();
+    const drawScreen=()=>{ const g=sc.getContext('2d'), w=1024, h=512; g.fillStyle='#06090b'; g.fillRect(0,0,w,h);
+      if(art&&art.complete&&art.naturalWidth){ if(/sadak|stealthx/.test(art.src)){ g.drawImage(art,0,-64,w,640); sTex.needsUpdate=true; return; }   // pictures with a ground line fill the whole screen
+        g.drawImage(art,(w-h*1.6)/2,0,h*1.6,h); const px=g.getImageData((w-h*1.6)/2+4,4,1,1).data; g.fillStyle=`rgb(${px[0]},${px[1]},${px[2]})`; g.fillRect(0,0,(w-h*1.6)/2+1,h); g.fillRect(w-(w-h*1.6)/2-1,0,(w-h*1.6)/2+1,h); sTex.needsUpdate=true; return; }
+      const gr=g.createLinearGradient(0,0,w,h); gr.addColorStop(0,'rgba(225,6,0,.35)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,w,h);
+      g.fillStyle='rgba(255,255,255,.05)'; for(let y=0;y<h;y+=4) g.fillRect(0,y,w,1);
+      g.fillStyle='#fff'; g.textBaseline='alphabetic'; g.font='800 54px "Saira Condensed",sans-serif'; g.fillText(pos+(r.pit?'  WORK IN PROGRESS':''),56,96);
+      let fs=150; g.font=`800 ${fs}px "Saira Condensed",sans-serif`; while(g.measureText(r.name.toUpperCase()).width>w-110&&fs>60){ fs-=6; g.font=`800 ${fs}px "Saira Condensed",sans-serif`; }
+      g.fillText(r.name.toUpperCase(),50,250); g.fillStyle='#e10600'; g.fillRect(56,282,160,10);
+      g.fillStyle='#cfd6da'; g.font='600 38px "Titillium Web",sans-serif'; g.fillText(r.stack,56,350); g.fillStyle='#8f9aa1'; g.font='600 30px ui-monospace,Menlo,monospace'; g.fillText(hostOf(r.link),56,440); sTex.needsUpdate=true; };
+    if(art){ art.onload=drawScreen; art.src='art/'+ART[r.name]+'.svg'; }
+    drawScreen(); document.fonts&&document.fonts.ready.then(drawScreen);
+    const screen=new THREE.Mesh(new THREE.PlaneGeometry(5.4,2.7),new THREE.MeshBasicMaterial({map:sTex,toneMapped:false,color:new THREE.Color(0.95,0.95,0.95)})); screen.position.set(x,1.55,FZ-3.6); G.add(screen);
+    return {x, door, i, r, pos, set(k){ door.scale.y=Math.max(0.03,1-k); dTex.repeat.y=door.scale.y; dTex.offset.y=0; } }; });
+  // every garage gets two ceiling light strips and a painted floor (instanced, so three draws for all of them)
+  const m4=new THREE.Matrix4(), many=(geo,mat,at)=>{ const im=new THREE.InstancedMesh(geo,mat,at.length); at.forEach((p,i)=>im.setMatrixAt(i,m4.makeTranslation(...p))); im.receiveShadow=true; G.add(im); };
+  many(new THREE.BoxGeometry(0.16,0.05,3.2),new THREE.MeshBasicMaterial({color:new THREE.Color(1.5,1.45,1.35)}),doors.flatMap(d=>[[d.x-2.95,2.75,FZ-2.6],[d.x+2.95,2.75,FZ-2.6]]));
+  many(new THREE.PlaneGeometry(6.9,3.1).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#e9e4da',emissive:'#e9e4da',emissiveIntensity:0.16,roughness:0.25}),doors.map(d=>[d.x,0.13,FZ-2.05]));
+  many(new THREE.PlaneGeometry(6.9,0.3).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#e10600',emissive:'#e10600',emissiveIntensity:0.25,roughness:0.35}),doors.map(d=>[d.x,0.135,FZ-0.6]));
+  return {G, doors, FZ};
+})();
+STG.fl={ i:-1, moving:false,
+  pose(k){ const d=GAR.doors[k], n=narrow(); return [new THREE.Vector3(d.x+(n?0:0.6),n?2.6:1.9,GAR.FZ+(n?17:9.6)), new THREE.Vector3(d.x,n?2.4:1.6,GAR.FZ-1.5)]; },
+  async enter(){ this.i=-1; const D=GAR.doors; spot.shadow.bias=-0.002; spot.shadow.normalBias=0.05;
+    stgShow('s-pj',`<div class="pj-ch">${D.map((d,k)=>`<button data-k="${k}">${esc(d.r.name)}</button>`).join('')}</div>
+      <div class="pj-card" aria-live="polite"></div>
+      <div class="pj-nav"><button class="b" data-d="1">&larr; <span></span></button><button class="b" data-d="-1"><span></span> &rarr;</button></div>`);
+    stgEl.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>this.go(this.i+ +b.dataset.d)));
+    stgEl.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>this.go(+b.dataset.k)));
+    await this.go(0,true); },
+  async go(k,first){ const D=GAR.doors; if(this.moving||k<0||k>=D.length||k===this.i) return; this.moving=true;
+    const card=stgEl.querySelector('.pj-card'); card.classList.remove('in'); const prev=D[this.i], d=D[k];
+    stgEl.querySelectorAll('.pj-ch button').forEach((b,j)=>b.classList.toggle('on',j===k)); stgEl.querySelector('.pj-ch .on')?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    const [p,t]=this.pose(k), n=narrow();
+    const jobs=[first?fly(p,t,2.4,9):fly(p,t,Math.min(2.2,0.9+Math.abs(d.x-prev.x)*0.04)), shiftTo(n?0:1,1.2), dimTo(0.12,1.2), spotTo(0,0.4)];
+    if(prev) jobs.push(tween(0.7,q=>prev.set(1-q)));
+    await Promise.all(jobs);
+    spot.position.set(d.x,3.2,GAR.FZ+6); spot.target.position.set(d.x,0.8,GAR.FZ-4.5); spot.angle=0.5; beam.visible=false;   // low and in front, so the light goes under the door header into the garage
+    SND.click(); await Promise.all([tween(1.1,q=>d.set(q),easeOut), spotTo(0.3,0.9)]);
+    this.i=k; const r=d.r, live=r.live;
+    card.innerHTML=`<b>${esc(r.name)}</b><p>${esc(r.desc)}</p><p class="st">${esc(r.stack.replaceAll(' · ',', '))}</p>
+      <div class="pl">${live?`<a class="b r" href="${esc(live)}" target="_blank" rel="noopener">Visit site</a>`:''}<a class="b" href="${esc(r.link)}" target="_blank" rel="noopener">${GH_SVG} Code</a></div>`;
+    const nb=stgEl.querySelector('[data-d="1"]'), pb=stgEl.querySelector('[data-d="-1"]');
+    nb.disabled=k===D.length-1; pb.disabled=k===0; nb.querySelector('span').textContent=D[k+1]?D[k+1].r.name:'Last garage'; pb.querySelector('span').textContent=D[k-1]?D[k-1].r.name:'First garage';
+    void card.offsetWidth; card.classList.add('in'); typeIn(card); this.moving=false; },
+  key(e){ if(e.key==='ArrowLeft') this.go(this.i+1); if(e.key==='ArrowRight') this.go(this.i-1); },
+  async leave(){ const d=GAR.doors[this.i]; spotTo(0,0.4); if(d) tween(0.8,q=>d.set(1-q)); await Promise.all([fly(HOME.pos,HOME.target,2.2,9), dimTo(0,1.6), shiftTo(0,1.4)]); this.i=-1; spot.shadow.bias=0; spot.shadow.normalBias=0; spot.angle=0.3; }
+};
+
+// ---- Skills: the car's setup screen. Overhead view, blueprint grid, and each skill group is tuned as a part of the car.
+STG.fr={
+  parts(){ const W=WHEELS, f=W.filter(w=>w.id[0]==='f'), r=W.filter(w=>w.id[0]==='r'), c=new THREE.Vector3(), wp=w=>w.pivot.getWorldPosition(new THREE.Vector3());
+    const fx=f.reduce((s,w)=>s+wp(w).x,0)/f.length, rx=r.reduce((s,w)=>s+wp(w).x,0)/r.length, z=car.position.z, side=Math.max(...W.map(w=>Math.abs(wp(w).z-z)));
+    driver.getWorldPosition(c);
+    return {aero:new THREE.Vector3(fx+0.85,0.15,z-side*0.6), pu:new THREE.Vector3((c.x+rx)/2-0.2,0.95,z), floor:new THREE.Vector3((fx+rx)/2,0.35,z+side*0.55), rear:new THREE.Vector3(rx-0.7,0.9,z-0.3)}; },
+  async enter(){ const n=narrow(), c=car.position.clone(), pos=c.clone().add(n?new THREE.Vector3(0,15.5,4.4):new THREE.Vector3(0,12.2,2.5)), tgt=c.clone().add(new THREE.Vector3(0,0.3,n?2.4:0.2));
+    spot.position.set(c.x,9,c.z+0.4); spot.target.position.copy(c); spot.angle=0.5; beam.visible=false;
+    await Promise.all([fly(pos,tgt,1.7,1.5), dimTo(1,1.2), shiftTo(0,1.2), spotTo(0.9,1.2)]);
+    const S=byId.fr.setup, P=[['rear','Rear wing','keeps it stable'],['pu','Power unit','drives everything'],['aero','Front wing','the first thing people see'],['floor','Floor and chassis','what it all sits on']];
+    const G={pu:S[0], floor:S[1], aero:S[2], rear:S[3]}; let ii=0;
+    stgShow('s-sk',`<svg class="sk-l"></svg>
+      <div class="sk-wrap">${P.map(([k,part,why],j)=>{ const [grp,items]=G[k]; return `<section class="sk-c sk-${k}" data-p="${k}" style="--j:${j}"><h4>${esc(grp)}</h4><small>${esc(part)}: ${esc(why)}</small>
+        <div class="sk-t">${items.map(s=>{ const [col,svg]=SKILL_ICONS[s]||['#eef1f2','']; return `<div class="ski" style="--c:${col};--i:${ii++}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg><span>${esc(s)}</span></div>`; }).join('')}</div></section>`; }).join('')}</div>`);
+    const A=this.parts(), svg=stgEl.querySelector('.sk-l'), cards=[...stgEl.querySelectorAll('.sk-c')];
+    STAGE_TICK=()=>{ if(narrow()){ svg.innerHTML=''; return; } let s='';
+      for(const el of cards){ const k=el.dataset.p, [x,y]=toScr(A[k]), b=el.getBoundingClientRect(); const ex=b.left+b.width/2<x?b.right:b.left, ey=b.top+b.height/2<y?b.bottom-14:b.top+14;
+        s+=`<polyline points="${ex},${ey} ${(ex+x)/2},${ey} ${x},${y}"/><circle cx="${x}" cy="${y}" r="6"/><circle class="d" cx="${x}" cy="${y}" r="2.5"/>`; }
+      svg.innerHTML=s; }; },
+  async leave(){ await homeBack(1.5); spot.angle=0.3; }
+};
+
+// ---- Contact: team radio. The camera drops into the T-cam above the helmet and a radio console opens; a message goes out as a radio call.
+STG.rr={
+  async enter(){ driver.getWorldPosition(v); const h=v.clone(), n=narrow();
+    const pos=h.clone().add(n?new THREE.Vector3(-2.6,1.1,0):new THREE.Vector3(-2.0,0.82,0)), tgt=h.clone().add(new THREE.Vector3(6,n?-0.7:-0.35,n?0:0.9));
+    await Promise.all([orbitTo(h.clone().add(new THREE.Vector3(-2.6,1.6,1.6)),h,0.9), dimTo(0.15,1), shiftTo(0,1), spotTo(0,0.6)]);
+    await fly(pos,tgt,0.9);
+    const C=byId.rr.contact, mail=C.find(c=>c[0]==='Email');
+    stgShow('s-rd',`<div class="rd"><div class="rd-tag"><b>Talk to me</b><canvas width="220" height="40"></canvas></div>
+      <div class="rd-log"><p><b>Pit wall:</b> <span data-type>Radio check, Abhist. You have a visitor.</span></p><p><b>Abhist:</b> <span data-type>Loud and clear. Send it over, I read every message.</span></p></div>
+      <form class="rd-f" novalidate><label><span>Your name</span><input name="n" autocomplete="name" maxlength="80" placeholder="Name or team"></label>
+        <label><span>Reply to</span><input name="r" autocomplete="email" maxlength="120" placeholder="Email or handle"></label>
+        <label class="w"><span>Message</span><textarea name="m" rows="3" maxlength="1500" placeholder="Box box. Let's talk about..."></textarea></label>
+        <button class="b r" type="submit">Send message</button><p class="rd-s" role="status"></p></form>
+      <div class="rd-ch">${C.map(([nm,val,href])=>`<a href="${esc(href)}" ${href.startsWith('http')?'target="_blank" rel="noopener"':''} title="${esc(val)}"><b>${esc(nm)}</b><span>${esc(val)}</span></a>`).join('')}</div></div>`);
+    typeIn(stgEl.querySelector('.rd-log'));
+    const f=stgEl.querySelector('form'), st=f.querySelector('.rd-s'), cv=stgEl.querySelector('.rd-tag canvas'), g=cv.getContext('2d'); let talk=0.4, t=0;
+    f.addEventListener('submit',e=>{ e.preventDefault(); const n=f.n.value.trim(), r=f.r.value.trim(), m=f.m.value.trim();
+      if(!m){ st.textContent='Add a message first.'; f.m.focus(); return; }
+      const body=`${m}\n\n${n?'From: '+n+'\n':''}${r?'Reply to: '+r+'\n':''}Sent from the team radio on abhistcodes.live`;
+      talk=1.4; SND.click(); st.textContent='Your mail app opens with the message ready to send.';
+      setTimeout(()=>{ location.href=`${mail[2]}?subject=${encodeURIComponent('Radio call'+(n?' from '+n:''))}&body=${encodeURIComponent(body)}`; },500); });
+    STAGE_TICK=dt=>{ t+=dt; talk=Math.max(0.4,talk-dt*0.35); const W=220, H=40, N=34; g.clearRect(0,0,W,H);
+      for(let i=0;i<N;i++){ const a=(0.25+0.75*Math.abs(Math.sin(t*7+i*0.9)*Math.sin(t*3.1+i*0.37)))*talk*0.7, bh=Math.max(2,Math.min(H,a*H)); g.fillStyle='#f4f1ea'; g.fillRect(i*(W/N),(H-bh)/2,W/N-2.5,bh); } }; },
+  async leave(){ driver.getWorldPosition(v); await fly(v.clone().add(new THREE.Vector3(-2.6,1.6,1.6)),v.clone(),0.7); await homeBack(1.1); }
+};
 
 // Labels pulled out from the car on leader lines
 const tagsEl=document.getElementById('tags'), linesEl=document.getElementById('lines'); let tagTargets=[], tagEls=[];
 function buildTags(){
   tagTargets=[{id:'driver',obj:driver},...WHEELS.map(w=>({id:w.id,obj:w.pivot}))];
-  const RD={driver:['P1','#17 · ON GRID'],fl:['SOFT','98°C'],fr:['MEDIUM','96°C'],rl:['HARD','94°C'],rr:['INTER','91°C']};   // F1-TV style telemetry readouts
-  tagsEl.innerHTML=tagTargets.map((t,k)=>{ const r=RD[t.id]||['','']; return `<div class="tag" data-id="${t.id}" role="button" tabindex="0" style="--c:${byId[t.id].colour};--k:${k}">${esc(byId[t.id].name)}<small><b>${r[0]}</b> · ${r[1]}</small></div>`; }).join('');
+  const RD={driver:'Who is driving',fl:byId.fl.results.length+' builds',fr:'Tools I use',rl:'Teams and school',rr:'Say hello'};
+  tagsEl.innerHTML=tagTargets.map((t,k)=>{ return `<div class="tag" data-id="${t.id}" role="button" tabindex="0" style="--c:${byId[t.id].colour};--k:${k}">${esc(byId[t.id].name)}<small>${RD[t.id]||''}</small></div>`; }).join('');
   tagEls=[...tagsEl.children];
   tagEls.forEach(el=>{ el.addEventListener('click',e=>{ e.stopPropagation(); activate(el.dataset.id); }); el.addEventListener('keydown',e=>{ if(e.key==='Enter') activate(el.dataset.id); }); });   /* the callouts open their section too (Abhi) */
 }
@@ -1635,7 +2039,7 @@ function placeTags(){
   let svg='';
   for(const s of [-1,0,1]){ const g=groups[s].sort((a,b)=>a.y-b.y);   // highest point on screen first: it gets the highest, widest callout
     g.forEach((a,j)=>{ const rise=s===0?120:(150+46*(g.length-1-j)), out=s===0?0:(54+40*(g.length-1-j));
-      const ex=a.x+s*out*0.9, ey=Math.max(a.y-rise,70), col=byId[a.id].colour, el=tagEls[a.i], w=el.offsetWidth||150;
+      const ex=a.x+s*out*0.9, ey=Math.max(a.y-rise-(s<0&&j===0?118:0),70), col=byId[a.id].colour, el=tagEls[a.i], w=el.offsetWidth||150;
       let d=s; if(s>0&&ex+34+w>W-12) d=-1; else if(s<0&&ex-34-w<12) d=1;   // flip a tag that would run off the screen edge
       const tx=ex+d*34;
       el.style.transform=(s!==0)&&d<0?`translate(${tx}px,${ey}px) translate(-100%,-50%)`:s!==0?`translate(${tx}px,${ey}px) translate(0,-50%)`:`translate(${ex}px,${ey}px) translate(-50%,-100%)`;
@@ -1833,26 +2237,26 @@ const DRIVE=(()=>{ const MAP={}, SK_P=new THREE.Vector3(), SK_V=new THREE.Vector
       LAMPS.on=(n)=>LAMPS.forEach((pair,k)=>pair.forEach(l=>l.material=k<n?lit:off)); }
     ready=true; $('driveBtn').classList.add('ready'); }
   async function enter(){ if(!ready||on) return; if(open){ await close(); } if(busy) return;
-    on=true; busy=true; chasing=true; controls.enabled=false; hover=null; document.body.classList.add('drive'); SND.musicDrive&&SND.musicDrive(true); $('driveBtn').textContent='BACK TO PIT'; $('driveBtn').setAttribute('aria-label','Back to the pit box');
+    on=true; busy=true; chasing=true; controls.enabled=false; hover=null; document.body.classList.add('drive'); SND.musicDrive&&SND.musicDrive(true); $('driveBtn').textContent='Back to pit'; $('driveBtn').setAttribute('aria-label','Back to the pit box');
     const fd=$('dfade'); fd.style.opacity=1; await new Promise(r=>setTimeout(r,380));
     S.x=GRID_X; S.z=T.Z0; S.h=0; S.vx=S.vz=0; S.spin=0; S.steer=0; S.pitch=S.roll=0; S.vfPrev=0; S.launch=0; S.near=nearest(S.x,S.z,0,true); place(); for(const w of WHEELS) if(w.id[0]==='f') w.pivot.rotation.y=0;
-    S.lapT0=null; S.lapN=0; S.fin=0; S.jump=false; S.lt=0; S.ln=-1; S.go=5.2+Math.random()*2.8; $('dLapN').textContent='GRID'; $('dLap').textContent='0:00.000'; $('dBest').textContent=fmt(PB()); $('dfin').className=''; $('dJump').className=''; $('dLights').className='on'; LAMPS.on(0);
+    S.lapT0=null; S.lapN=0; S.fin=0; S.jump=false; S.lt=0; S.ln=-1; S.go=5.2+Math.random()*2.8; $('dLapN').textContent='On the grid'; $('dLap').textContent='0:00.000'; $('dBest').textContent=fmt(PB()); $('dfin').className=''; $('dJump').className=''; $('dLights').className='on'; LAMPS.on(0);
     FLAME.prep(); guides.visible=true; const fx0=Math.cos(S.h), fz0=-Math.sin(S.h); camP.set(S.x-fx0*7.2,2.25,S.z-fz0*7.2); camL.set(S.x+fx0*5,0.9,S.z+fz0*5); camera.position.copy(camP); camera.lookAt(camL);
     sun.target.position.set(S.x,0,S.z); SND.click(); SND.driveStart&&SND.driveStart(); canvas.focus(); fd.style.opacity=0; }
   /* one hot lap (Abhi, Dec 12/13): grid start under five red lights, one timed lap, chequered flag, the car coasts to a stop, then a result card */
   const PB=()=>{ const v=parseFloat(localStorage.getItem('pbLap')); return isFinite(v)?v:null; };
   function finish(lap){ if(S.jump) lap+=5; S.fin=S.t; const pb=PB(), nb=pb==null||lap<pb; if(nb) localStorage.setItem('pbLap',String(lap));
-    $('dLap').textContent=fmt(lap); $('dLapN').textContent='FINISHED'; $('fTime').textContent=fmt(lap); $('fPb').textContent=fmt(nb?lap:pb); $('dBest').textContent=fmt(nb?lap:pb);
+    $('dLap').textContent=fmt(lap); $('dLapN').textContent='Finished'; $('fTime').textContent=fmt(lap); $('fPb').textContent=fmt(nb?lap:pb); $('dBest').textContent=fmt(nb?lap:pb);
     const d=$('dfin'); d.querySelector('.res').classList.toggle('new',nb); d.className='on'; for(const k in keys) keys[k]=false;
     if(nb&&NIGHTFX) NIGHTFX.celebrate(S.x+Math.cos(S.h)*60,S.z-Math.sin(S.h)*60);
     setTimeout(()=>{ if(on&&S.fin){ d.className='on res-on'; $('fAgain').focus({preventScroll:true}); } },1800); }
-  const lightsOut=()=>{ LAMPS.on(0); $('dLights').className='on out'; S.lapN=1; S.lapT0=S.t; S.i0=S.near; S.half=false; $('dLapN').textContent=S.jump?'HOT LAP · +5 S':'HOT LAP'; };
+  const lightsOut=()=>{ LAMPS.on(0); $('dLights').className='on out'; S.lapN=1; S.lapT0=S.t; S.i0=S.near; S.half=false; $('dLapN').textContent=S.jump?'Lap time, +5 s':'Lap time'; };
   $('fAgain').addEventListener('click',async()=>{ SND.click(); await exit(); enter(); });
   $('fPit').addEventListener('click',()=>{ SND.click(); exit(); });
   async function exit(){ if(!on) return; on=false; $('dfin').className=''; $('dLights').className=''; $('dJump').className=''; LAMPS.on&&LAMPS.on(0); FLAME.hide(); S.boost=0; const f=$('dfade'); f.style.opacity=1; await new Promise(r=>setTimeout(r,380));
     S.x=0; S.z=CAR_Z; S.h=0; S.vx=S.vz=0; S.pitch=S.roll=0; place(); for(const w of WHEELS) if(w.id[0]==='f') w.pivot.rotation.y=0;
     guides.visible=false; camera.position.copy(HOME.pos); controls.target.copy(HOME.target); camera.fov=30; camera.updateProjectionMatrix();
-    controls.enabled=true; chasing=false; busy=false; document.body.classList.remove('drive'); SND.musicDrive&&SND.musicDrive(false); $('driveBtn').innerHTML='<span class="flag"></span><span class="lt"><b>DRIVE</b><i>TAKE IT ON TRACK</i></span><span class="go">&#9658;</span>'; $('driveBtn').setAttribute('aria-label','Drive the car');
+    controls.enabled=true; chasing=false; busy=false; document.body.classList.remove('drive'); SND.musicDrive&&SND.musicDrive(false); $('driveBtn').innerHTML='<span class="flag"></span><span class="lt"><b>Drive</b><i>Take it on track</i></span><span class="go">&#9658;</span>'; $('driveBtn').setAttribute('aria-label','Drive the car');
     sun.target.position.set(-4,0,CAR_Z); applyLight(); SND.driveStop&&SND.driveStop(); controls.update(); f.style.opacity=0; }
   const fmt=t=>t==null?'-:--.---':Math.floor(t/60)+':'+(t%60).toFixed(3).padStart(6,'0');
   function update(dt){ if(!on) return; dt=Math.min(dt,0.1); const nsub=Math.ceil(dt/(1/120)); for(let i=0;i<nsub;i++) step(dt/nsub, i===nsub-1?dt:0); }
@@ -1989,7 +2393,7 @@ function guardFps(){ const now=performance.now(), d=(now-fpsLast)/1000, first=!f
 const sunRay=new THREE.Raycaster(); let sunTick=0, sunVis=0, sunBlocked=false; const sunOccluders=[world, car];
 const clock=new THREE.Clock(); let started=false; const sp=new THREE.Vector3(), fwdV=new THREE.Vector3();
 function frame(){ guardFps(); drvClip.constant=-(car.position.y+(carRoot?carRoot.position.y:0)+0.40);
-  const dt=Math.min(clock.getDelta(),0.05); frameDt=dt; SND.update(dt,clock.elapsedTime);
+  const dt=window.__DT||Math.min(clock.getDelta(),0.05); frameDt=dt; SND.update(dt,clock.elapsedTime);
   for(let i=tweens.length-1;i>=0;i--){const tw=tweens[i];tw.t+=dt;const p=Math.min(tw.t/tw.dur,1);tw.fn(tw.e(p));if(p>=1){tweens.splice(i,1);tw.r();}}
   helmetMat.emissiveIntensity=THREE.MathUtils.lerp(helmetMat.emissiveIntensity,hover==='driver'?0.25:0,0.15);
   for(const m of driverMats) m.emissiveIntensity=THREE.MathUtils.lerp(m.emissiveIntensity,hover==='driver'?0.12:0,0.15);
@@ -1999,9 +2403,10 @@ function frame(){ guardFps(); drvClip.constant=-(car.position.y+(carRoot?carRoot
   { const u=cloudSky.material.uniforms; u.t.value=CLOUD.t; u.cover.value=CLOUD.cover; u.n.value=nightLevel; u.dim.value=1-0.95*dimLevel;
     const sh=cloudShade.material.uniforms; sh.t.value=CLOUD.t; sh.cover.value=CLOUD.cover; sh.k.value=(1-nightLevel)*(1-0.9*dimLevel)*(1-0.6*rainLevel);
     const cs=cloudAt(car.position.x,car.position.z)*(1-nightLevel)*(1-0.6*rainLevel); sun.intensity=(sun.userData.base??sun.intensity)*(1-0.42*cs); }
-  sky.position.copy(camera.position); nightSky.position.copy(camera.position); nightSky.material.uniforms.time.value=clock.elapsedTime; NIGHTFX.update(dt); updateSmoke(dt); RAIN.update(dt);
+  sky.position.copy(camera.position); nightSky.position.copy(camera.position); nightSky.material.uniforms.time.value=clock.elapsedTime; NIGHTFX.update(dt); SPARKS.update(dt); updateSmoke(dt); RAIN.update(dt);
   dustMat.uniforms.time.value+=dt; dustMat.uniforms.k.value=(1-dimLevel)*(1-nightLevel);
   waveFlags(dt);
+  if(STAGE_TICK) STAGE_TICK(dt);
   if(!chasing) controls.update();
   // sun rays: strongest when looking towards the sun
   sp.copy(camera.position).addScaledVector(SUN_DIR,100).project(camera);
@@ -2162,7 +2567,7 @@ async function loadCar(){
     let entered=false, warm=0, allDone=false; loadingEl.textContent='Loading the track…'; SND.prefetch();
     allReady.then(()=>{ allDone=true; requestAnimationFrame(()=>requestAnimationFrame(()=>SEAL.forEach(m=>m.visible=true)));   /* the black underfloor seal never shows before the painted body (Abhi, Dec 11) */
       if(location.search.includes('fast')){ entered=true; return; }
-      loadingEl.innerHTML='<button id="enterBtn">Click to enter</button>'; const eb=document.getElementById('enterBtn'); eb.focus();
+      loadingEl.innerHTML='<button id="enterBtn">Enter the pit lane</button>'; const eb=document.getElementById('enterBtn'); eb.focus();
       eb.addEventListener('click',async()=>{ eb.disabled=true; await SND.init(); entered=true; }); });
     renderer.setAnimationLoop(()=>{
       if(window.COVERED&&window.COVERED()&&!(allDone&&!entered&&warm++<4)){ fpsLast=0; return; }   /* nothing is drawn under the start choice or the classic page (a few warm-up frames once loaded) */
@@ -2173,7 +2578,10 @@ const extrasReady=Promise.all([loadDriver(),loadGlb('cone.json')]);   // downloa
 loadCar().catch(failed);
 }
 </script>
+<div id="stg" class="s" aria-live="polite"></div>
 <div class="lb t"></div><div class="lb b"></div>
+<div id="opk" aria-hidden="true"></div>
+<div id="op" aria-hidden="true"><div class="n">Abhist <b>#17</b></div><div class="r"><span>Software engineer, Web3</span></div></div>
 <div id="bc" aria-hidden="true"><span class="sweep"></span><div class="num"></div><div class="info"><div class="nm"></div><div class="sub"><svg class="flag" viewBox="0 0 30 20" aria-label="India"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF671F"/><rect y="13.33" width="30" height="6.67" fill="#046A38"/><g transform="translate(15 10) scale(.4464)" fill="#06038D"><circle r="5.6" fill="none" stroke="#06038D" stroke-width=".45"/><circle r="1.1"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(0)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(15)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(30)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(45)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(60)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(75)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(90)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(105)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(120)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(135)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(150)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(165)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(180)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(195)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(210)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(225)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(240)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(255)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(270)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(285)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(300)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(315)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(330)"/><path d="M0-1.1L.12-3.3 0-5.6-.12-3.3z" transform="rotate(345)"/></g></svg><span class="nat"></span><span>·</span><span class="role"></span></div></div></div>
 </body>
 </html>
