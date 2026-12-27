@@ -961,6 +961,12 @@ world.add(flat(LEN,16,new THREE.MeshStandardMaterial({color:'#a39c90',roughness:
         if(/membrane/.test(mt.name)){ mt.side=THREE.DoubleSide; mt.emissive=new THREE.Color('#8a7a68'); mt.emissiveIntensity=0.55; } } });   // fabric glows a little from below, like real translucent membrane
     for(const [x,z,r] of spots){ const c=m.clone(); c.position.set(x,0,z); c.rotation.y=r; world.add(c); } }));
   window.sceneryReady.then(()=>applyLight());
+  // boards along the foot of the stand: the tools Abhist builds with, where sponsors would be (one texture, one mesh)
+  { const names=['SOLANA','RUST','ANCHOR','ABHIST #17','SOLIDITY','ETHEREUM','FOUNDRY','MAGICBLOCK'], B=[['#101316','#f4f1ea'],['#d90d02','#ffffff'],['#f4f1ea','#101316'],['#ffd200','#101316']];
+    const c=document.createElement('canvas'); c.width=4096; c.height=128; const q=c.getContext('2d'), t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=THREE.RepeatWrapping; t.anisotropy=16;
+    const draw=()=>{ names.forEach((n,i)=>{ const [bg,fg]=B[i%4]; q.fillStyle=bg; q.fillRect(i*512,0,512,128); q.fillStyle=fg; q.font='italic 800 92px "Saira Condensed",sans-serif'; q.textAlign='center'; q.textBaseline='middle'; q.fillText(n,i*512+256,70,470); }); t.needsUpdate=true; };
+    draw(); document.fonts.load('italic 800 92px "Saira Condensed"').then(draw).catch(()=>{});
+    const L=138, m=new THREE.Mesh(new THREE.PlaneGeometry(L,1.35),new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:'#ffffff',emissiveIntensity:0.1,roughness:0.7})); t.repeat.set(L/(8*5.4),1); m.position.set(GS_X0+L/2,1.95,BZ+0.16); m.receiveShadow=true; world.add(m); }
   // the blank end wall of the pit building carries a graphic in the car's colours (it fills the opening shot)
   { const c=document.createElement('canvas'); c.width=1500; c.height=1100; const q=c.getContext('2d'), t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
     const m=new THREE.Mesh(new THREE.PlaneGeometry(15,11),new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:'#ffffff',emissiveIntensity:0.12,roughness:0.8})); m.rotation.y=Math.PI/2; m.position.set(-61.9,5.5,-35); m.receiveShadow=true; world.add(m);
@@ -1905,6 +1911,7 @@ STG.rl={ i:-1, moving:false,
 };
 
 // ---- Projects: the pit building's garages. Each project has a roller door with its name; the door rolls up and the garage screen shows it.
+const ART={stealthX:'stealthx',Sentra:'sentra',Rebind:'rebind',Verityne:'verityne',DigiPramaan:'digipramaan',Kairos:'kairos'};   // public/art
 const GAR=(()=>{ const G=new THREE.Group(); world.add(G);
   const L=byId.fl.results, FZ=PWZ-16.5-2.5;                          // the pit building's front line (see SCENERY)
   const bayX=i=>i<10?-72-i*8:-164-(i-10)*8;                           // P1 is the garage nearest the box; the 11th is in the next building
@@ -1922,22 +1929,25 @@ const GAR=(()=>{ const G=new THREE.Group(); world.add(G);
     door.position.set(x,2.84,FZ-0.42); door.castShadow=door.receiveShadow=true; G.add(door);
     // the screen on the garage's back wall
     const sc=document.createElement('canvas'); sc.width=1024; sc.height=512; const sTex=new THREE.CanvasTexture(sc); sTex.colorSpace=THREE.SRGBColorSpace;
+    const art=ART[r.name]&&new Image();
     const drawScreen=()=>{ const g=sc.getContext('2d'), w=1024, h=512; g.fillStyle='#06090b'; g.fillRect(0,0,w,h);
+      if(art&&art.complete&&art.naturalWidth){ g.drawImage(art,(w-h*1.6)/2,0,h*1.6,h); const px=g.getImageData((w-h*1.6)/2+4,4,1,1).data; g.fillStyle=`rgb(${px[0]},${px[1]},${px[2]})`; g.fillRect(0,0,(w-h*1.6)/2+1,h); g.fillRect(w-(w-h*1.6)/2-1,0,(w-h*1.6)/2+1,h); sTex.needsUpdate=true; return; }
       const gr=g.createLinearGradient(0,0,w,h); gr.addColorStop(0,'rgba(225,6,0,.35)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,w,h);
       g.fillStyle='rgba(255,255,255,.05)'; for(let y=0;y<h;y+=4) g.fillRect(0,y,w,1);
-      g.fillStyle='#fff'; g.textBaseline='alphabetic'; g.font='800 54px "Saira Condensed",sans-serif'; g.fillText(pos+(r.pit?'  WORK IN PROGRESS':'  '+r.time),56,96);
+      g.fillStyle='#fff'; g.textBaseline='alphabetic'; g.font='800 54px "Saira Condensed",sans-serif'; g.fillText(pos+(r.pit?'  WORK IN PROGRESS':''),56,96);
       let fs=150; g.font=`800 ${fs}px "Saira Condensed",sans-serif`; while(g.measureText(r.name.toUpperCase()).width>w-110&&fs>60){ fs-=6; g.font=`800 ${fs}px "Saira Condensed",sans-serif`; }
       g.fillText(r.name.toUpperCase(),50,250); g.fillStyle='#e10600'; g.fillRect(56,282,160,10);
       g.fillStyle='#cfd6da'; g.font='600 38px "Titillium Web",sans-serif'; g.fillText(r.stack,56,350); g.fillStyle='#8f9aa1'; g.font='600 30px ui-monospace,Menlo,monospace'; g.fillText(hostOf(r.link),56,440); sTex.needsUpdate=true; };
+    if(art){ art.onload=drawScreen; art.src='art/'+ART[r.name]+'.svg'; }
     drawScreen(); document.fonts&&document.fonts.ready.then(drawScreen);
-    const screen=new THREE.Mesh(new THREE.PlaneGeometry(5.0,2.5),new THREE.MeshBasicMaterial({map:sTex,toneMapped:false,color:new THREE.Color(0.85,0.85,0.85)})); screen.position.set(x,1.75,FZ-5.7); G.add(screen);
+    const screen=new THREE.Mesh(new THREE.PlaneGeometry(5.4,2.7),new THREE.MeshBasicMaterial({map:sTex,toneMapped:false,color:new THREE.Color(0.95,0.95,0.95)})); screen.position.set(x,1.55,FZ-3.6); G.add(screen);
     return {x, door, i, r, pos, set(k){ door.scale.y=Math.max(0.03,1-k); dTex.repeat.y=door.scale.y; dTex.offset.y=0; } }; });
   return {G, doors, FZ};
 })();
 STG.fl={ i:-1, moving:false,
-  pose(k){ const d=GAR.doors[k], n=narrow(); return [new THREE.Vector3(d.x+(n?0:0.8),n?3.4:2.6,GAR.FZ+(n?19:14.5)), new THREE.Vector3(d.x,n?3.1:2.0,GAR.FZ-1.5)]; },
+  pose(k){ const d=GAR.doors[k], n=narrow(); return [new THREE.Vector3(d.x+(n?0:0.6),n?2.6:1.9,GAR.FZ+(n?17:9.6)), new THREE.Vector3(d.x,n?2.4:1.6,GAR.FZ-1.5)]; },
   async enter(){ this.i=-1; const D=GAR.doors; spot.shadow.bias=-0.002; spot.shadow.normalBias=0.05;
-    stgShow('s-pj',`<div class="pj-top"><b>PIT GARAGES</b><div class="pj-ch">${D.map((d,k)=>`<button data-k="${k}"><i>${d.pos}</i>${esc(d.r.name)}</button>`).join('')}</div></div>
+    stgShow('s-pj',`<div class="pj-top"><b>Projects</b><div class="pj-ch">${D.map((d,k)=>`<button data-k="${k}"><i>${d.pos}</i>${esc(d.r.name)}</button>`).join('')}</div></div>
       <div class="pj-card" aria-live="polite"></div>
       <div class="pj-nav"><button class="b" data-d="1">&#9664; <span></span></button><button class="b" data-d="-1"><span></span> &#9654;</button></div>`);
     stgEl.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>this.go(this.i+ +b.dataset.d)));
@@ -1947,13 +1957,13 @@ STG.fl={ i:-1, moving:false,
     const card=stgEl.querySelector('.pj-card'); card.classList.remove('in'); const prev=D[this.i], d=D[k];
     stgEl.querySelectorAll('.pj-ch button').forEach((b,j)=>b.classList.toggle('on',j===k)); stgEl.querySelector('.pj-ch .on')?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
     const [p,t]=this.pose(k), n=narrow();
-    const jobs=[first?fly(p,t,2.4,9):fly(p,t,Math.min(2.2,0.9+Math.abs(d.x-prev.x)*0.04)), shiftTo(n?0:1,1.2), dimTo(0.45,1.2), spotTo(0,0.4)];
+    const jobs=[first?fly(p,t,2.4,9):fly(p,t,Math.min(2.2,0.9+Math.abs(d.x-prev.x)*0.04)), shiftTo(n?0:1,1.2), dimTo(0.3,1.2), spotTo(0,0.4)];
     if(prev) jobs.push(tween(0.7,q=>prev.set(1-q)));
     await Promise.all(jobs);
     spot.position.set(d.x,3.2,GAR.FZ+6); spot.target.position.set(d.x,0.8,GAR.FZ-4.5); spot.angle=0.22; beam.visible=false;   // low and in front, so the light goes under the door header into the garage
     SND.click(); await Promise.all([tween(1.1,q=>d.set(q),easeOut), spotTo(0.55,0.9)]);
     this.i=k; const r=d.r, live=r.live;
-    card.innerHTML=`<div class="pj-h"><span class="p${k<3&&!r.pit?' pod'+(k+1):''}${r.pit?' pit':''}">${d.pos}</span><b data-type>${esc(r.name)}</b><em>${r.pit?'IN THE GARAGE':esc(r.time)}</em></div>
+    card.innerHTML=`<div class="pj-h"><span class="p${k<3&&!r.pit?' pod'+(k+1):''}${r.pit?' pit':''}">${d.pos}</span><b data-type>${esc(r.name)}</b>${r.pit?'<em>In progress</em>':''}</div>
       <p>${esc(r.desc)}</p><div class="pst">${r.stack.split(' · ').map(s=>`<span>${esc(s)}</span>`).join('')}</div>
       <div class="pl"><a class="b" href="${esc(r.link)}" target="_blank" rel="noopener">${GH_SVG} Code</a>${live?`<a class="b r" href="${esc(live)}" target="_blank" rel="noopener">Visit site &#8599;</a>`:''}<a class="b g" href="https://github.com/Abhist17" target="_blank" rel="noopener">All repos &#8599;</a></div>`;
     const nb=stgEl.querySelector('[data-d="1"]'), pb=stgEl.querySelector('[data-d="-1"]');
@@ -1974,7 +1984,7 @@ STG.fr={
     await Promise.all([fly(pos,tgt,1.7,1.5), dimTo(1,1.2), shiftTo(0,1.2), spotTo(0.9,1.2)]);
     const S=byId.fr.setup, P=[['rear','Rear wing','Stability and downforce'],['pu','Power unit','What drives everything'],['aero','Front wing','First thing people see'],['floor','Floor and chassis','The foundation it runs on']];
     const G={pu:S[0], floor:S[1], aero:S[2], rear:S[3]}; let ii=0;
-    stgShow('s-sk',`<div class="sk-grid"></div><svg class="sk-l"></svg><div class="sk-top"><b>CAR SETUP</b><span>Each skill group is tuned as one part of the car</span></div>
+    stgShow('s-sk',`<div class="sk-grid"></div><svg class="sk-l"></svg><div class="sk-top"><b>Skills</b><span>Each skill group is tuned as one part of the car</span></div>
       <div class="sk-wrap">${P.map(([k,part,why],j)=>{ const [grp,items]=G[k]; return `<section class="sk-c sk-${k}" data-p="${k}" style="--j:${j}"><h4><span>${esc(part)}</span><b>${esc(grp)}</b></h4><small>${esc(why)} · ${items.length} set</small>
         <div class="sk-t">${items.map(s=>{ const [col,svg]=SKILL_ICONS[s]||['#eef1f2','']; return `<div class="ski" style="--c:${col};--i:${ii++}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg><span>${esc(s)}</span></div>`; }).join('')}</div></section>`; }).join('')}</div>`);
     const A=this.parts(), svg=stgEl.querySelector('.sk-l'), cards=[...stgEl.querySelectorAll('.sk-c')];
@@ -2015,8 +2025,8 @@ STG.rr={
 const tagsEl=document.getElementById('tags'), linesEl=document.getElementById('lines'); let tagTargets=[], tagEls=[];
 function buildTags(){
   tagTargets=[{id:'driver',obj:driver},...WHEELS.map(w=>({id:w.id,obj:w.pivot}))];
-  const RD={driver:['P1','#17 · ON GRID'],fl:['SOFT','98°C'],fr:['MEDIUM','96°C'],rl:['HARD','94°C'],rr:['INTER','91°C']};   // F1-TV style telemetry readouts
-  tagsEl.innerHTML=tagTargets.map((t,k)=>{ const r=RD[t.id]||['','']; return `<div class="tag" data-id="${t.id}" role="button" tabindex="0" style="--c:${byId[t.id].colour};--k:${k}">${esc(byId[t.id].name)}<small><b>${r[0]}</b> · ${r[1]}</small></div>`; }).join('');
+  const RD={driver:'Who is driving',fl:byId.fl.results.length+' builds',fr:'Tools I use',rl:'Teams and school',rr:'Say hello'};
+  tagsEl.innerHTML=tagTargets.map((t,k)=>{ return `<div class="tag" data-id="${t.id}" role="button" tabindex="0" style="--c:${byId[t.id].colour};--k:${k}">${esc(byId[t.id].name)}<small>${RD[t.id]||''}</small></div>`; }).join('');
   tagEls=[...tagsEl.children];
   tagEls.forEach(el=>{ el.addEventListener('click',e=>{ e.stopPropagation(); activate(el.dataset.id); }); el.addEventListener('keydown',e=>{ if(e.key==='Enter') activate(el.dataset.id); }); });   /* the callouts open their section too (Abhi) */
 }
