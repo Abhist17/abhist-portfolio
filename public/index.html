@@ -521,7 +521,6 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {EXRLoader} from 'three/addons/loaders/EXRLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import sunsetHDR from './vendor/pmndrs/sunset.exr.js';   // Poly Haven HDRI (CC0), packed as a module
-import {paintCar,SWEEP} from './livery.js?v=1';   // the Abhist #17 paint
 await window.GO3D;   // phones wait until the visitor picks the pit lane (Dec 14)
 const LITE=!!window.LITE;   // phones: lower resolution, smaller shadows, no bloom (Dec 14, smoothness)
 {
@@ -841,12 +840,12 @@ world.add(flat(LEN,16,new THREE.MeshStandardMaterial({color:'#a39c90',roughness:
         if(/membrane/.test(mt.name)){ mt.side=THREE.DoubleSide; mt.emissive=new THREE.Color('#8a7a68'); mt.emissiveIntensity=0.55; } } });   // fabric glows a little from below, like real translucent membrane
     for(const [x,z,r] of spots){ const c=m.clone(); c.position.set(x,0,z); c.rotation.y=r; world.add(c); } }));
   window.sceneryReady.then(()=>applyLight());
-  // the blank end wall of the pit building carries the same graphic as the car (it fills the opening shot)
+  // the blank end wall of the pit building carries a graphic in the car's colours (it fills the opening shot)
   { const c=document.createElement('canvas'); c.width=1500; c.height=1100; const q=c.getContext('2d'), t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
     const m=new THREE.Mesh(new THREE.PlaneGeometry(15,11),new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:'#ffffff',emissiveIntensity:0.12,roughness:0.8})); m.rotation.y=Math.PI/2; m.position.set(-61.9,5.5,-35); m.receiveShadow=true; world.add(m);
-    const draw=()=>{ q.fillStyle='#f4efe6'; q.fillRect(0,0,1500,1100); const slant=(x,w,col)=>{ q.fillStyle=col; q.beginPath(); q.moveTo(x,1100); q.lineTo(x+w,1100); q.lineTo(x+w+420,0); q.lineTo(x+420,0); q.fill(); };
-      slant(620,2000,'#c80700'); slant(596,14,'#0d0e11'); for(let i=0;i<9;i++) slant(960+i*92,14+i*9,'#0d0e11');
-      q.fillStyle='#0d0e11'; q.font='italic 800 720px "Saira Condensed",sans-serif'; q.textBaseline='middle'; q.fillText('17',90,580); t.needsUpdate=true; };
+    const draw=()=>{ q.fillStyle='#232f52'; q.fillRect(0,0,1500,1100); const slant=(x,w,col)=>{ q.fillStyle=col; q.beginPath(); q.moveTo(x,1100); q.lineTo(x+w,1100); q.lineTo(x+w+420,0); q.lineTo(x+420,0); q.fill(); };
+      slant(620,2000,'#c80700'); slant(596,26,'#ffc906'); for(let i=0;i<9;i++) slant(960+i*92,14+i*9,'#232f52');
+      q.fillStyle='#f4efe6'; q.font='italic 800 720px "Saira Condensed",sans-serif'; q.textBaseline='middle'; q.fillText('17',90,580); t.needsUpdate=true; };
     draw(); document.fonts.load('italic 800 100px "Saira Condensed"').then(draw).catch(()=>{}); }
   // flags on short poles along the front of the stand
   const flagTex=FLAG_TEX;
@@ -1123,14 +1122,25 @@ const skyReady=fetch('sky.json').then(r=>{if(!r.ok)throw new Error('sky '+r.stat
 }).catch(e=>console.warn('sky fallback',e));
 
 // Materials: keep the model's own PBR maps (normal, roughness, metal) and upgrade them for gloss.
-// The bodywork, wheels and tyres get the Abhist #17 paint from livery.js; upgrade() handles the bare parts that are left.
-const GLASS=/Ayna_Camı/, METAL=/Jant|Bujon|Egzos|Toka|Kilit|Çubuk|Mili|Spoiler_DRS/;
+// ORIGINAL_LIVERY: true = the model's own livery maps; false = your own paint (export in custom mode).
+const ORIGINAL_LIVERY=true;
+const LIVERY=/^(Govde|Kabin|Çamurluk|Spoiler$|Spoiler_Ana|Ayna$|Dikey_Kanat_001|Cylinder_001|Cylinder_008|Yatay_Kanat$|Izgaralar)/;
+const TYRE=/^Lastik(_001)?$/, GLASS=/Ayna_Camı/, METAL=/Jant|Bujon|Egzos|Toka|Kilit|Çubuk|Mili|Spoiler_DRS/;
 const upgraded=new Map();
+const SWEEP={value:99};   // where the glint is along the car, in metres (99 = off); it runs once after the car has parked
+const glint=sh=>{ sh.uniforms.sweep=SWEEP;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vGx;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 gw=modelMatrix*vec4(transformed,1.); vGx=gw.x-gw.y*.6;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float sweep; varying float vGx;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{ float gl=(vGx-sweep)*5.; totalEmissiveRadiance+=vec3(1.,.93,.82)*(.32*exp(-gl*gl)); }'); };
 function upgrade(m){
   if(upgraded.has(m)) return upgraded.get(m);
   const n=(m.name||'').normalize('NFC'), keep={normalMap:m.normalMap, normalScale:m.normalScale, envMap:carEnv};
   let out;
-  if(GLASS.test(n)) out=new THREE.MeshStandardMaterial({color:'#ffffff', metalness:1, roughness:0.02, envMap:carEnv});
+  if(LIVERY.test(n)) out=new THREE.MeshPhysicalMaterial({...keep, map:ORIGINAL_LIVERY?m.map:null, color:ORIGINAL_LIVERY?m.color:paint.color, metalness:0.1, roughness:0.38, clearcoat:0.3, clearcoatRoughness:0.2, envMapIntensity:0.65}), out.onBeforeCompile=glint;
+  else if(TYRE.test(n)) out=new THREE.MeshPhysicalMaterial({...keep, map:ORIGINAL_LIVERY?m.map:null, color:ORIGINAL_LIVERY?'#ffffff':'#18191b', roughness:0.85, metalness:0, sheen:0.15, sheenRoughness:0.8, sheenColor:new THREE.Color('#2a2a2a'), envMapIntensity:0.2});
+  if(out && TYRE.test(n)) out.onBeforeCompile=sh=>{   // contact AO: tyre darkens toward the road
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vWy;').replace('#include <project_vertex>','#include <project_vertex>\nvWy=(modelMatrix*vec4(transformed,1.)).y;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vWy;').replace('#include <dithering_fragment>','gl_FragColor.rgb*=mix(0.18,1.,smoothstep(0.,0.3,vWy));\n#include <dithering_fragment>'); };
+  else if(GLASS.test(n)) out=new THREE.MeshStandardMaterial({color:'#ffffff', metalness:1, roughness:0.02, envMap:carEnv});
   else {
     const metal=METAL.test(n);
     out=new THREE.MeshPhysicalMaterial({...keep, map:m.map, color:m.color, roughnessMap:m.roughnessMap, metalnessMap:m.metalnessMap,
@@ -1140,13 +1150,8 @@ function upgrade(m){
   out.name=n; upgraded.set(m,out); return out;
 }
 
-const tyreAO=sh=>{   // contact AO: tyre darkens toward the road
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vWy;').replace('#include <project_vertex>','#include <project_vertex>\nvWy=(modelMatrix*vec4(transformed,1.)).y;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vWy;').replace('#include <dithering_fragment>','gl_FragColor.rgb*=mix(0.18,1.,smoothstep(0.,0.3,vWy));\n#include <dithering_fragment>'); };
-
 function buildCar(gltf){
   const root=gltf.scene; carRoot=root; root.position.y=-0.022; car.add(root);   // sink tyres ~2cm: flat contact patch, no hovering
-  for(const m of paintCar(THREE,root,{paint:{envMap:carEnv,envMapIntensity:0.8}, tyre:{envMap:carEnv,envMapIntensity:0.2}, tyreAO})){ m.envMapRotation.copy(skyRot); upgraded.set(m,m); }
   root.traverse(o=>{ if(!o.isMesh) return; o.castShadow=o.receiveShadow=true; o.material=Array.isArray(o.material)?o.material.map(upgrade):upgrade(o.material); });
   const bb=new THREE.Box3(), sz=new THREE.Vector3();
   for(const id of WHEEL_IDS){
@@ -2140,7 +2145,7 @@ function buildPitKit(){
   const kit=world.children.slice(n0).filter(o=>!(o.material&&o.material.map&&o.material.transparent)); kit.forEach(o=>PITKIT.add(o)); world.add(PITKIT); setDim(dimLevel);   // ground decals stay; props hide in close-ups
 }
 async function loadDriver(){
-  try{ const j=await (await fetch('driver.json?v=2')).json(); const bin=atob(j.glb), buf=new Uint8Array(bin.length);
+  try{ const j=await (await fetch('driver.json')).json(); const bin=atob(j.glb), buf=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++) buf[i]=bin.charCodeAt(i);
     return await new Promise((res,rej)=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(buf.buffer,'./',g=>res(g.scene),rej));
   }catch(e){ console.warn('driver fallback',e); return null; } }
@@ -2176,7 +2181,7 @@ const SEAL=[];
 // The car is a .glb exported from Blender, stored base64 in car.json so the artifact host can serve it.
 const failed=err=>{ loadingEl.textContent='The car could not load. Sections: '+SECTIONS.map(s=>s.name).join(', '); console.error(err); };
 // Paint textures come in 4 bundles (instead of 145 requests), started right away, alongside car.json
-const TEXPACKS=Promise.all([0,1,2,3].map(async i=>{ for(let k=0;k<4;k++){ try{ const r=await fetch('texpack'+i+'.json?v=2'); if(r.ok) return await r.json(); }catch(e){} await new Promise(r=>setTimeout(r,500*(k+1))); } return {}; }));
+const TEXPACKS=Promise.all([0,1,2,3].map(async i=>{ for(let k=0;k<4;k++){ try{ const r=await fetch('texpack'+i+'.json'); if(r.ok) return await r.json(); }catch(e){} await new Promise(r=>setTimeout(r,500*(k+1))); } return {}; }));
 async function loadCar(){
   const res=await fetch('car.json'); if(!res.ok) throw new Error('HTTP '+res.status);
   const reader=res.body.getReader(), chunks=[]; let got=0;
@@ -2194,7 +2199,6 @@ async function loadCar(){
     loadingEl.textContent='Painting the car… '+(++doneN)+' / '+uris.length; };
   { const q=uris.filter(u=>!blobs[u]); doneN=uris.length-q.length; await Promise.all(Array.from({length:6},async()=>{ while(q.length) await getTex(q.shift()); })); }
   const mgr=new THREE.LoadingManager(); mgr.setURLModifier(u=>{ const k=Object.keys(blobs).find(x=>u.endsWith(x)); return k?blobs[k]:u; });
-  await document.fonts.load('800 100px "Saira Condensed"').catch(()=>{});   // the car's lettering is drawn with it
   await skyReady; const [drv,coneM]=await extrasReady;
   new GLTFLoader(mgr).setMeshoptDecoder(MeshoptDecoder).parse(buf.buffer,'./',gltf=>{
     buildCar(gltf); sealCar(); if(drv) seatDriver(drv); placeProps(coneM); bakeContactShadow(); buildTags(); captureEnv(); window.sceneryReady.then(()=>captureEnv());   // again once the stands and buildings are in
