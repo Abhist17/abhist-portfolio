@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much free money are you missing?</title>
+<meta name="description" content="Answer 3 questions. See every prize and grant open to you right now, with the last dates. Free, no sign up.">
+<meta name="author" content="Abhist Kamle">
+<meta name="theme-color" content="#1b3fd6">
+<link rel="canonical" href="https://abhistcodes.live/money">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b3fd6'/%3E%3Crect x='6' y='7' width='20' height='4' rx='2' fill='%230a1a66'/%3E%3Cpath d='M9 9h14v17l-3.500-2.500L16 26l-3.500-2.500L9 26z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abhistcodes.live/money">
+<meta property="og:title" content="How much free money are you missing?">
+<meta property="og:description" content="Answer 3 questions. See every prize and grant open to you right now.">
+<meta property="og:image" content="https://abhistcodes.live/money/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blue cash machine asking: how much free money are you missing?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much free money are you missing?">
+<meta name="twitter:description" content="Answer 3 questions. See every prize and grant open to you right now.">
+<meta name="twitter:image" content="https://abhistcodes.live/money/preview.jpg">
+<link rel="preload" href="/money/mona.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mona;src:url(/money/mona.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light;--bg:#1b3fd6;--deep:#0a1a66;--well:#12289b;--body:#dfe6fb;--edge:#b9c6f0;--key:#f7f9ff;--paper:#fbfcff;--ink:#101d57;--soft:#4b5990;--line:#c9d3f3;--sys:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:Mona,var(--sys);color:var(--ink);min-height:100svh;padding:clamp(14px,4svh,44px) 16px 56px;overflow-x:clip}
+button,a,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--deep)}
+h2[tabindex]:focus{outline:none;box-shadow:none}
+main{max-width:680px;margin:auto}
+/* The machine */
+.atm{position:relative;z-index:2;background:var(--body);border-radius:26px;padding:clamp(12px,2.6vw,20px);box-shadow:0 2px 0 #fff inset,0 -7px 0 var(--edge) inset,0 26px 50px -18px #071250b3}
+.screen{background:var(--deep);border-radius:14px;color:#fff;padding:clamp(20px,4.6vw,34px) clamp(16px,4vw,30px);min-height:clamp(430px,62svh,470px);display:flex;flex-direction:column;box-shadow:0 0 0 2px #050e3f inset,0 10px 26px -6px #02082e inset}
+h1{font-size:clamp(33px,8.6vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(27px,6.2vw,40px);line-height:1.08;font-weight:780;letter-spacing:-.03em;text-wrap:balance}
+.say{margin-top:12px;color:#c3cff9;font-size:18px;line-height:1.4;max-width:46ch}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:22px;border:0}
+.opt{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 16px;border:0;border-radius:11px;background:var(--well);color:#fff;text-align:left;font-size:19px;font-weight:640;letter-spacing:-.01em;line-height:1.15;box-shadow:0 0 0 1.5px #3a55cf inset;transition:background .14s,transform .09s}
+.opt:hover{background:#1c38bd}.opt:active{transform:scale(.98)}
+.opt[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:none}
+.opt svg{flex:none;margin-left:auto;opacity:0}.opt[aria-pressed=true] svg{opacity:1}
+.go{width:100%;min-height:64px;border:0;border-radius:13px;background:#fff;color:var(--deep);font-size:21px;font-weight:760;letter-spacing:-.015em;white-space:nowrap;box-shadow:0 -4px 0 #b6c4f5 inset;transition:transform .09s}
+.go:hover{background:#eef2ff}.go:active{transform:translateY(2px)}
+.go[disabled]{background:#24399f;color:#9fb0ee;box-shadow:none;cursor:default}
+.opts .go{grid-column:1/-1;margin-top:4px}
+.start{margin-top:auto;padding-top:26px}
+.back{align-self:flex-start;margin:-12px 0 8px -10px;min-height:44px;padding:8px 10px;border:0;background:none;color:#b7c5f8;font:600 15px var(--sys);border-radius:8px}
+.back:hover{color:#fff}
+.big{display:block;font-size:clamp(46px,14.6vw,104px);font-weight:820;letter-spacing:-.05em;line-height:1;margin:14px 0 16px;white-space:nowrap}
+.acts{display:grid;gap:10px;margin-top:auto;padding-top:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{min-height:56px;border:0;border-radius:12px;background:var(--well);color:#fff;font-size:17px;font-weight:660;white-space:nowrap;box-shadow:0 0 0 1.5px #3a55cf inset;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.sec:hover{background:#1c38bd}
+a.go{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.slot{height:20px;margin:clamp(12px,2.4vw,18px) 3% 4px;border-radius:10px;background:linear-gradient(#071250,#0a1a66 38%,#1a2c86 78%,#3c4fb0);box-shadow:0 2px 0 #fff}
+/* The receipt slides out from behind the slot */
+.feed{margin:calc(-14px - clamp(12px,2.6vw,20px)) auto 0;width:89%;position:relative;z-index:3;overflow:hidden;padding-bottom:40px;display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.5s cubic-bezier(.22,.75,.25,1)}
+.feed.out{grid-template-rows:1fr}
+.feed>div{min-height:0;overflow:hidden}
+.paper{background:var(--paper);padding:30px clamp(16px,4.5vw,32px) 44px;--t:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--t)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--t)) 100%;position:relative}
+.paper:before{content:"";position:absolute;inset:0 0 auto;height:26px;background:linear-gradient(#0a1a6659,#0a1a6626 36%,#0a1a660a 72%,#0a1a6600);pointer-events:none}
+.paper h2{font-size:27px;margin-top:6px}
+.note{margin-top:8px;color:var(--soft);font-size:16px;line-height:1.48}
+.sort{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px;border:0;padding:0}
+.sort button{min-height:44px;padding:0 15px;border-radius:22px;border:1.5px solid var(--line);background:none;font-size:16px;font-weight:640;white-space:nowrap}
+.sort button:hover{border-color:var(--ink)}
+.sort button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.paper :focus-visible,footer :focus-visible{outline-color:var(--bg);box-shadow:none}
+ul{list-style:none;padding:0}
+.it{display:grid;grid-template-columns:1fr auto;gap:3px 16px;padding:19px 0;border-bottom:1.5px dashed var(--line)}
+.it b{font-size:19px;font-weight:730;letter-spacing:-.015em;line-height:1.2}
+.it .amt{font-size:19px;font-weight:730;letter-spacing:-.02em;text-align:right;white-space:nowrap;line-height:1.2}
+.it p{grid-column:1/-1;font-size:16px;line-height:1.42;color:#2c3a75}
+.it .meta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:5px;font:500 15px/1.4 var(--sys);color:var(--soft)}
+.meta strong{font-weight:700;color:var(--ink)}
+.it a{font:700 16px Mona,var(--sys);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 0 4px;font-size:21px;font-weight:760}
+.sum .num{letter-spacing:-.02em}
+footer{max-width:600px;margin:24px auto 0;color:#dbe3ff;font-size:16px;line-height:1.55;text-align:left}
+footer a{font-weight:700;color:#fff;text-underline-offset:3px}
+footer :focus-visible{outline-color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media(max-width:430px){.opt{font-size:17px;padding:9px 12px;gap:8px;min-height:58px}body{padding-inline:10px}.feed{width:92%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="atm">
+<div class="screen" id="screen">
+<section data-s="0"><h1>How much free money are you missing?</h1><p class="say">Prizes and grants open right now. Answer 3 questions to see yours.</p></section>
+</div>
+<div class="slot" aria-hidden="true"></div>
+</div>
+<div class="feed" id="feed"><div><div class="paper" id="paper" hidden></div></div></div>
+<p class="vh" aria-live="polite" id="live"></p>
+<footer>
+<p>I checked every one on its own page or in two places on 1 January 2027. Closed ones drop off by themselves. Rules can change, so read them before you start.</p>
+<p style="margin-top:10px">Made by <a href="/">Abhist</a>, a 3rd year computer science student in Nagpur. Know one that’s missing? <a href="https://x.com/_abhist_" target="_blank" rel="noopener">Tell me on X</a>.</p>
+</footer>
+</main>
+<script>
+const D=[{"n":"Google engineering exam","u":"https://www.kaggle.com/competitions/physical-engineerings-last-exam","usd":400000,"by":"2027-01-05T23:59:00Z","k":"ai","t":"Build an AI agent that solves real engineering problems.","teams":726,"ages":"bc","inn":"IN US EU XX"},{"n":"Chroma Awards","u":"https://chromaawards.com/","usd":450000,"by":"2027-01-08T07:45:00Z","k":"video","t":"Make a film, ad, music video or game with any AI tool. Part of this is travel, not cash.","ages":"bc","inn":"IN US EU XX"},{"n":"Thiel Fellowship","u":"https://thielfellowship.org/faq/","usd":250000,"by":"","k":"any","ages":"ab","t":"Two years of money to build your own thing. No degree yet, and you have to leave college if you get it.","inn":"IN US EU XX"},{"n":"AI Action film awards","u":"https://atlascloud.ai/contests/aliyun","usd":180000,"show":"about $180,000","by":"2027-01-14T15:59:00Z","k":"video","t":"Make a film of 3 minutes or more, mostly with Alibaba’s video model.","ages":"bc","inn":"IN US EU XX"},{"n":"Google quantum circuits","u":"https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation","usd":140000,"by":"2027-01-13T23:59:00Z","k":"ai","t":"Make quantum circuits smaller. This is the last day to join. One $10,000 prize is already gone.","teams":6219,"ages":"bc","inn":"IN US EU XX"},{"n":"Amplify Your Ideas","u":"https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas","usd":100000,"by":"2027-01-16T07:59:00Z","k":"code","t":"Put a working web app live on AWS Amplify. Ten winners.","inn":"IN US EU","ages":"bc"},{"n":"NFL Big Data Bowl","u":"https://www.kaggle.com/competitions/nfl-big-data-bowl-2027","usd":100000,"by":"2027-01-06T23:59:00Z","k":"ai","t":"Find something new in American football data.","teams":1858,"ages":"bc","inn":"IN US EU XX"},{"n":"Nine Dots Prize","u":"https://ninedotsprize.org/","usd":100000,"by":"2027-01-27T11:59:00Z","k":"write","t":"Answer one question, “Who gains from saving nature?” One winner, who also gets a book deal.","ages":"bc","inn":"IN US EU XX"},{"n":"Arbitrum buildathon","u":"https://openhouse.arbitrum.io/","usd":100000,"by":"2027-03-01T02:59:00Z","k":"web3","t":"Build on Arbitrum from 8 to 28 February. Signing up is open now.","ages":"bc","inn":"IN US EU XX"},{"n":"Elysium hackathon","u":"https://taikai.network/hackathons","usd":100000,"by":"2027-01-21T05:00:00Z","k":"web3","t":"Sign up by this date, then build for two weeks. Half is paid in the KNTQ token.","ages":"bc","inn":"IN US EU XX"},{"n":"FLOSS/fund","u":"https://floss.fund/faq/","usd":100000,"show":"up to $100,000","by":"","k":"oss","t":"For an open source project that many people already use. New projects are not accepted.","ages":"bc","inn":"IN US EU XX"},{"n":"PICO Space Program","u":"https://pico-space-program.devpost.com/","usd":66000,"by":"2027-02-01T20:00:00Z","k":"code ai","t":"Build a VR app with AI help. You don’t need a headset.","inn":"US EU","ages":"bc"},{"n":"BNB privacy hackathon","u":"https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon","usd":65000,"by":"2027-01-15T23:59:00Z","k":"web3","t":"Build private payments, wallets or agents. Nine tracks.","ages":"bc","inn":"IN US EU XX"},{"n":"Nebius AI Builder","u":"https://nebiusaibuilderhackathon.devpost.com/","usd":50000,"by":"2027-03-11T20:00:00Z","k":"ai code","t":"Build an AI app on Nebius. Good for a first hackathon.","inn":"IN US EU","ages":"bc"},{"n":"PetFinder, AI Fur Good","u":"https://www.kaggle.com/competitions/petfinder-ai-fur-good","usd":50000,"by":"2027-02-28T23:59:00Z","k":"ai code","t":"Use AI to help animal shelters raise money.","teams":420,"ages":"bc","inn":"IN US EU XX"},{"n":"NLnet open internet grant","u":"https://nlnet.nl/funding.html","usd":50000,"show":"up to €50,000","by":"2027-01-03T11:00:00Z","k":"oss","t":"For open source that makes the internet better. People can apply alone.","ages":"bc","inn":"IN US EU XX"},{"n":"Name That LLM","u":"https://www.kaggle.com/competitions/name-that-llm","usd":50000,"by":"2027-01-06T23:59:00Z","k":"ai","t":"Tell which AI model wrote a text. Ten winners get $5,000 each. This is the last day to join.","teams":12550,"ages":"bc","inn":"IN US EU XX"},{"n":"Santa 2026","u":"https://www.kaggle.com/competitions/santa-2026","usd":50000,"by":"2027-01-21T23:59:00Z","k":"ai code","t":"A number puzzle you solve with code. This is the last day to join.","teams":8403,"ages":"bc","inn":"IN US EU XX"},{"n":"Generalist Gaming Agent","u":"https://www.kaggle.com/competitions/generalist-gaming-agent","usd":50000,"by":"2027-02-22T23:59:00Z","k":"ai","t":"Build an agent that plays games it has never seen. This is the last day to join.","teams":4191,"ages":"bc","inn":"IN US EU XX"},{"n":"Breast cancer prediction","u":"https://www.kaggle.com/competitions/novartis-breastcancer","usd":50000,"by":"2027-03-11T23:59:00Z","k":"ai","t":"Predict who gets worse sooner from early records. This is the last day to join.","teams":5352,"ages":"bc","inn":"IN US EU XX"},{"n":"Squares in Squares","u":"https://www.kaggle.com/competitions/squares-in-squares","usd":50000,"by":"2027-07-18T23:59:00Z","k":"ai code","t":"Pack squares into the smallest square. A maths puzzle you can attack with code.","teams":3875,"ages":"bc","inn":"IN US EU XX"},{"n":"Twilio Voice AI","u":"https://twilio.devpost.com/","usd":30000,"by":"2027-01-26T01:00:00Z","k":"code ai","t":"Build an agent that talks on a phone call. Ten winners.","ages":"bc","inn":"IN US EU XX"},{"n":"Flick AI Film Festival","u":"https://flick.art/festival","usd":27500,"by":"2027-01-16T07:59:00Z","k":"video","t":"Any AI film. Eight cash prizes, $10,000 for the best.","ages":"bc","inn":"IN US EU XX"},{"n":"Sky’s the Limit","u":"https://cloud9.devpost.com/","usd":25000,"by":"2027-01-12T19:00:00Z","k":"code","t":"Build a gaming tool or a small game with a JetBrains editor.","ages":"bc","inn":"IN US EU XX"},{"n":"MACHINE AGE","u":"https://machineage.devpost.com/","usd":10000,"by":"2027-03-31T21:00:00Z","k":"ai code","ages":"abc","t":"Build anything with AI in 90 days. Three winners. Under 18 needs a parent’s yes.","teams":627,"tw":"people","inn":"IN US EU XX"},{"n":"Open Agentic Web","u":"https://cognizant-agenticweb.devpost.com/","usd":10000,"by":"2027-01-11T16:00:00Z","k":"code ai","t":"Build an open source agent, or a part that agents can use.","ages":"bc","inn":"IN US EU XX"},{"n":"GraphQL project grants","u":"https://graphql.org/blog/2026-12-17-call-for-2027-projects/","usd":10000,"show":"up to $10,000","by":"2027-01-15T11:59:00Z","k":"oss code","t":"Paid to one person, for an open source GraphQL project.","ages":"bc","inn":"IN US EU XX"},{"n":"AI for Human Impact","u":"https://aiforhumanimpact.devpost.com/","usd":10200,"by":"2027-01-17T07:59:00Z","k":"ai code","ages":"a","t":"For school students in teams of 2 to 4. Sign up by this date, build in February.","inn":"IN US EU XX"},{"n":"HackOut! 2027","u":"https://hackout-branchout.devpost.com/","usd":3000,"by":"2027-02-01T20:00:00Z","k":"code ai","ages":"a","t":"For school students, in teams of 2 to 4.","inn":"IN US EU XX"},{"n":"Interledger papers","u":"https://interledger.org/grant/call-for-papers/","usd":5000,"show":"$5,000 a paper","by":"2027-01-18T04:59:00Z","k":"write","t":"Send a short summary of a research paper on fair digital payments. You don’t need a university.","ages":"bc","inn":"IN US EU XX"},{"n":"Story Unlikely contest","u":"https://www.storyunlikely.com/","usd":4000,"by":"2027-01-14T23:59:00Z","k":"write","t":"One short story, up to 5,000 words. Three prizes.","ages":"bc","inn":"IN US EU XX"}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const TICK='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.500l3.5 3.5 7.500-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const Q=[
+ {id:"place",q:"Where do you live?",o:[["IN","India"],["US","United States"],["EU","UK or Europe"],["XX","Somewhere else"]]},
+ {id:"age",q:"How old are you?",o:[["a","Under 18"],["b","18 to 22"],["c","23 or older"]]},
+ {id:"can",q:"What can you do?",say:"Pick all that fit.",many:1,o:[["code","Make apps"],["ai","AI and data"],["web3","Web3"],["oss","Open source"],["write","Write"],["video","Make videos"]]}];
+const A={place:null,age:null,can:[]},S=$("#screen"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let sort="soon",list=[],total=0,step=0;
+const now=()=>Date.now(),money=n=>"$"+n.toLocaleString("en-US");
+const open=()=>D.filter(d=>(!d.by||Date.parse(d.by)>now())&&d.inn.includes(A.place)&&d.ages.includes(A.age)&&(d.k==="any"||d.k.split(" ").some(k=>A.can.includes(k))));
+/* A cut-off in the small hours belongs to the day before, so nobody reads it a day late. */
+const when=d=>{if(!d.by)return"No last date";const t=new Date(Date.parse(d.by)-216e5),n=Math.round((new Date(t).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5),s=t.toLocaleDateString("en-GB",{day:"numeric",month:"long"});return n<=0?"<strong>Closes today</strong>":n===1?"<strong>Closes tomorrow</strong>":n<8?`<strong>${n} days left</strong>, ${s}`:`Until ${s}`};
+function start(){step=0;const s=S.firstElementChild;S.innerHTML="";S.append(s);S.insertAdjacentHTML("beforeend",'<div class="start"><button class="go" type="button">Start</button></div>');$(".go",S).onclick=()=>ask(0)}
+function ask(i,focus=true){step=i+1;const q=Q[i];$("#feed").classList.remove("out");
+ S.innerHTML=`<button class="back" type="button">Back</button><h2 tabindex="-1" id="q">${q.q}</h2>${q.say?`<p class="say">${q.say}</p>`:""}<div class="opts" role="group" aria-labelledby="q">${q.o.map(([v,t])=>`<button class="opt" type="button" data-v="${v}" aria-pressed="${q.many?A.can.includes(v):A[q.id]===v}">${t}${q.many?TICK:""}</button>`).join("")}${q.many?`<button class="go" type="button"${A.can.length?"":" disabled"}>Show my money</button>`:""}</div>`;
+ $(".back",S).onclick=()=>i?ask(i-1):home();
+ for(const b of $$(".opt",S))b.onclick=()=>{if(q.many){const v=b.dataset.v,on=!A.can.includes(v);A.can=on?[...A.can,v]:A.can.filter(x=>x!==v);b.setAttribute("aria-pressed",on);$(".go",S).disabled=!A.can.length}else{A[q.id]=b.dataset.v;b.setAttribute("aria-pressed",true);setTimeout(()=>ask(i+1),calm?0:130)}};
+ if(q.many)$(".go",S).onclick=result;if(focus)$("#q").focus({preventScroll:true})}
+function home(){S.innerHTML='<section data-s="0"><h1>How much free money are you missing?</h1><p class="say">Prizes and grants open right now. Answer 3 questions to see yours.</p></section>';start()}
+function result(){list=open();total=list.reduce((a,d)=>a+d.usd,0);step=9;
+ const txt=`i'm missing ${money(total)} in free money\n\nprizes and grants open to me right now. see yours:`;
+ S.innerHTML=`<button class="back" type="button">Back</button><h2 tabindex="-1" id="q">Free money you could be going for</h2><span class="big num" id="n" aria-hidden="true">${money(total)}</span><p class="say" style="margin-top:0">${list.length} prizes and grants are open to you right now. You won’t win them all, but you can enter them all.</p><div class="acts"><button class="go" type="button" id="see">See my list</button><div class="two"><a class="sec" id="post" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(txt)}&url=${encodeURIComponent("https://abhistcodes.live/money")}">Post on X</a><button class="sec" type="button" id="pic">Save picture</button></div></div>`;
+ $(".back",S).onclick=()=>ask(2);$("#live").textContent=`${money(total)} open to you, in ${list.length} prizes and grants.`;
+ $("#see").onclick=()=>{$("#paper").scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});$("#paper h2").focus({preventScroll:true})};$("#pic").onclick=picture;
+ paper();$("#paper").hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$("#feed").classList.add("out")));
+ if(!calm){const n=$("#n"),t0=performance.now(),T=1300;(function f(t){if(!n.isConnected)return;const p=Math.min(1,(t-t0)/T),e=1-Math.pow(1-p,4);n.textContent=money(p<1?Math.round(total*e/100)*100:total);if(p<1)requestAnimationFrame(f)})(t0)}
+ $("#q").focus({preventScroll:true})}
+function paper(){const by=d=>d.by?Date.parse(d.by):9e15,L=[...list].sort(sort==="big"?(a,b)=>b.usd-a.usd:sort==="few"?(a,b)=>(a.teams||1e9)-(b.teams||1e9)||by(a)-by(b):(a,b)=>by(a)-by(b));
+ $("#paper").innerHTML=`<h2 tabindex="-1">Your receipt</h2><p class="note">This adds up whole prize pools, which winners share. For grants it counts the most one project can get.</p><div class="sort" role="group" aria-label="Sort by">${[["soon","Closing first"],["big","Biggest"],["few","Fewest rivals"]].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${sort===v}">${t}</button>`).join("")}</div><ul>${L.map(d=>`<li class="it"><b>${d.n}</b><span class="amt num">${(d.show||money(d.usd)).replace("$5,000 a paper","$5,000")}</span><p>${d.t}</p><div class="meta"><span>${when(d)}${d.teams?`<br>${d.teams.toLocaleString("en-US")} ${d.tw||"teams"} by 1 Jan`:""}</span><a href="${d.u}" target="_blank" rel="noopener" aria-label="Open ${d.n}">Open the page</a></div></li>`).join("")}</ul><p class="sum"><span>Total</span><span class="num">${money(total)}</span></p>`;
+ for(const b of $$(".sort button"))b.onclick=()=>{sort=b.dataset.v;paper();$(`.sort [data-v=${sort}]`).focus({preventScroll:true})}}
+async function picture(){const b=$("#pic");b.disabled=true;await document.fonts.load("800 60px Mona");
+ const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),rr=(X,Y,W,H,R,f)=>{x.beginPath();x.roundRect(X,Y,W,H,R);x.fillStyle=f;x.fill()};
+ x.fillStyle="#1b3fd6";x.fillRect(0,0,1080,1350);rr(60,60,960,590,40,"#b9c6f0");rr(60,60,960,578,40,"#dfe6fb");rr(92,92,896,458,22,"#0a1a66");rr(100,584,880,28,14,"#071250");
+ x.textBaseline="alphabetic";x.fillStyle="#fff";x.letterSpacing="-2px";x.font="760 54px Mona";x.fillText("Free money I’m missing",136,190);
+ x.letterSpacing="-7px";let s=190;do{x.font=`820 ${s}px Mona`;s-=2}while(x.measureText(money(total)).width>800);x.fillText(money(total),130,366);
+ x.letterSpacing="-.5px";x.font="560 34px Mona";x.fillStyle="#c3cff9";x.fillText(`${list.length} prizes and grants open to me right now`,136,450);
+ x.fillStyle="#fbfcff";x.beginPath();x.moveTo(118,600);x.lineTo(962,600);x.lineTo(962,1216);for(let i=0;i<32;i++){x.lineTo(962-(i+.5)*844/32,1230);x.lineTo(962-(i+1)*844/32,1216)}x.fill();
+ const g=x.createLinearGradient(0,600,0,640);g.addColorStop(0,"#0a1a6660");g.addColorStop(.35,"#0a1a6626");g.addColorStop(.72,"#0a1a660a");g.addColorStop(1,"#0a1a6600");x.fillStyle=g;x.fillRect(118,600,844,40);
+ const T=[...list].sort((a,b)=>b.usd-a.usd).slice(0,5);T.forEach((d,i)=>{const y=704+i*88;x.fillStyle="#101d57";x.textAlign="left";x.letterSpacing="-.8px";x.font="720 35px Mona";x.fillText(d.n,160,y);x.textAlign="right";x.letterSpacing="-.8px";x.font="720 35px Mona";x.fillText(money(d.usd),920,y);x.strokeStyle="#c9d3f3";x.lineWidth=3;x.setLineDash([10,9]);x.beginPath();x.moveTo(160,y+32);x.lineTo(920,y+32);x.stroke()});
+ x.textAlign="left";x.fillStyle="#4b5990";x.letterSpacing="-.3px";x.font="600 31px Mona";const more=list.length-T.length;if(more>0)x.fillText(`and ${more} more`,160,704+T.length*88+12);
+ x.fillStyle="#fff";x.font="720 38px Mona";x.letterSpacing="-.8px";x.textAlign="center";x.fillText("abhistcodes.live/money",540,1298);
+ c.toBlob(async B=>{const f=new File([B],"free-money.png",{type:"image/png"});try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});b.disabled=false;return}}catch(e){if(e.name==="AbortError"){b.disabled=false;return}}const a=document.createElement("a");a.href=URL.createObjectURL(B);a.download="free-money.png";a.click();b.textContent="Saved";b.disabled=false;setTimeout(()=>b.textContent="Save picture",1800)},"image/png")}
+start();
+</script>
+</body>
+</html>
