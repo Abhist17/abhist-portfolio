@@ -6,9 +6,9 @@
 <title>GitHub report card</title>
 <meta name="description" content="Type a GitHub username and get graded like it's school. No AI, no sign in, just your public GitHub.">
 <meta name="author" content="Abhist Kamle">
-<meta name="theme-color" content="#ffc629">
+<meta name="theme-color" content="#0c1f19">
 <link rel="canonical" href="https://abhistcodes.live/github">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc629'/%3E%3Crect x='6' y='4' width='20' height='24' rx='2' fill='%23fff'/%3E%3Cpath d='M11 22l5-13 5 13M13 17.500h6' fill='none' stroke='%23d9200f' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314332a'/%3E%3Cpath d='M9 24l7-17 7 17M11.5 18.5h9' fill='none' stroke='%23ffe28f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abhistcodes.live/github">
 <meta property="og:title" content="What grade is your GitHub?">
@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://abhistcodes.live/github/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A school report card for a GitHub account, graded in red pen">
+<meta property="og:image:alt" content="A school report card for a GitHub account, graded in chalk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What grade is your GitHub?">
 <meta name="twitter:description" content="A school report card for your GitHub. No AI, no sign in.">
@@ -26,54 +26,61 @@
 <style>
 @font-face{font-family:Mona;src:url(/github/mona.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Kalam;src:url(/github/kalam.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:only light;--bg:#ffc629;--ink:#2c2203;--soft:#6b5a20;--line:#ead68f;--pale:#fff7da;--pen:#d0200f;--sys:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{color-scheme:dark;--bg:#0c1f19;--board:#14332a;--rise:#1c4337;--line:#2a5546;--chalk:#f2f7f1;--soft:#a9c7b9;--hand:#ffe28f;--low:#ffa08c;--sys:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{font-family:Mona,var(--sys);color:var(--ink);min-height:100svh;padding:clamp(14px,4svh,40px) 14px 56px;overflow-x:clip}
+body{font-family:Mona,var(--sys);color:var(--chalk);min-height:100svh;padding:clamp(14px,5svh,56px) 14px 56px;overflow-x:clip}
 button,a,input{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:3px solid var(--hand);outline-offset:3px}
 [tabindex="-1"]:focus{outline:none}
-main{max-width:620px;margin:auto}
-.card{background:#fff;border-radius:10px;padding:clamp(20px,5vw,36px) clamp(18px,5vw,38px) clamp(22px,5vw,34px);box-shadow:0 1px 0 #c98f00,0 22px 44px -18px #8a5f00b8}
-.head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
-h1{font-size:clamp(34px,9vw,56px);line-height:1;font-weight:830;letter-spacing:-.04em}
-.photo{flex:none;width:clamp(74px,19vw,104px);aspect-ratio:4/5;border:2px solid var(--ink);background:var(--pale);display:grid;place-items:end center;overflow:hidden}
-.photo svg{width:78%;display:block}.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.lede{margin-top:14px;font-size:18px;line-height:1.42;color:var(--soft);max-width:34ch}
-label{display:block;margin-top:26px;font-size:17px;font-weight:680}
-.field{display:flex;align-items:center;border-bottom:3px solid var(--ink);margin-top:2px}
-.field input{flex:1;min-width:0;border:0;background:none;font:700 clamp(30px,8vw,38px)/1.3 Kalam,cursive;color:var(--pen);padding:8px 0 2px;outline:none}
-.field:focus-within{box-shadow:0 3px 0 var(--ink)}
-.field input::placeholder{color:#c9b979}
-.go{width:100%;min-height:62px;margin-top:22px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:20px;font-weight:740;white-space:nowrap;letter-spacing:-.01em}
-.go:hover{background:#453607}.go:active{transform:translateY(1px)}.go[disabled]{background:#8d7c47;cursor:default}
-.err{margin-top:16px;padding:12px 14px;background:var(--pale);border-radius:8px;font-size:17px;line-height:1.45;font-weight:560}
-.who{margin-top:12px;font-size:21px;font-weight:720;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
-.who small{display:block;margin-top:4px;font:500 15px/1.4 var(--sys);color:var(--soft);letter-spacing:0}
-ul{list-style:none;padding:0;margin-top:22px;border-top:3px solid var(--ink)}
-li{display:grid;grid-template-columns:1fr 74px;align-items:center;border-bottom:1.5px solid var(--line);padding:11px 0;min-height:70px}
-li b{display:block;font-size:19px;font-weight:720;letter-spacing:-.015em}
-li span{display:block;font-size:16px;line-height:1.35;color:var(--soft);margin-top:2px}
-.g{font:700 42px/1 Kalam,cursive;color:var(--pen);text-align:center;padding-top:8px;white-space:nowrap}
-.end{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:20px}
-.end h2{font-size:17px;font-weight:700}
-.remark{font:700 clamp(23px,5.8vw,28px)/1.3 Kalam,cursive;color:var(--pen);margin-top:6px;text-wrap:pretty}
-.all{position:relative;width:clamp(104px,27vw,138px);aspect-ratio:1;display:grid;place-items:center;font:700 clamp(62px,16vw,84px)/1 Kalam,cursive;color:var(--pen);padding-top:12px;transform:rotate(-7deg)}
+main{max-width:600px;margin:auto}
+.card{position:relative;background:radial-gradient(120% 70% at 18% 0,#1b4437 0,#193f33 22%,#163a2f 46%,#14332a 78%);border-radius:22px;padding:clamp(24px,6.4vw,44px) clamp(20px,6vw,44px);box-shadow:0 24px 40px -30px #020b08}
+h1{font-size:clamp(44px,12.6vw,76px);line-height:.96;font-weight:840;letter-spacing:-.045em;text-wrap:balance}
+.lede{margin-top:16px;font-size:clamp(18px,4.8vw,21px);line-height:1.4;color:var(--soft);text-wrap:balance}
+label{display:block;margin-top:clamp(34px,8vw,50px);font-size:17px;font-weight:650;color:var(--soft)}
+.field{border-bottom:3px solid var(--chalk)}
+.field:focus-within{border-color:var(--hand)}
+.field input{width:100%;border:0;background:none;font:700 clamp(34px,9.4vw,46px)/1.3 Kalam,cursive;color:var(--hand);padding:8px 0 0;outline:none}
+.field input::placeholder{color:#5f8a78}
+.go{width:100%;min-height:64px;margin-top:26px;border:0;border-radius:14px;background:var(--hand);color:#14281f;font-size:20px;font-weight:760;white-space:nowrap;letter-spacing:-.015em}
+.go:hover{background:#ffeaab}.go:active{transform:translateY(1px)}.go[disabled]{background:var(--rise);color:var(--soft);cursor:default}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:16px;color:var(--soft);font-size:16px}
+.try button{min-height:44px;border:0;background:none;padding:0;font-weight:680;color:var(--chalk);text-decoration:underline;text-decoration-color:#5f8a78;text-decoration-thickness:2px;text-underline-offset:5px;white-space:nowrap}
+.try button:hover{text-decoration-color:var(--hand)}
+.err{margin-top:18px;font-size:17px;line-height:1.45;font-weight:600;color:var(--low)}
+.who{display:flex;align-items:center;gap:14px}
+.photo{flex:none;width:62px;height:62px;border-radius:14px;overflow:hidden;background:var(--rise)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.who h1{font-size:clamp(23px,6.2vw,29px);line-height:1.12;font-weight:760;letter-spacing:-.025em;overflow-wrap:anywhere}
+.who p{margin-top:3px;font:500 15px/1.4 var(--sys);color:var(--soft);overflow-wrap:anywhere}
+.top{display:grid;grid-template-columns:1fr auto;gap:clamp(12px,4vw,28px);align-items:center;margin:clamp(20px,5.4vw,30px) 0 clamp(18px,5vw,28px)}
+.remark{font:700 clamp(23px,6.2vw,34px)/1.26 Kalam,cursive;color:var(--chalk);text-wrap:balance}
+.all{position:relative;width:clamp(112px,31vw,196px);aspect-ratio:1;display:grid;place-items:center;font:700 clamp(70px,19.4vw,124px)/1 Kalam,cursive;color:var(--hand);padding-top:.16em;transform:rotate(-6deg);filter:url(#chalk)}
+.all.two{font-size:clamp(57px,15.8vw,102px)}
 .all svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ul{list-style:none;padding:0;border-top:2px solid var(--line)}
+li{display:grid;grid-template-columns:1fr 64px;align-items:center;border-bottom:2px solid var(--line);padding:12px 0;min-height:72px}
+li:last-child{border:0;padding-bottom:0;min-height:60px}
+li b{display:block;font-size:19px;font-weight:720;letter-spacing:-.015em}
+li span{display:block;font-size:16px;line-height:1.35;color:var(--soft);margin-top:2px;text-wrap:pretty}
+.g{font:700 44px/1 Kalam,cursive;color:var(--hand);text-align:right;padding-top:9px;white-space:nowrap}
+.low{color:var(--low)}
 .pen{opacity:0;animation:pen .22s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:var(--d)}
 .all.pen{animation-name:penall}
-@keyframes pen{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
-@keyframes penall{from{opacity:0;transform:scale(1.6) rotate(-7deg)}to{opacity:1;transform:rotate(-7deg)}}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.acts>*{min-height:58px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:18px;font-weight:720;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-decoration:none}
-.acts>:hover{background:#453607}
-.acts .again{grid-column:1/-1;background:#ffdb72;color:var(--ink)}.acts .again:hover{background:#ffe491}
-footer{margin-top:22px;font-size:16px;line-height:1.55;color:#4a3a06}
-footer a{font-weight:720;color:var(--ink);text-underline-offset:3px}footer p+p{margin-top:8px}
+@keyframes pen{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}
+@keyframes penall{from{opacity:0;transform:scale(1.5) rotate(-6deg)}to{opacity:1;transform:rotate(-6deg)}}
+.acts{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acts>*{min-height:60px;border:0;border-radius:14px;background:var(--rise);font-size:18px;font-weight:720;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.acts>:hover{background:#255344}
+.acts #post{background:var(--hand);color:#14281f}.acts #post:hover{background:#ffeaab}
+.acts .again{grid-column:1/-1;background:none;min-height:52px;text-decoration:underline;text-decoration-color:#5f8a78;text-decoration-thickness:2px;text-underline-offset:5px}
+footer{margin-top:22px;padding:0 clamp(6px,1vw,8px);font-size:16px;line-height:1.55;color:var(--soft)}
+footer a{font-weight:700;color:var(--chalk);text-underline-offset:3px}footer p+p{margin-top:8px}
 @media(prefers-reduced-motion:reduce){.pen{animation-duration:1ms;animation-delay:0s}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chalk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.9" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
 <main>
 <div id="app"></div>
 <footer>
@@ -84,8 +91,7 @@ footer a{font-weight:720;color:var(--ink);text-underline-offset:3px}footer p+p{m
 <script>
 const $=s=>document.querySelector(s),app=$("#app"),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),N=n=>n.toLocaleString("en-US"),DAY=864e5;
 const plural=(n,a,b)=>`${N(n)} ${n===1?a:b||a+"s"}`;
-const FACE='<svg viewBox="0 0 80 92" aria-hidden="true"><circle cx="40" cy="34" r="20" fill="#e3cb78"/><path d="M4 92c0-24 16-34 36-34s36 10 36 34z" fill="#e3cb78"/></svg>';
-const RING='<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M66 6C30 2 4 30 6 62s30 54 60 51 50-29 47-58S84 7 48 11" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>';
+const RING='<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M66 6C30 2 4 30 6 62s30 54 60 51 50-29 47-58S84 7 48 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
 class Stop extends Error{}
 async function get(u){const r=await fetch("https://api.github.com/"+u,{headers:{accept:"application/vnd.github+json"}});if(r.status===404)throw new Stop("missing");if(r.status===403||r.status===429){const e=new Stop("limit");e.reset=+r.headers.get("x-ratelimit-reset")*1000||0;throw e}if(!r.ok)throw new Stop("down");return r.json()}
 /* GitHub keeps about 30 days of public activity, up to 300 items. Busy people fill that sooner, so only the days it covers are counted. */
@@ -121,27 +127,29 @@ function remark(d,g,all){const[fi,ex,te,po,at]=g;
  if(all<3)return"A pleasure to have in class. Now please go outside.";
  return d.n>2?`Shows promise. So did the last ${d.n} projects.`:"Quiet kid. Sits at the back. We have hope."}
 function form(msg,val=""){document.title="GitHub report card";
- app.innerHTML=`<form class="card" id="f" autocomplete="off"><div class="head"><div><h1>GitHub report card</h1><p class="lede">Get graded like it’s school. No AI and no sign in.</p></div><div class="photo">${FACE}</div></div><label for="u">GitHub username</label><div class="field"><input id="u" name="u" value="${esc(val)}" placeholder="torvalds" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required></div>${msg?`<p class="err" role="alert">${msg}</p>`:""}<button class="go" type="submit">Grade this account</button></form>`;
+ app.innerHTML=`<form class="card" id="f" autocomplete="off"><h1>GitHub report card</h1><p class="lede">Five grades and one honest remark. No AI and no sign in.</p><label for="u">GitHub username</label><div class="field"><input id="u" name="u" value="${esc(val)}" placeholder="yourname" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required></div>${msg?`<p class="err" role="alert">${msg}</p>`:""}<button class="go" type="submit">Grade this account</button><div class="try"><span>Or try</span>${["torvalds","karpathy","gaearon"].map(n=>`<button type="button">${n}</button>`).join("")}</div></form>`;
+ for(const b of document.querySelectorAll(".try button"))b.onclick=()=>run(b.textContent);
  $("#f").onsubmit=e=>{e.preventDefault();run($("#u").value)}}
 async function run(raw){const u=raw.trim().replace(/^.*github\.com\//i,"").replace(/^@/,"").split(/[/?#]/)[0];
  if(!/^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i.test(u)){form("That isn’t a GitHub username. Use the name from the profile link, like torvalds.",raw);$("#u").focus();return}
- if(!$("#f"))form("",u);$("#u").value=u;const b=$(".go");b.disabled=true;b.textContent="Reading the homework";
+ if(!$("#f"))form("",u);$("#u").value=u;document.querySelectorAll(".try button").forEach(k=>k.disabled=true);const b=$(".go");b.disabled=true;b.textContent="Reading the homework";
  try{const d=await load(u);if(d.org){form("That’s a company account. Report cards are for people.",u);return}show(d);history.replaceState(null,"","?u="+d.login)}
  catch(e){form(e.message==="missing"?`There’s no GitHub account called ${esc(u)}. Check the spelling.`:e.message==="limit"?`GitHub only allows a few lookups at a time from one network. Try again ${e.reset>Date.now()+9e4?"at "+new Date(e.reset+6e4).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"in a minute"}, or switch to mobile data.`:"GitHub didn’t answer. Check your internet and try again.",u);$("#u").focus()}}
 function show(d){const r=grade(d),L=G[r.all];document.title=`${d.login} got ${/^[AF]/.test(L)?"an":"a"} ${L}`;
  const txt=`my github got ${/^[AF]/.test(L)?"an":"a"} ${L}\n\n"${r.remark}"\n\nwhat's yours?`;
- app.innerHTML=`<section class="card" aria-labelledby="t"><div class="head"><div><h1 id="t" tabindex="-1">GitHub report card</h1><p class="who">${esc(d.name)}<small>${esc(d.login)}, here since ${d.year}</small></p></div><div class="photo"><img src="${esc(d.pic)}${d.pic.includes("?")?"&":"?"}s=240" alt="" crossorigin="anonymous"></div></div><ul>${r.S.map(([n,g,t],i)=>`<li><div><b>${n}</b><span>${t}</span></div><div class="g pen" style="--d:${.35+i*.26}s">${G[g]}</div></li>`).join("")}</ul><div class="end"><div><h2>Teacher’s remark</h2><p class="remark pen" style="--d:1.75s">${esc(r.remark)}</p></div><div class="all pen" style="--d:2.15s" aria-label="Overall grade ${L}">${RING}${L}</div></div></section><div class="acts"><a id="post" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(txt)}&url=${encodeURIComponent("https://abhistcodes.live/github")}">Post on X</a><button type="button" id="pic">Save picture</button><button type="button" class="again" id="again">Grade someone else</button></div>`;
+ const low=g=>g>3?" low":"";
+ app.innerHTML=`<section class="card" aria-labelledby="t"><div class="who"><div class="photo"><img src="${esc(d.pic)}${d.pic.includes("?")?"&":"?"}s=240" alt="" crossorigin="anonymous"></div><div><h1 id="t" tabindex="-1">${esc(d.name)}</h1><p>${esc(d.login)}, since ${d.year}</p></div></div><div class="top"><p class="remark pen" style="--d:.55s">${esc(r.remark)}</p><div class="all pen${L[1]?" two":""}${low(r.all)}" style="--d:.2s" role="img" aria-label="Overall grade ${L}">${RING}${L}</div></div><ul>${r.S.map(([n,g,t],i)=>`<li><div><b>${n}</b><span>${t}</span></div><div class="g pen${low(g)}" style="--d:${.95+i*.2}s">${G[g]}</div></li>`).join("")}</ul></section><div class="acts"><a id="post" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(txt)}&url=${encodeURIComponent("https://abhistcodes.live/github")}">Post on X</a><button type="button" id="pic">Save picture</button><button type="button" class="again" id="again">Grade someone else</button></div>`;
  $("#again").onclick=()=>{history.replaceState(null,"",location.pathname);form();$("#u").focus()};$("#pic").onclick=()=>picture(d,r);$("#t").focus({preventScroll:true});scrollTo(0,0)}
 function wrap(x,t,w){const o=[];let l="";for(const k of t.split(" ")){if(l&&x.measureText(l+" "+k).width>w){o.push(l);l=k}else l=l?l+" "+k:k}return[...o,l]}
 async function picture(d,r){const b=$("#pic");b.disabled=true;await Promise.all([document.fonts.load("700 60px Kalam"),document.fonts.load("800 60px Mona")]);
- const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),ink="#2c2203",soft="#6b5a20",pen="#d0200f",T=(t,X,Y,f,col,al="left")=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y)};
- x.fillStyle="#ffc629";x.fillRect(0,0,1080,1350);x.shadowColor="#8a5f0099";x.shadowBlur=50;x.shadowOffsetY=24;x.fillStyle="#fff";x.beginPath();x.roundRect(52,48,976,1194,16);x.fill();x.shadowColor="transparent";
- x.letterSpacing="-2.5px";T("GitHub report card",104,142,"830 70px Mona",ink);x.letterSpacing="-.8px";let n=d.name;x.font="720 38px Mona";while(x.measureText(n).width>640)n=n.slice(0,-2);T(n===d.name?n:n+"…",104,206,"720 38px Mona",ink);x.letterSpacing="0px";T(`${d.login}, here since ${d.year}`,104,250,"500 28px Mona",soft);
- x.fillStyle="#fff7da";x.fillRect(836,92,140,175);try{const i=$(".photo img");if(!i.complete)await i.decode();const s=Math.min(i.naturalWidth,i.naturalHeight*.8);x.drawImage(i,(i.naturalWidth-s)/2,0,s,s/.8,836,92,140,175)}catch{}x.strokeStyle=ink;x.lineWidth=4;x.strokeRect(836,92,140,175);
- x.fillStyle=ink;x.fillRect(104,300,872,5);r.S.forEach(([N,g,t],i)=>{const y=305+i*114;x.letterSpacing="-.5px";T(N,104,y+49,"720 36px Mona",ink);x.letterSpacing="0px";let s=28;x.font=`500 ${s}px Mona`;while(x.measureText(t).width>730)x.font=`500 ${--s}px Mona`;T(t,104,y+87,x.font,soft);T(G[g],918,y+82,"700 72px Kalam",pen,"center");x.fillStyle="#ead68f";x.fillRect(104,y+111,872,3)});
- T("Teacher’s remark",104,936,"700 29px Mona",ink);x.font="700 43px Kalam";wrap(x,r.remark,600).slice(0,4).forEach((l,i)=>T(l,104,996+i*57,"700 43px Kalam",pen));
- x.save();x.translate(856,1060);x.rotate(-.12);x.scale(1.9,1.9);x.translate(-60,-60);x.strokeStyle=pen;x.lineWidth=4.5;x.lineCap="round";x.stroke(new Path2D("M66 6C30 2 4 30 6 62s30 54 60 51 50-29 47-58S84 7 48 11"));x.restore();x.save();x.translate(856,1060);x.rotate(-.12);T(G[r.all],0,54,"700 142px Kalam",pen,"center");x.restore();
- x.letterSpacing="-.5px";T("abhistcodes.live/github",540,1310,"760 37px Mona",ink,"center");
+ const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),ink="#f2f7f1",soft="#a9c7b9",hand="#ffe28f",bad="#ffa08c",T=(t,X,Y,f,col,al="left")=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y)};
+ const bg=x.createRadialGradient(200,0,0,200,0,1300);[[0,"#1b4437"],[.22,"#193f33"],[.46,"#163a2f"],[.78,"#14332a"],[1,"#112d25"]].forEach(k=>bg.addColorStop(...k));x.fillStyle=bg;x.fillRect(0,0,1080,1350);
+ x.save();x.beginPath();x.roundRect(84,84,116,116,26);x.fillStyle="#1c4337";x.fill();x.clip();try{const i=$(".photo img");if(!i.complete)await i.decode();x.drawImage(i,84,84,116,116)}catch{}x.restore();
+ x.letterSpacing="-1.2px";let n=d.name;x.font="760 50px Mona";while(x.measureText(n).width>740)n=n.slice(0,-2);T(n===d.name?n:n+"…",228,138,"760 50px Mona",ink);x.letterSpacing="0px";T(`${d.login} on GitHub since ${d.year}`,228,184,"500 30px Mona",soft);
+ let fs=64,ls;do{x.font=`700 ${fs}px Kalam`;ls=wrap(x,r.remark,530);fs-=2}while(ls.length>4||ls.some(l=>x.measureText(l).width>530));fs+=2;ls.forEach((l,i)=>T(l,84,430+(i-(ls.length-1)/2)*fs*1.24+fs*.3,`700 ${fs}px Kalam`,ink));
+ const k=document.createElement("canvas");k.width=k.height=420;const y=k.getContext("2d");y.translate(210,210);y.rotate(-.105);y.strokeStyle=y.fillStyle=r.all>3?bad:hand;y.save();y.scale(2.85,2.85);y.translate(-60,-60);y.lineWidth=4;y.lineCap="round";y.stroke(new Path2D("M66 6C30 2 4 30 6 62s30 54 60 51 50-29 47-58S84 7 48 11"));y.restore();y.textAlign="center";y.font=`700 ${G[r.all][1]?178:216}px Kalam`;y.fillText(G[r.all],0,G[r.all][1]?68:82);y.setTransform(1,0,0,1,0,0);y.globalCompositeOperation="destination-out";for(let i=0;i<9000;i++){y.globalAlpha=Math.random()*.55;y.fillRect(Math.random()*420,Math.random()*420,2,2)}x.drawImage(k,622,218);
+ r.S.forEach(([N,g,t],i)=>{const Y=652+i*116;x.fillStyle="#2a5546";x.fillRect(84,Y,912,3);x.letterSpacing="-.5px";T(N,84,Y+50,"720 38px Mona",ink);x.letterSpacing="0px";let s=30;x.font=`480 ${s}px Mona`;while(x.measureText(t).width>780)x.font=`480 ${--s}px Mona`;T(t,84,Y+91,x.font,soft);T(G[g],996,Y+86,"700 76px Kalam",g>3?bad:hand,"right")});
+ x.fillStyle="#2a5546";x.fillRect(84,1232,912,3);x.letterSpacing="-.5px";T("abhistcodes.live/github",84,1292,"720 34px Mona",ink);T("GitHub report card",996,1292,"500 32px Mona",soft,"right");
  c.toBlob(async B=>{const f=new File([B],"github-report-card.png",{type:"image/png"});try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});b.disabled=false;return}}catch(e){if(e.name==="AbortError"){b.disabled=false;return}}const a=document.createElement("a");a.href=URL.createObjectURL(B);a.download=f.name;a.click();b.textContent="Saved";b.disabled=false;setTimeout(()=>b.textContent="Save picture",1800)},"image/png")}
 form();const q=new URLSearchParams(location.search).get("u");if(q)run(q);
 </script>
