@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did your AI apps take?</title>
+<meta name="description" content="Tick the AI apps you use. See what they may have sent, where it went and what to do now.">
+<meta name="author" content="Abhist Kamle">
+<meta name="theme-color" content="#1f0a1d">
+<link rel="canonical" href="https://abhistcodes.live/taken">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f0a1d'/%3E%3Cpath d='M11 4h10l5 5v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z' fill='%23ffb3e1'/%3E%3Ccircle cx='16' cy='10' r='2.6' fill='%231f0a1d'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abhistcodes.live/taken">
+<meta property="og:title" content="What did your AI apps take?">
+<meta property="og:description" content="Tick the AI apps you use. See what they may have sent and where it went.">
+<meta property="og:image" content="https://abhistcodes.live/taken/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pink luggage tag on a dark page that asks: what did your AI apps take?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What did your AI apps take?">
+<meta name="twitter:description" content="Tick the AI apps you use. See what they may have sent and where it went.">
+<meta name="twitter:image" content="https://abhistcodes.live/taken/preview.jpg">
+<link rel="preload" href="/taken/mona.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mona;src:url(/taken/mona.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:dark;--bg:#1f0a1d;--well:#33142f;--lift:#4a2044;--tag:#ffb3e1;--tag2:#ffd0ed;--ink:#2a0d27;--mid:#7a3a6f;--cut:#f08fcb;--text:#fff1fa;--soft:#d5a9ca;--sys:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:Mona,var(--sys);color:var(--text);min-height:100svh;padding:clamp(26px,6svh,64px) 18px 60px;overflow-x:clip}
+button,a,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+main{max-width:600px;margin:auto}
+h1{font-size:clamp(46px,13.4vw,82px);line-height:.95;font-weight:850;letter-spacing:-.05em;text-wrap:balance}
+.lede{margin-top:18px;font-size:clamp(18px,4.8vw,21px);line-height:1.42;color:var(--soft);text-wrap:balance}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{display:block;width:100%;padding:clamp(30px,7vw,40px) 0 12px;font-size:21px;font-weight:740;letter-spacing:-.02em}
+.app{display:block;position:relative}
+.app input,.ask input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.app span{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 18px;background:var(--well);font-size:18px;font-weight:620;line-height:1.25;transition:background .14s,color .14s}
+.app{margin-top:3px}.grp .app:first-of-type span{border-radius:16px 16px 0 0}.grp>.app:last-child span{border-radius:0 0 16px 16px}
+.app:hover span{background:var(--lift)}
+.app svg{flex:none;margin-left:auto}.app .tick{opacity:0}.app circle{stroke:#9a6490}
+.app input:checked+span{background:var(--tag);color:var(--ink)}.app input:checked+span .tick{opacity:1}.app input:checked+span circle{stroke:var(--ink);fill:var(--ink)}
+.app input:focus-visible+span,.ask input:focus-visible+span{outline:3px solid #fff;outline-offset:-5px}
+.ask{background:#290f26;padding:14px 18px 18px;margin-top:3px}
+.grp>.ask:last-child{border-radius:0 0 16px 16px}
+.ask p{font-size:17px;font-weight:600;line-height:1.35}
+.ask div{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.ask label{position:relative}
+.ask span{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:22px;background:var(--lift);font-size:16px;font-weight:640;white-space:nowrap}
+.ask input:checked+span{background:var(--tag);color:var(--ink)}
+.go{width:100%;min-height:66px;margin-top:26px;border:0;border-radius:16px;background:#fff;color:var(--ink);font-size:21px;font-weight:770;letter-spacing:-.02em;white-space:nowrap}
+.go:hover{background:var(--tag2)}.go:active{transform:translateY(1px)}.go[disabled]{background:var(--lift);color:var(--soft);cursor:default}
+.count{font-size:clamp(40px,11.4vw,68px);line-height:.98;font-weight:850;letter-spacing:-.045em;text-wrap:balance}
+/* Luggage tags */
+.tag{position:relative;margin-top:22px;background:var(--tag);color:var(--ink);padding:64px clamp(20px,5.6vw,34px) 26px;border-radius:0 0 20px 20px;clip-path:polygon(38px 0,calc(100% - 38px) 0,100% 38px,100% 100%,0 100%,0 38px);animation:drop .42s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--d)}
+.tag:before{content:"";position:absolute;left:50%;top:19px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 6px var(--cut)}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font-size:17px;font-weight:640;line-height:1.2}
+.route b:last-child{text-align:right}.route b{font-weight:680}
+.tag h2{margin-top:16px;padding-top:16px;border-top:2.5px solid var(--ink);font-size:clamp(32px,8.8vw,48px);line-height:1;font-weight:850;letter-spacing:-.045em;text-wrap:balance}
+.tag p{font-size:17px;line-height:1.46;margin-top:12px;text-wrap:pretty}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:18px;padding:15px 0;border:solid var(--cut);border-width:2px 0}
+.facts dt{font:600 15px/1.3 var(--sys);color:#71306a}.facts dd{margin:3px 0 0;font-size:17px;font-weight:700;line-height:1.25}
+.tag h3{margin-top:17px;font-size:17px;font-weight:760}.tag h3+p{margin-top:3px}
+.src{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:12px}
+.src a{min-height:44px;display:inline-flex;align-items:center;font-size:16px;font-weight:680;text-underline-offset:4px;text-decoration-thickness:2px}
+.tag :focus-visible{outline-color:var(--ink)}
+.rest{margin-top:22px;padding:20px 22px;background:var(--well);border-radius:16px;font-size:17px;line-height:1.5;color:var(--text)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.acts>*{min-height:62px;border:0;border-radius:16px;background:var(--lift);font-size:18px;font-weight:730;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.acts>:hover{background:#5e2b56}.acts #post{background:#fff;color:var(--ink)}.acts #post:hover{background:var(--tag2)}
+.acts .again{grid-column:1/-1;min-height:50px;background:none;text-decoration:underline;text-decoration-color:#9a6490;text-decoration-thickness:2px;text-underline-offset:5px}
+footer{margin-top:34px;font-size:16px;line-height:1.55;color:var(--soft)}footer p+p{margin-top:9px}
+footer a{font-weight:700;color:var(--text);text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="app"></div>
+<footer>
+<p>What you tick stays in your browser. I checked the facts on 1 January 2027, and both companies are still publishing updates.</p>
+<p>Made by <a href="/">Abhist</a>, a 3rd year computer science student in Nagpur, with help from Claude, which Anthropic makes. So don’t take my word for it, open the sources. Something wrong? <a href="https://x.com/_abhist_" target="_blank" rel="noopener">Tell me on X</a>.</p>
+</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),app=$("#app"),S={on:new Set,git:"",plan:"",dec:"",loc:""};
+const APPS=[["OpenAI",[["cd","ChatGPT desktop app, or Codex app"],["cv","Codex in VS Code"],["ct","Codex in the terminal"],["cw","ChatGPT on the web or phone"]]],["Anthropic",[["aw","Claude on the web"],["ad","Claude Desktop"],["ap","Claude on my phone"],["at","Claude Code in the terminal"]]]];
+const NAME=Object.fromEntries(APPS.flatMap(g=>g[1]));
+const ASK={git:["Did you chat inside a Git project with it since June 2026?",[["y","Yes"],["n","No"],["u","Not sure"]]],plan:["Which plan were you on?",[["p","Free, Pro, Max or Ultra"],["w","Team or Enterprise"]]],dec:["Did you use it between 15 and 27 December?",[["y","Yes"],["n","No"],["u","Not sure"]]],loc:["Did you let the Claude app use your location?",[["y","Yes"],["n","No"],["u","Not sure"]]]};
+const H1="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",H2="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude";
+const TICK='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke-width="2"/><path class="tick" d="M8 13.5l3.500 3.500 7-8" fill="none" stroke="#ffb3e1" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW='<svg width="46" height="16" viewBox="0 0 46 16" role="img" aria-label="to"><path d="M1 8h42M36 1.500L43.500 8 36 14.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function needs(k){return k==="git"?S.on.has("cd")||S.on.has("cv"):k==="loc"?S.on.has("ap"):S.on.has("ad")&&(k==="plan"||S.plan==="p")}
+function result(){const o=[],h=k=>S.on.has(k);
+ if((h("cd")||h("cv"))&&S.git!=="n"){const only=!h("cd");o.push({t:"Code you hadn’t committed",to:"OpenAI",from:only?"Codex in VS Code":"ChatGPT desktop app",when:"June to December 2026",odds:"Possible",p:only?"Changes and new files from your Git project, even with analytics off. One developer’s tests found this in the extension. OpenAI has only spoken about the app.":"Changes and new files from your Git project, even with analytics off. In one test, typing “hi” was enough, and a file with made-up passwords went too. Files in .gitignore stayed put in the tests.",now:"OpenAI calls it a bug and says it’s off and the data is being deleted. If you had keys or passwords in those files, change them.",src:[["The bug report","https://github.com/openai/codex/issues/71902"],only?["The extension tests","https://stillcuriouscat.com/codex-sends-git-diff-analytics/"]:["What OpenAI said","https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"]]})}
+ if(h("aw")||h("ad"))o.push({t:"Your chat titles",to:"Sift, a fraud checker",from:h("aw")&&h("ad")?"Claude web and desktop":h("aw")?"Claude on the web":"Claude Desktop",when:"June 2024 to December 2026",odds:"Likely, on every plan",p:"The names of your chats, projects and artifacts. A title can hold the exact words you typed. Some page addresses went too. Anthropic says full conversations were not shared.",now:"Anthropic says it’s fixing this and Sift is deleting the data. Refresh your open Claude tabs and restart the desktop app.",src:[["Anthropic’s notice",H1]]});
+ if(h("ad")&&S.plan==="p"&&S.dec!=="n")o.push({t:"Your computer’s details",to:"Anthropic",from:"Claude Desktop",when:"15 to 27 December 2026",odds:"Under 1 in 10 accounts",p:"Scrambled device IDs and serial numbers, your hardware, antivirus, VPN use, time zone and country. Anthropic says it did not read chats, files or typing.",now:"Anthropic says the test is off and the data is being deleted. Update Claude Desktop to remove the code.",src:[["Anthropic’s notice",H2]]});
+ if(h("ap")&&S.loc!=="n")o.push({t:"Your location",to:"Sift, a fraud checker",from:"Claude phone app",when:"App versions from September 2025 to July 2026",odds:S.loc==="y"?"Possible":"Only if you allowed it",p:"Where your phone was, if you had given the Claude app location access. Anthropic says this happened in limited cases.",now:"Update the app to version 1.260709 or later. You can also turn off location for it in your phone’s settings.",src:[["Anthropic’s notice",H1]]});
+ if(h("ap"))o.push({t:"Your phone’s details",to:"Anthropic",from:"Claude phone app",when:"Dates not given",odds:"Anthropic hasn’t said",p:"The iPhone and Android apps had a device check like the one in Claude Desktop. Anthropic’s notice doesn’t list what the phone version collected.",now:"Anthropic says it’s off and the data is being deleted. Install the next Claude app update when it arrives.",src:[["Anthropic’s notice",H2]]});
+ return o}
+const clear=()=>[...S.on].filter(k=>k==="ct"||k==="at"||k==="cw");
+function form(){document.title="What did your AI apps take?";
+ const ask=k=>needs(k)?`<div class="ask" role="radiogroup" aria-labelledby="l-${k}"><p id="l-${k}">${ASK[k][0]}</p><div>${ASK[k][1].map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"${S[k]===v?" checked":""}><span>${t}</span></label>`).join("")}</div></div>`:"";
+ const after={cd:S.on.has("cd")?["git"]:[],cv:S.on.has("cd")?[]:["git"],ad:["plan","dec"],ap:["loc"]};
+ app.innerHTML=`<h1>What did your AI apps take?</h1><p class="lede">ChatGPT and Claude were both caught this week. Tick what you’ve used to see what they may have sent.</p><form id="f">${APPS.map(([c,L])=>`<fieldset><legend>${c}</legend><div class="grp">${L.map(([k,t])=>`<label class="app"><input type="checkbox" value="${k}"${S.on.has(k)?" checked":""}><span>${t}${TICK}</span></label>${(after[k]||[]).map(ask).join("")}`).join("")}</div></fieldset>`).join("")}<button class="go" type="submit">Show what they sent</button></form>`;
+ const ready=()=>S.on.size&&Object.keys(ASK).every(k=>!needs(k)||S[k]),b=$(".go");b.disabled=!ready();b.textContent=!S.on.size?"Tick at least one":ready()?"Show what they sent":"Answer the question above";
+ if(S.on.size&&!ready()){const n=Object.keys(ASK).filter(k=>needs(k)&&!S[k]).length;b.textContent=n>1?`Answer ${n} quick questions`:"Answer 1 quick question"}
+ for(const i of document.querySelectorAll("#f input"))i.onchange=()=>{i.type==="checkbox"?(i.checked?S.on.add(i.value):S.on.delete(i.value)):S[i.name]=i.value;const q=i.type==="checkbox"?`input[value="${i.value}"]`:`input[name="${i.name}"][value="${i.value}"]`,y=scrollY;form();scrollTo(0,y);$(q)?.focus({preventScroll:true})};
+ $("#f").onsubmit=e=>{e.preventDefault();show()}}
+function show(){const R=result(),n=R.length,c=clear();document.title=n?`${n} ${n===1?"thing":"things"} your AI apps may have sent`:"Nothing on record";
+ const txt=n?`${n} ${n===1?"thing":"things"} my ai apps may have sent home\n\n${R.map(r=>"- "+mine(r.t).toLowerCase().replaceAll("’","'")).join("\n")}\n\nwhat did yours take?`:"none of my ai apps are in this week's leaks. yet\n\ncheck yours:";
+ app.innerHTML=`<h1 class="count" id="t" tabindex="-1">${n?`${n} ${n===1?"thing":"things"} your AI apps may have sent`:"Nothing on record for your apps"}</h1>${R.map((r,i)=>`<section class="tag" style="--d:${.1+i*.14}s"><div class="route"><b>${r.from}</b>${ARROW}<b>${r.to}</b></div><h2>${r.t}</h2><p>${r.p}</p><dl class="facts"><div><dt>When</dt><dd>${r.when}</dd></div><div><dt>Chance for you</dt><dd>${r.odds}</dd></div></dl><h3>Do this now</h3><p>${r.now}</p><div class="src">${r.src.map(([a,u])=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`).join("")}</div></section>`).join("")}${!n||c.length?`<p class="rest">${!n?"What you picked isn’t part of the cases found so far.":`${c.map(k=>NAME[k]).join(" and ")} ${c.length>1?"aren’t":"isn’t"} part of the cases found so far.`} That doesn’t prove nothing else was sent.</p>`:""}<div class="acts"><a id="post" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(txt)}&url=${encodeURIComponent("https://abhistcodes.live/taken")}">Post on X</a><button type="button" id="pic">Save picture</button><button type="button" class="again" id="again">Change my answers</button></div>`;
+ $("#again").onclick=()=>{form();scrollTo(0,0)};$("#pic").onclick=()=>picture(R);scrollTo(0,0);$("#t").focus({preventScroll:true})}
+const mine=t=>t.replace("Code you","Code I").replace("Your","My");
+function wrap(x,t,w){const o=[];let l="";for(const k of t.split(" ")){if(l&&x.measureText(l+" "+k).width>w){o.push(l);l=k}else l=l?l+" "+k:k}return[...o,l]}
+async function picture(R){const b=$("#pic");b.disabled=true;await document.fonts.load("850 60px Mona");const n=R.length,c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),T=(t,X,Y,f,col,al="left",ls="0px")=>{x.letterSpacing=ls;x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y)};
+ x.fillStyle="#1f0a1d";x.fillRect(0,0,1080,1350);const big=n<3?146:104,ls=-big*.044+"px",F=`850 ${big}px Mona`;x.letterSpacing=ls;x.font=F;const L=wrap(x,n?`${n} ${n===1?"thing":"things"} my AI apps may have sent`:"Nothing on record for my AI apps",940);L.forEach((l,i)=>T(l,76,76+big*.88+i*big*.96,F,"#fff1fa","left",ls));
+ const top=76+big*(.88+(L.length-1)*.96)+(n<3?100:74),h=n?Math.min(300,(1222-top-(n-1)*18)/n):0;R.forEach((r,i)=>{const Y=top+i*(h+18),k=44;x.fillStyle="#ffb3e1";x.beginPath();x.moveTo(76+k,Y);x.lineTo(984,Y);x.arcTo(1004,Y,1004,Y+20,20);x.arcTo(1004,Y+h,984,Y+h,20);x.lineTo(76+k,Y+h);x.lineTo(76,Y+h-k);x.lineTo(76,Y+k);x.closePath();x.fill();x.fillStyle="#f08fcb";x.beginPath();x.arc(136,Y+h/2,27,0,7);x.fill();x.fillStyle="#1f0a1d";x.beginPath();x.arc(136,Y+h/2,18,0,7);x.fill();
+  x.letterSpacing="-2px";let s=h>230?62:52;x.font=`850 ${s}px Mona`;while(x.measureText(mine(r.t)).width>770)x.font=`850 ${--s}px Mona`;const m=Y+h/2;T(mine(r.t),202,m-(h>230?30:h<165?24:22),x.font,"#2a0d27","left","-2px");T(`${r.from} to ${r.to.split(",")[0]}`,202,m+(h>230?28:h<165?20:24),"650 33px Mona","#2a0d27","left","-.4px");T(r.when.replace("App versions from ",""),202,m+(h>230?76:h<165?60:68),"500 30px Mona","#71306a")});
+ T("abhistcodes.live/taken",76,1294,"740 38px Mona","#fff1fa","left","-.6px");
+ c.toBlob(async B=>{const f=new File([B],"what-my-ai-apps-took.png",{type:"image/png"});try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});b.disabled=false;return}}catch(e){if(e.name==="AbortError"){b.disabled=false;return}}const a=document.createElement("a");a.href=URL.createObjectURL(B);a.download=f.name;a.click();b.textContent="Saved";b.disabled=false;setTimeout(()=>b.textContent="Save picture",1800)},"image/png")}
+form();
+</script>
+</body>
+</html>
