@@ -88,15 +88,17 @@ const FACE='<svg viewBox="0 0 80 92" aria-hidden="true"><circle cx="40" cy="34" 
 const RING='<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M66 6C30 2 4 30 6 62s30 54 60 51 50-29 47-58S84 7 48 11" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>';
 class Stop extends Error{}
 async function get(u){const r=await fetch("https://api.github.com/"+u,{headers:{accept:"application/vnd.github+json"}});if(r.status===404)throw new Stop("missing");if(r.status===403||r.status===429){const e=new Stop("limit");e.reset=+r.headers.get("x-ratelimit-reset")*1000||0;throw e}if(!r.ok)throw new Stop("down");return r.json()}
-const since=()=>new Date(Date.now()-365*DAY).toISOString().slice(0,10);
+/* GitHub keeps about 30 days of public activity, up to 300 items. Busy people fill that sooner, so only the days it covers are counted. */
+async function events(u){let E=[];for(let p=1;p<4;p++){const e=await get(`users/${u}/events/public?per_page=100&page=${p}`);E.push(...e.map(k=>k.created_at));if(e.length<100||Date.now()-Date.parse(E.at(-1))>30*DAY)break}return E}
+function days(E){const d0=t=>new Date(t).setHours(0,0,0,0),today=d0(Date.now()),ago=E.map(t=>Math.round((today-d0(t))/DAY)).filter(a=>a<30),w=E.length>=300?Math.min(30,Math.max(...ago)+1):30;return[new Set(ago).size,w]}
 async function load(u){
- const key="ghrc-"+u.toLowerCase();try{const c=JSON.parse(localStorage.getItem(key));if(c&&Date.now()-c.at<DAY/4)return c.d}catch{}
+ const key="ghrc2-"+u.toLowerCase();try{const c=JSON.parse(localStorage.getItem(key));if(c&&Date.now()-c.at<DAY/4)return c.d}catch{}
  let d;
- try{const[x,r,p,c]=await Promise.all([get(`users/${u}`),get(`users/${u}/repos?per_page=100&sort=pushed&type=owner`),get(`search/issues?q=author:${u}+type:pr+is:merged+-user:${u}&per_page=1`),get(`search/commits?q=author:${u}+author-date:%3E=${since()}&per_page=1`)]);d=shape(x,r,p.total_count,c.total_count)}
- catch(e){if(!(e instanceof Stop)||e.message==="missing")throw e;const r=await fetch(`/api/github?u=${u}`).catch(()=>null);const j=await r?.json().catch(()=>null);if(r?.status===404&&j)throw new Stop("missing");if(!r?.ok||!j?.user)throw e;d=shape(j.user,j.repos,j.prs,j.commits)}
+ try{const[x,r,p,ev]=await Promise.all([get(`users/${u}`),get(`users/${u}/repos?per_page=100&sort=pushed&type=owner`),get(`search/issues?q=author:${u}+type:pr+is:merged+-user:${u}&per_page=1`),events(u)]);d=shape(x,r,p.total_count,ev)}
+ catch(e){if(!(e instanceof Stop)||e.message==="missing")throw e;const r=await fetch(`/api/github?u=${u}`).catch(()=>null);const j=await r?.json().catch(()=>null);if(r?.status===404&&j)throw new Stop("missing");if(!r?.ok||!j?.user)throw e;d=shape(j.user,j.repos,j.prs,j.events)}
  try{localStorage.setItem(key,JSON.stringify({at:Date.now(),d}))}catch{}return d}
-function shape(x,r,prs,commits){const o=r.filter(k=>!k.fork),life=k=>(Date.parse(k.pushed_at)-Date.parse(k.created_at))/DAY;
- return{login:x.login,name:x.name||x.login,pic:x.avatar_url,year:new Date(x.created_at).getFullYear(),org:x.type==="Organization",n:o.length,back:o.filter(k=>life(k)>=7).length,day1:o.filter(k=>life(k)<1).length,desc:o.filter(k=>k.description).length,stars:o.reduce((a,k)=>a+k.stargazers_count,0),last:r.length?Math.max(...r.map(k=>Date.parse(k.pushed_at))):0,prs,commits}}
+function shape(x,r,prs,ev){const[here,span]=days(ev);const o=r.filter(k=>!k.fork),life=k=>(Date.parse(k.pushed_at)-Date.parse(k.created_at))/DAY;
+ return{login:x.login,name:x.name||x.login,pic:x.avatar_url,year:new Date(x.created_at).getFullYear(),org:x.type==="Organization",n:o.length,back:o.filter(k=>life(k)>=7).length,day1:o.filter(k=>life(k)<1).length,desc:o.filter(k=>k.description).length,stars:o.reduce((a,k)=>a+k.stargazers_count,0),last:r.length?Math.max(...r.map(k=>Date.parse(k.pushed_at))):0,prs,here,span}}
 const G=["A+","A","B","C","D","F"],P=[98,90,80,70,60,45],scale=(v,t)=>{const i=t.findIndex(x=>v>=x);return i<0?5:i};
 function grade(d){const pc=a=>d.n?100*a/d.n:0;
  const S=[
@@ -104,14 +106,14 @@ function grade(d){const pc=a=>d.n?100*a/d.n:0;
  ["Explaining",scale(pc(d.desc),[90,75,55,35,15]),d.n?`${N(d.desc)} of ${plural(d.n,"project")} ${d.desc===1?"says":"say"} what ${d.desc===1?"it does":"they do"}.`:"Nothing to explain."],
  ["Teamwork",scale(d.prs,[100,30,10,3,1]),`${plural(d.prs,"pull request")} merged into other people’s projects.`],
  ["Popularity",scale(d.stars,[1000,100,25,5,1]),`${plural(d.stars,"star")} in total.`],
- ["Attendance",scale(d.commits,[1500,600,200,50,10]),`${plural(d.commits,"public commit")} in the last year.`]];
+ ["Attendance",scale(d.here/d.span,[.7,.5,.3,.15,.001]),`Showed up on ${d.here} of the last ${d.span} days.`]];
  const m=S.reduce((a,s)=>a+P[s[1]],0)/5,all=scale(m,[94,86,77,68,58]);return{S,all,remark:remark(d,S.map(s=>s[1]),all)}}
 function remark(d,g,all){const[fi,ex,te,po,at]=g;
- if(!d.n&&d.commits<10)return"Has an account. That is all we know.";
+ if(!d.n&&!d.here)return"Has an account. That is all we know.";
  if(g.every(x=>x<2))return"Too good. We are checking for cheating.";
- if(d.commits<10&&d.last)return`Last seen in ${new Date(d.last).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}. Please come back to class.`;
+ if(!d.here&&d.last&&Date.now()-d.last>30*DAY)return`Last seen in ${new Date(d.last).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}. Please come back to class.`;
  if(d.day1>=5&&d.day1/d.n>=.35)return`${d.day1} projects never made it past day one. We held a small service.`;
- if(at<2&&po>2)return`${N(d.commits)} commits, ${plural(d.stars,"star")}. Works hard, tells nobody.`;
+ if(at<2&&po>2)return`Here almost every day, ${plural(d.stars,"star")}. Works hard, tells nobody.`;
  if(fi>2&&d.n>=5)return`Great at starting. ${d.n-d.back} projects are still waiting by the door.`;
  if(po===0&&ex>1)return"Famous enough to skip the homework.";
  if(ex>2&&d.n>=5)return`Nobody knows what ${d.n-d.desc} of these projects do. Maybe not even the owner.`;
